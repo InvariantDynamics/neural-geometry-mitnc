@@ -1324,31 +1324,6 @@ STAGES: dict[str, tuple[Step, ...]] = {
             ),
         ),
     ),
-    "llama-cpp-tomography-adapter-runner": (
-        Step(
-            "llama.cpp tomography adapter runner static and synthetic tests",
-            command=(
-                "uv",
-                "run",
-                "pytest",
-                "tests/test_llama_cpp_tomography_adapter_runner.py",
-                "tests/test_llama_cpp_tomography_adapter_contract.py",
-                "tests/test_project_governance.py",
-                "tests/test_validate_stage.py",
-                "-q",
-            ),
-        ),
-        Step(
-            "guarded llama.cpp tomography adapter runner preflight",
-            command=(
-                "uv",
-                "run",
-                "ng-validate-llama-cpp-tomography-adapter-runner",
-                "--repo-root",
-                ".",
-            ),
-        ),
-    ),
     "reference-capture-remediation": (
         Step(
             "payload-free reference-capture remediation tests",
@@ -1357,7 +1332,6 @@ STAGES: dict[str, tuple[Step, ...]] = {
                 "run",
                 "pytest",
                 "tests/test_reference_capture_remediation.py",
-                "tests/test_llama_cpp_tomography_adapter_runner.py",
                 "tests/test_project_governance.py",
                 "tests/test_validate_stage.py",
                 "-q",
@@ -1383,7 +1357,6 @@ STAGES: dict[str, tuple[Step, ...]] = {
                 "pytest",
                 "tests/test_reference_capture_v2_runner.py",
                 "tests/test_reference_capture_remediation.py",
-                "tests/test_llama_cpp_tomography_adapter_runner.py",
                 "tests/test_project_governance.py",
                 "tests/test_validate_stage.py",
                 "-q",
@@ -2401,16 +2374,6 @@ STAGES: dict[str, tuple[Step, ...]] = {
                 "uv",
                 "run",
                 "ng-validate-capacity-jump-load-calibrator",
-                "--repo-root",
-                ".",
-            ),
-        ),
-        Step(
-            "guarded llama.cpp tomography adapter runner preflight",
-            command=(
-                "uv",
-                "run",
-                "ng-validate-llama-cpp-tomography-adapter-runner",
                 "--repo-root",
                 ".",
             ),

@@ -56,7 +56,6 @@ def test_validate_stage_exposes_expected_stages() -> None:
         "capacity-jump-asset-binding",
         "capacity-jump-resource-readiness",
         "capacity-jump-runner-conformance",
-        "llama-cpp-tomography-adapter-runner",
         "reference-capture-remediation",
         "reference-capture-v2-runner",
         "reference-capture-v2-failure-review",

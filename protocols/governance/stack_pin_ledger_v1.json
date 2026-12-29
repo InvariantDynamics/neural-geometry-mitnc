@@ -47,7 +47,7 @@
     },
     {
       "default_relative_path": "../structural-observability-algorithms-mitnc",
-      "main_commit": "03b33edfa7abbc09f3080d1f73261ae927575447",
+      "main_commit": "22b62d0bd85d1f91d1da5698d08676fd3eaa4d42",
       "repo_id": "structural-observability-algorithms",
       "repository": "https://github.com/InvariantDynamics/structural-observability-algorithms-mitnc.git",
       "role": "SOA v1 records, shadow-aware diffusion, paired observer-frame comparison, observer support-credit diagnostics",

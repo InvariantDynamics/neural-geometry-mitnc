@@ -3333,122 +3333,6 @@ separate, explicit one-shot authorization is given. Load calibration and
 synthetic conformance are not pocket or scientific evidence, and the runner does
 not reopen Stage 2G.
 
-### Execution-backend architecture contract
-
-This payload-free contract separates the proven single-host PyTorch/MPS path,
-OpenChamber-managed independent workers, and the guarded llama.cpp RPC
-layer-offload prototype. It prevents remote orchestration or Thunderbolt
-transport from being reported as pooled unified memory and keeps RPC tomography
-blocked until a hidden-state adapter and numerical-equivalence gate exist. The
-validator reads no model cache, host state, OpenChamber state, or experiment
-payload and grants no execution authority.
-
-```sh
-uv run pytest \
-  tests/test_execution_backend_architecture.py \
-  tests/test_project_governance.py \
-  -q
-uv run ng-validate-execution-backend-architecture --repo-root .
-```
-
-### llama.cpp RPC readiness contract
-
-This payload-free contract converts the experimental dual-Mac RPC idea into a
-fail-closed readiness checklist without invoking it. It binds the exact
-reference scripts and architecture contract, records the unpinned build,
-wildcard listener, illustrative model path, unspecified distribution, and
-missing tomography adapter as blockers, and freezes seven required evidence
-axes. The validator reads no host, network, OpenChamber, cache, model, or
-experiment payload and grants no setup, listener, RPC, or scientific authority.
-
-```sh
-uv run pytest \
-  tests/test_llama_cpp_rpc_readiness.py \
-  tests/test_execution_backend_architecture.py \
-  tests/test_project_governance.py \
-  -q
-uv run ng-validate-llama-cpp-rpc-readiness --repo-root .
-```
-
-All readiness axes intentionally remain blocked until a separately authorized
-outside-Git manifest binds exact per-host builds and binaries, GGUF provenance,
-private-bridge routing and binding, deterministic RPC placement, lifecycle
-telemetry, a synthetic-conformant tomography adapter, and preregistered
-single-host-versus-RPC equivalence evidence. A passing readiness manifest would
-still not authorize a scientific one-shot.
-
-### llama.cpp RPC remediation plan
-
-This payload-free static plan binds the failed read-only inventory, the exact
-llama.cpp revision and inspected source hashes, the Pythia-12B and Pythia-70M
-model revisions, an F16-first conversion path, the bridge-only RPC topology,
-device-order-gated 60/40 placement policy, hidden-state crosswalk, lifecycle
-telemetry, and staged equivalence design. It does not clone, build, download,
-convert, change a firewall, start a listener, issue a remote command, load a
-model, inspect an experiment payload, or authorize scientific execution.
-
-```sh
-uv run pytest \
-  tests/test_llama_cpp_rpc_remediation_plan.py \
-  tests/test_llama_cpp_rpc_readiness.py \
-  tests/test_project_governance.py \
-  -q
-uv run ng-validate-llama-cpp-rpc-remediation-plan --repo-root .
-```
-
-The plan keeps numeric equivalence tolerances blocked pending a separate
-pre-execution preregistration. Pythia-70M adapter conformance, Pythia-12B F16
-load-only calibration, and a Pythia-12B scientific one-shot are distinct future
-phases, each requiring its own explicit authority.
-
-### llama.cpp tomography-adapter and equivalence contract
-
-This payload-free contract freezes the adapter interface, exact
-Pythia-70M and Pythia-12B hidden-state crosswalks, eight public non-scientific
-sentinels, tokenization identity, outside-Git capture packages, vector and
-pairwise-geometry metrics, pre-output numerical thresholds, and corruption
-controls. It validates contract structure only. The separately governed adapter
-runner has now passed exact-revision compile-only validation and an unauthorized
-guard probe. No model access, listener, remote command, capture, equivalence
-execution, 12B load, or scientific run is authorized.
-
-```sh
-uv run pytest \
-  tests/test_llama_cpp_tomography_adapter_contract.py \
-  tests/test_llama_cpp_rpc_remediation_plan.py \
-  tests/test_project_governance.py \
-  -q
-uv run ng-validate-llama-cpp-tomography-adapter-contract --repo-root .
-```
-
-Passing a future equivalence package would mean only that the observer backend
-meets the frozen token, vector, and cosine-geometry conformance criteria. It
-would make a separately authorized Pythia-12B F16 load-only calibration
-eligible for review; it would not authorize that load or a scientific one-shot.
-
-### llama.cpp tomography-adapter runner
-
-The guarded runner binds the exact adapter contract, compile-only receipt, and
-pinned public llama.cpp callback surface. Static validation hashes the native
-source and receipt and confirms that
-the capture authorization guard precedes common argument parsing. Synthetic
-validation checks exact token identity, every per-prompt/layer vector gate,
-centered pairwise-cosine geometry, two positive controls, and four required
-corruptions. Routine repository validation does not configure or compile C++,
-inspect a checkout, access a model or tokenizer, connect to RPC, or read
-experimental payloads.
-
-```sh
-uv run pytest \
-  tests/test_llama_cpp_tomography_adapter_runner.py \
-  tests/test_llama_cpp_tomography_adapter_contract.py \
-  tests/test_project_governance.py \
-  tests/test_validate_stage.py \
-  -q
-uv run ng-validate-llama-cpp-tomography-adapter-runner --repo-root .
-uv run python scripts/validate_stage.py llama-cpp-tomography-adapter-runner
-```
-
 ### Pythia-70M reference-capture remediation
 
 The payload-free remediation contract binds the preserved failed capture and
@@ -3466,7 +3350,6 @@ model or tokenizer, and grants no reference recapture or equivalence authority.
 ```sh
 uv run pytest \
   tests/test_reference_capture_remediation.py \
-  tests/test_llama_cpp_tomography_adapter_runner.py \
   tests/test_project_governance.py \
   tests/test_validate_stage.py \
   -q
@@ -3486,7 +3369,6 @@ exercise atomic success and preserved-failure packages without loading a model.
 uv run pytest \
   tests/test_reference_capture_v2_runner.py \
   tests/test_reference_capture_remediation.py \
-  tests/test_llama_cpp_tomography_adapter_runner.py \
   tests/test_project_governance.py \
   tests/test_validate_stage.py \
   -q
@@ -3648,24 +3530,6 @@ uv run ng-run-pythia70m-reference-capture-v3 \
 Every actual success or failure must stop for a separately versioned result
 review. No retry, Stage B evaluation, Pythia-12B load, RPC command, or
 scientific claim is authorized.
-
-The following commands exist for later, separately authorized outside-Git
-capture handling and equivalence evaluation. Their flags are explicit safety
-gates, not standing authority, and these commands are not run by repository
-validation:
-
-```sh
-uv run ng-finalize-llama-cpp-tomography-capture \
-  --capture-dir /outside-git/tomography-capture \
-  --authorize-capture-finalization
-uv run ng-evaluate-llama-cpp-tomography-equivalence \
-  --repo-root . \
-  --reference-capture-dir /outside-git/reference-capture \
-  --single-host-capture-dir /outside-git/single-host-capture \
-  --rpc-capture-dir /outside-git/rpc-capture \
-  --output-dir /outside-git/tomography-equivalence \
-  --authorize-llama-cpp-tomography-equivalence
-```
 
 The native target was compiled outside the project repository against the exact
 pinned revision. Its `--authorize-adapter-capture` guard was confirmed before

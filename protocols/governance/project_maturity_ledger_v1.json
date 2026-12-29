@@ -1596,7 +1596,7 @@
       ],
       "title": "Guarded Pythia-70M reference-capture v2 runner",
       "validation_commands": [
-        "uv run pytest tests/test_reference_capture_v2_runner.py tests/test_reference_capture_remediation.py tests/test_llama_cpp_tomography_adapter_runner.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_reference_capture_v2_runner.py tests/test_reference_capture_remediation.py tests/test_project_governance.py tests/test_validate_stage.py -q",
         "uv run ng-validate-pythia70m-reference-capture-v2 --repo-root .",
         "uv run python scripts/validate_stage.py reference-capture-v2-runner"
       ]
