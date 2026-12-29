@@ -1,0 +1,53 @@
+{
+  "schema_version": "sno.metric_bundle_manifest.v0",
+  "manifest_id": "metric_bundle_manifest_cyclic_weekday_month_contract_v0",
+  "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+  "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+  "evidence_class": "BENCHMARK_METRIC_BUNDLE_MANIFEST_CONTRACT",
+  "claim_classification": "metric_bundle_manifest_contract_only_not_benchmark_evidence",
+  "model_ref": {
+    "registry_id": "small_causal_lms_v0",
+    "model_key": "pythia410m",
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e"
+  },
+  "frame_policy": {
+    "layer_indices": [12, 24],
+    "token_position": "final_token",
+    "distance_metrics": ["cosine_distance", "euclidean_distance"],
+    "aggregation": "mean_final_token_state"
+  },
+  "split_manifest_id": "split_cyclic_weekday_month_v0",
+  "cluster_manifest_hash": "b7fc567e4f68ef53218483130ce4e4925467518da32cfcdb76c21db8a3d72886",
+  "split_role": "PRIMARY_EVALUATION",
+  "activation_manifest_id": "activation_manifest_cyclic_weekday_month_contract_v0",
+  "behavior_manifest_id": "behavior_manifest_cyclic_weekday_month_contract_v0",
+  "metric_families": [
+    "projection_shadow",
+    "structural_observability",
+    "local_geometry_distortion",
+    "observer_metric_error"
+  ],
+  "baselines": [
+    "flat_feature_model",
+    "randomized_label_control",
+    "degree_preserving_or_structure_shuffled_control"
+  ],
+  "statistical_metadata": {
+    "permutation_count": 10000,
+    "bootstrap_count": 10000,
+    "correction": "bonferroni",
+    "alpha": 0.025,
+    "effect_size": "dcor",
+    "cluster_unit": "concept_exemplar_template_seed_checkpoint"
+  },
+  "artifact_uri": "lab://neural-geometry-lab/artifacts/cyclic_weekday_month_v0/pythia410m/metrics/metric_bundle.json",
+  "sha256": "c62e9e740fa39316e027a42f42983725467f338cc1b8b8d441f760d8485a7d2f",
+  "storage_class": "external_lab_reference",
+  "limitations": [
+    "metadata-only metric bundle manifest contract; not benchmark evidence",
+    "declares external lab artifact identity without storing metric arrays, bootstrap samples, prompt text, activations, logits, or model outputs in Git",
+    "does not validate Projection Shadow, Structural Observability, LGD, OME, H1, H2, topology, behavior alignment, or steering claims",
+    "requires benchmark-emitted metric outputs and report validation before use in research or product claims"
+  ]
+}

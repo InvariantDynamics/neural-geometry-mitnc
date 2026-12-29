@@ -1,0 +1,76 @@
+{
+  "all_prompts_exceed_sliding_window": true,
+  "claim_classification": "prompt_family_contract_not_measurement_or_scientific_evidence",
+  "evidence_class": "PAYLOAD_FREE_LONG_CONTEXT_PROMPT_FAMILY_CONTRACT",
+  "family_id": "inkling2_long_context_compass_cycle_v1",
+  "limitations": [
+    "Exploratory long-context prompt family only; it is not benchmark or scientific evidence.",
+    "Token counts were measured on the frozen Inkling tokenizer.json (SHA-256 7f332727\u2026); routine offline tests can verify only recorded counts and word-count lower bounds unless a tokenizer path is supplied.",
+    "The sliding-window size is 1024 tokens, so every prompt exceeds the window at the final token; the concept label is deliberately near the prompt start."
+  ],
+  "max_inkling_token_count": 1383,
+  "measured_at_utc": "2026-12-28T01:16:57Z",
+  "measured_on_host": "local-m1max-host",
+  "min_inkling_token_count": 1381,
+  "prompt_set_count": 2,
+  "prompt_sets": [
+    {
+      "all_prompts_exceed_sliding_window": true,
+      "concept_label_distance_from_final_token": "greater_than_sliding_window_for_every_prompt",
+      "concept_label_position": "near_prompt_start",
+      "file_sha256": "ded1edcdf6aeb046d0c6ce5b8bb8b37b557239b72a78724e88b778b62ac1eee8",
+      "inkling_token_counts": [
+        1382,
+        1382,
+        1382,
+        1382,
+        1382,
+        1382,
+        1382,
+        1382
+      ],
+      "max_inkling_token_count": 1382,
+      "min_inkling_token_count": 1382,
+      "prompt_count": 8,
+      "prompt_set_id": "long_context_compass_cycle_v0",
+      "role": "long_context_positive",
+      "total_inkling_token_count": 11056,
+      "unit_count": 8
+    },
+    {
+      "all_prompts_exceed_sliding_window": true,
+      "concept_label_distance_from_final_token": "greater_than_sliding_window_for_every_prompt",
+      "concept_label_position": "near_prompt_start",
+      "file_sha256": "c23ffaa13112ada67835fbe3e7eeb42a3952011ff90f4a7b49a48743adfef1be",
+      "inkling_token_counts": [
+        1383,
+        1382,
+        1382,
+        1382,
+        1381,
+        1381,
+        1382,
+        1383
+      ],
+      "max_inkling_token_count": 1383,
+      "min_inkling_token_count": 1381,
+      "prompt_count": 8,
+      "prompt_set_id": "long_context_compass_cycle_shuffled_labels_v0",
+      "role": "long_context_shuffled_labels_control",
+      "total_inkling_token_count": 11056,
+      "unit_count": 8
+    }
+  ],
+  "schema_version": "sno.neural_geometry_inkling2_long_context_prompt_family.v1",
+  "scientific_claim_ready": false,
+  "sliding_window_size": 1024,
+  "status": "PROMPT_FAMILY_FROZEN_NOT_EXECUTED",
+  "tokenizer": {
+    "base_model_id": "thinkingmachines/Inkling-2-Mini",
+    "file_name": "tokenizer.json",
+    "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+    "tokenizer_reader": "Inkling2Processor.from_pretrained; add_special_tokens=false"
+  },
+  "total_active_token_count": 22112,
+  "total_prompt_count": 16
+}

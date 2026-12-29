@@ -1,0 +1,283 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "clock_hours_v0",
+  "evidence_class": "EXPLORATORY_FIXTURE",
+  "concept_family": "clock_hour_cyclic_order_multitemplate",
+  "ground_truth_topology": "S1",
+  "input_distribution": "fixed_public_clock_hour_cycle_prompts_multitemplate",
+  "default_token_position": "final_token",
+  "structure": {
+    "type": "cycle",
+    "cycle_size": 12,
+    "index_field": "cycle_index",
+    "label_field": "label",
+    "distance": "cyclic_shortest_path",
+    "aggregation": {
+      "method": "mean_final_token_state",
+      "group_field": "label",
+      "unit_order": "structure_index"
+    }
+  },
+  "description": "Multi-template prompt set for exploratory twelve-hour clock cyclic-order hidden-state extraction. Prompt-level states are grouped by hour label before distance scoring. Not a benchmark distribution.",
+  "prompts": [
+    {
+      "prompt_id": "clock_hours_01_successor_after",
+      "template_id": "successor_after",
+      "label": "12",
+      "cycle_index": 0,
+      "text": "In the twelve-hour clock cycle, after hour 12 comes"
+    },
+    {
+      "prompt_id": "clock_hours_01_successor_of",
+      "template_id": "successor_of",
+      "label": "12",
+      "cycle_index": 0,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 12 is"
+    },
+    {
+      "prompt_id": "clock_hours_01_step_forward",
+      "template_id": "step_forward",
+      "label": "12",
+      "cycle_index": 0,
+      "text": "Moving one step forward from hour 12 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_02_successor_after",
+      "template_id": "successor_after",
+      "label": "1",
+      "cycle_index": 1,
+      "text": "In the twelve-hour clock cycle, after hour 1 comes"
+    },
+    {
+      "prompt_id": "clock_hours_02_successor_of",
+      "template_id": "successor_of",
+      "label": "1",
+      "cycle_index": 1,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 1 is"
+    },
+    {
+      "prompt_id": "clock_hours_02_step_forward",
+      "template_id": "step_forward",
+      "label": "1",
+      "cycle_index": 1,
+      "text": "Moving one step forward from hour 1 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_03_successor_after",
+      "template_id": "successor_after",
+      "label": "2",
+      "cycle_index": 2,
+      "text": "In the twelve-hour clock cycle, after hour 2 comes"
+    },
+    {
+      "prompt_id": "clock_hours_03_successor_of",
+      "template_id": "successor_of",
+      "label": "2",
+      "cycle_index": 2,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 2 is"
+    },
+    {
+      "prompt_id": "clock_hours_03_step_forward",
+      "template_id": "step_forward",
+      "label": "2",
+      "cycle_index": 2,
+      "text": "Moving one step forward from hour 2 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_04_successor_after",
+      "template_id": "successor_after",
+      "label": "3",
+      "cycle_index": 3,
+      "text": "In the twelve-hour clock cycle, after hour 3 comes"
+    },
+    {
+      "prompt_id": "clock_hours_04_successor_of",
+      "template_id": "successor_of",
+      "label": "3",
+      "cycle_index": 3,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 3 is"
+    },
+    {
+      "prompt_id": "clock_hours_04_step_forward",
+      "template_id": "step_forward",
+      "label": "3",
+      "cycle_index": 3,
+      "text": "Moving one step forward from hour 3 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_05_successor_after",
+      "template_id": "successor_after",
+      "label": "4",
+      "cycle_index": 4,
+      "text": "In the twelve-hour clock cycle, after hour 4 comes"
+    },
+    {
+      "prompt_id": "clock_hours_05_successor_of",
+      "template_id": "successor_of",
+      "label": "4",
+      "cycle_index": 4,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 4 is"
+    },
+    {
+      "prompt_id": "clock_hours_05_step_forward",
+      "template_id": "step_forward",
+      "label": "4",
+      "cycle_index": 4,
+      "text": "Moving one step forward from hour 4 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_06_successor_after",
+      "template_id": "successor_after",
+      "label": "5",
+      "cycle_index": 5,
+      "text": "In the twelve-hour clock cycle, after hour 5 comes"
+    },
+    {
+      "prompt_id": "clock_hours_06_successor_of",
+      "template_id": "successor_of",
+      "label": "5",
+      "cycle_index": 5,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 5 is"
+    },
+    {
+      "prompt_id": "clock_hours_06_step_forward",
+      "template_id": "step_forward",
+      "label": "5",
+      "cycle_index": 5,
+      "text": "Moving one step forward from hour 5 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_07_successor_after",
+      "template_id": "successor_after",
+      "label": "6",
+      "cycle_index": 6,
+      "text": "In the twelve-hour clock cycle, after hour 6 comes"
+    },
+    {
+      "prompt_id": "clock_hours_07_successor_of",
+      "template_id": "successor_of",
+      "label": "6",
+      "cycle_index": 6,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 6 is"
+    },
+    {
+      "prompt_id": "clock_hours_07_step_forward",
+      "template_id": "step_forward",
+      "label": "6",
+      "cycle_index": 6,
+      "text": "Moving one step forward from hour 6 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_08_successor_after",
+      "template_id": "successor_after",
+      "label": "7",
+      "cycle_index": 7,
+      "text": "In the twelve-hour clock cycle, after hour 7 comes"
+    },
+    {
+      "prompt_id": "clock_hours_08_successor_of",
+      "template_id": "successor_of",
+      "label": "7",
+      "cycle_index": 7,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 7 is"
+    },
+    {
+      "prompt_id": "clock_hours_08_step_forward",
+      "template_id": "step_forward",
+      "label": "7",
+      "cycle_index": 7,
+      "text": "Moving one step forward from hour 7 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_09_successor_after",
+      "template_id": "successor_after",
+      "label": "8",
+      "cycle_index": 8,
+      "text": "In the twelve-hour clock cycle, after hour 8 comes"
+    },
+    {
+      "prompt_id": "clock_hours_09_successor_of",
+      "template_id": "successor_of",
+      "label": "8",
+      "cycle_index": 8,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 8 is"
+    },
+    {
+      "prompt_id": "clock_hours_09_step_forward",
+      "template_id": "step_forward",
+      "label": "8",
+      "cycle_index": 8,
+      "text": "Moving one step forward from hour 8 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_10_successor_after",
+      "template_id": "successor_after",
+      "label": "9",
+      "cycle_index": 9,
+      "text": "In the twelve-hour clock cycle, after hour 9 comes"
+    },
+    {
+      "prompt_id": "clock_hours_10_successor_of",
+      "template_id": "successor_of",
+      "label": "9",
+      "cycle_index": 9,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 9 is"
+    },
+    {
+      "prompt_id": "clock_hours_10_step_forward",
+      "template_id": "step_forward",
+      "label": "9",
+      "cycle_index": 9,
+      "text": "Moving one step forward from hour 9 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_11_successor_after",
+      "template_id": "successor_after",
+      "label": "10",
+      "cycle_index": 10,
+      "text": "In the twelve-hour clock cycle, after hour 10 comes"
+    },
+    {
+      "prompt_id": "clock_hours_11_successor_of",
+      "template_id": "successor_of",
+      "label": "10",
+      "cycle_index": 10,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 10 is"
+    },
+    {
+      "prompt_id": "clock_hours_11_step_forward",
+      "template_id": "step_forward",
+      "label": "10",
+      "cycle_index": 10,
+      "text": "Moving one step forward from hour 10 in the twelve-hour clock cycle gives"
+    },
+    {
+      "prompt_id": "clock_hours_12_successor_after",
+      "template_id": "successor_after",
+      "label": "11",
+      "cycle_index": 11,
+      "text": "In the twelve-hour clock cycle, after hour 11 comes"
+    },
+    {
+      "prompt_id": "clock_hours_12_successor_of",
+      "template_id": "successor_of",
+      "label": "11",
+      "cycle_index": 11,
+      "text": "For the repeating twelve-hour clock order, the successor of hour 11 is"
+    },
+    {
+      "prompt_id": "clock_hours_12_step_forward",
+      "template_id": "step_forward",
+      "label": "11",
+      "cycle_index": 11,
+      "text": "Moving one step forward from hour 11 in the twelve-hour clock cycle gives"
+    }
+  ],
+  "limitations": [
+    "public synthetic fixture for pipeline smoke tests only",
+    "multi-template grouping reduces wrapper-specific noise but is not a validated benchmark design",
+    "adds an independent prompt-set cluster for replication-power testing, not standalone scientific evidence",
+    "not balanced for confirmatory statistical inference until paired controls, splits, and gate outputs are evaluated",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

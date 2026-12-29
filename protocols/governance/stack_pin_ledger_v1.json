@@ -1,0 +1,95 @@
+{
+  "authority": "NO_AUTHORITY",
+  "claim_classification": "pin_and_validation_matrix_metadata_only",
+  "contract_digests": {
+    "dkm_mfkan_surrogate_receipt_v1.2": "sha256:5873c70509f75784d82d986c758b5a7e25dce8b25bcf365cc92eeb499a463bea",
+    "kan_mfkan_surrogate_receipt_v1.1": "sha256:3dcb724e7c42fe5dca40837378f614d0657e640431835fa73c8a2c7359ed8f8a",
+    "kan_mfkan_surrogate_receipt_v1.2": "sha256:c358e80c78e98580cfd44b04b362fe5cf0cbe89b50a95cd0a3505bdb8d5672bb",
+    "reliability_instrumentation_structural_ablation_report_v0.6": "sha256:7bc4d597cb4740734c3efb2aa8d4f9deaca1a09887c9b83ee7333847418109a3",
+    "soa_v1_calibration_record_v1.0": "sha256:e31e5ef9e1347a6df060abf0c952afe2ad11ed4d77d105ac667faebb2855aafd",
+    "soa_v1_frame_record_v0.2": "sha256:c6dfe54c49b1d6f505f28f6748eb73edc6b39d3ecdf932e4ab8c30f7e4a402ba",
+    "soa_v1_mof_record_v0.2": "sha256:0e164223af43d4fe1b815bad2f3710dfc0b1ee1f652a87dc9dce94d8c7f25fd0",
+    "soa_v1_ranking_record_v1.0": "sha256:8e6625c778a11323152c6924c89b1cd56b13d7409225d2353727eafd423c0d74",
+    "soa_v1_shadow_record_v1.0": "sha256:c620c8a25bd48b26f6f9a9c7df34ea481e133ff987be05135af74314c4018e59",
+    "soa_v1_support_credit_report_v1.0": "sha256:856def64345a043bd98ec2938a231afc94de18cba04c2cae3220d63684b28863"
+  },
+  "drift_policy": {
+    "allow_missing_sibling_repositories": true,
+    "fail_on_dirty_worktree": true,
+    "fail_on_pin_mismatch": true,
+    "pin_refresh_trigger": "refresh before any release, adapter pin update, or M2 audit"
+  },
+  "recorded_on": "2026-12-25",
+  "repositories": [
+    {
+      "commit_match_policy": "ancestor",
+      "default_relative_path": ".",
+      "main_commit": "18e9e3417fdd8d94aa387c79c9d32263212d3130",
+      "repo_id": "neural-geometry",
+      "repository": "https://github.com/InvariantDynamics/neural-geometry-mitnc.git",
+      "role": "SNO metrics, B-spline KAN/MFKAN, tomographic surrogates, G5 producer, Neural Atlas contracts",
+      "validation_commands": [
+        "uv run pytest -q",
+        "uv run ng-validate-project-governance --repo-root ."
+      ]
+    },
+    {
+      "default_relative_path": "../systems-resonance-mitnc",
+      "main_commit": "19cf90be3517f0a7086f1764a32281897af5fad8",
+      "repo_id": "systems-resonance",
+      "repository": "https://github.com/InvariantDynamics/systems-resonance-mitnc.git",
+      "role": "G4 v0.4 receipt, G5 v0.4 preregistration/preflight, G5 v0.4 independent consumer execution binding, fail-closed scientific gates",
+      "validation_commands": [
+        "uv run --locked --with pytest pytest tests/test_neural_g4_v04.py tests/test_neural_g5_v04.py tests/test_neural_g5_v04_execution.py -q",
+        "uv run --locked system-resonance-validate-neural-g5-v04 --repo-root .",
+        "uv run --locked system-resonance-validate-neural-g5-v04-execution --repo-root ."
+      ]
+    },
+    {
+      "default_relative_path": "../structural-observability-algorithms-mitnc",
+      "main_commit": "df165f42a6f834601f391d5d3dd3caa0d2e7d86c",
+      "repo_id": "structural-observability-algorithms",
+      "repository": "https://github.com/InvariantDynamics/structural-observability-algorithms-mitnc.git",
+      "role": "SOA v1 records, shadow-aware diffusion, paired observer-frame comparison, observer support-credit diagnostics",
+      "validation_commands": [
+        "uv run pytest"
+      ]
+    },
+    {
+      "commit_match_policy": "ancestor",
+      "default_relative_path": "../structural-observability-mitnc",
+      "main_commit": "19c73b7db72b2f2c56cdcc05a57403c507d70e98",
+      "repo_id": "structural-observability",
+      "repository": "https://github.com/InvariantDynamics/structural-observability-mitnc.git",
+      "role": "Empirical structural-observability gates G1-G6, reproducibility and claim-discipline locks (G6 negative preserved)",
+      "validation_commands": [
+        "python3 -m unittest discover -s experiments/tests -q"
+      ]
+    },
+    {
+      "commit_match_policy": "ancestor",
+      "default_relative_path": "../structural-spectrography-mitnc",
+      "main_commit": "498d91117b838917057a34fe005f5c4a7f71fcc3",
+      "repo_id": "structural-spectrography",
+      "repository": "https://github.com/InvariantDynamics/structural-spectrography-mitnc.git",
+      "role": "Closed field-series.v0.1 schema and provenance contracts for Structural Spectrography",
+      "validation_commands": [
+        "make validate"
+      ]
+    },
+    {
+      "commit_match_policy": "ancestor",
+      "default_relative_path": "../neural-observatory-mitnc",
+      "main_commit": "6663c171b6227d81bf13c3a3d290db903d4ae893",
+      "repo_id": "neural-observatory",
+      "repository": "https://github.com/InvariantDynamics/neural-observatory-mitnc.git",
+      "role": "Biological observatory B0 contracts, MC_Maze_Small adapter readiness, and B0.22 authorization workflow",
+      "validation_commands": [
+        "python3 scripts/validate_repository.py",
+        "python3 -m unittest discover -s tests -q"
+      ]
+    }
+  ],
+  "schema_version": "sno.stack_pin_ledger.v1",
+  "note": "Public Tier 1 pin ledger. Proprietary OFS/DKM/Orion runtime entries are maintained in a private overlay outside this public repository."
+}

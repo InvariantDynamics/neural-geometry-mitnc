@@ -1,0 +1,204 @@
+{
+  "calculation_input_sha256": "0d09072cec3685852aa18b210f9c38fc671281b81705d21fbe3738904db640ab",
+  "calculation_inputs": {
+    "calibration_expected_distances": [],
+    "calibration_observed_distances": [],
+    "calibration_pair_ids": [],
+    "coverage_declared_support": 3.0,
+    "coverage_method": "complete_declared_synthetic_support",
+    "coverage_observed_support": 3.0,
+    "coverage_support_id": "reference_coverage_support_v1",
+    "evaluation_pair_ids": [
+      "pair_0",
+      "pair_1",
+      "pair_2"
+    ],
+    "evaluation_support_id": "reference_evaluation_support_v1",
+    "expected_distances": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "guidance_manifest_id": "reference_guidance_sources_v1",
+    "guidance_orientation_rule": "positive_x_axis_is_forward",
+    "guidance_source_ids": [
+      "reference_gradient",
+      "reference_tangent_fit"
+    ],
+    "guidance_vectors": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        2.0,
+        0.0
+      ]
+    ],
+    "local_radius": 2.0,
+    "observed_distances": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "scale_calibration_id": "commensurate_units_no_calibration",
+    "scale_policy": "commensurate_units",
+    "stability_frame_ids": [
+      "base",
+      "declared_identity_perturbation"
+    ],
+    "stability_manifest_id": "reference_stability_frames_v1",
+    "stability_observed_distance_sets": [
+      [
+        1.0,
+        2.0,
+        3.0
+      ],
+      [
+        1.0,
+        2.0,
+        3.0
+      ]
+    ],
+    "topology_adapter_id": "deterministic_reference_topology_adapter",
+    "topology_preserved": true,
+    "topology_result_id": "deterministic_reference_topology_result_v1",
+    "topology_result_sha256": "09bcd3575f17b1f589378e621fce912c5943b36ba3638077d96a4f8662590035"
+  },
+  "calculation_inputs_embedded": true,
+  "claim_classification": "formal_metric_implementation_not_sno_validity",
+  "evidence_class": "FORMAL_METRIC_IMPLEMENTATION_CONTRACT",
+  "limitations": [
+    "formal v1 software implementation and deterministic reference evidence only",
+    "support IDs and hashes bind report membership but do not by themselves prove temporal preregistration",
+    "the topology component consumes a bound external adapter attestation and does not validate its source report",
+    "does not convert or upgrade canonical v0 proxy values",
+    "does not establish SNO validity, topology recovery, behavior alignment, intervention validity, or safety"
+  ],
+  "measurement_contract": {
+    "calibration_evaluation_overlap_count": 0,
+    "calibration_pair_count": 0,
+    "calibration_support_sha256": null,
+    "coverage_declared_support": 3.0,
+    "coverage_observed_support": 3.0,
+    "coverage_support_id": "reference_coverage_support_v1",
+    "coverage_support_sha256": "27b72b53432fe3326e1c94fc6dee30ae0d9389e3ef9c4a2695a62dfe2c3290fe",
+    "evaluation_support_id": "reference_evaluation_support_v1",
+    "evaluation_support_scale_fit": false,
+    "evaluation_support_sha256": "d4e78c8d77435535b5193a410f52ebb419a8aa7b8f26afa8cbec3b504c5755a1",
+    "guidance_manifest_id": "reference_guidance_sources_v1",
+    "guidance_support_sha256": "60a27d40656797ec8db9b73f00330dec701e2655d7908d4f3dadb51340616ba5",
+    "missingness_policy": "fail_closed_no_deletion_or_imputation",
+    "pair_count": 3,
+    "pair_support": "preregistered_uniform_unordered_evaluation_pairs",
+    "scale_calibration_id": "commensurate_units_no_calibration",
+    "scale_fit": 1.0,
+    "scale_fit_unit": {
+      "denominator": "unitless",
+      "numerator": "unitless"
+    },
+    "scale_policy": "commensurate_units",
+    "stability_manifest_id": "reference_stability_frames_v1",
+    "stability_support_sha256": "19ce361bce200e354797008cefdf8090ce99be11dfe2f381e359a678c5087f21",
+    "topology_adapter_id": "deterministic_reference_topology_adapter",
+    "topology_result_id": "deterministic_reference_topology_result_v1",
+    "topology_result_sha256": "09bcd3575f17b1f589378e621fce912c5943b36ba3638077d96a4f8662590035",
+    "uncertainty_policy": "point_estimate_only_stage2_resampling_required"
+  },
+  "metric_namespace": "formal_sno_metrics_v1",
+  "metrics": {
+    "LGD_v1": {
+      "direction": "lower_is_better",
+      "epsilon": 2e-12,
+      "local_pair_count": 2,
+      "local_radius": 2.0,
+      "local_radius_unit": "unitless",
+      "local_support_rule": "global evaluation-pair aggregate where d_M <= local_radius including zero-distance pairs",
+      "max_relative_error": 0.0,
+      "unit": "dimensionless_mean_relative_local_geodesic_error",
+      "value": 0.0
+    },
+    "LGDisc_v1": {
+      "direction": "lower_is_better",
+      "guidance_coordinate_frame": "oriented_unitless_cartesian_2d",
+      "guidance_count": 2,
+      "guidance_dimension": 2,
+      "guidance_manifest_id": "reference_guidance_sources_v1",
+      "guidance_orientation_rule": "positive_x_axis_is_forward",
+      "guidance_source_ids": [
+        "reference_gradient",
+        "reference_tangent_fit"
+      ],
+      "guidance_support_sha256": "60a27d40656797ec8db9b73f00330dec701e2655d7908d4f3dadb51340616ba5",
+      "resultant_squared_norm": 1.0,
+      "unit": "dimensionless_directional_variance",
+      "value": 0.0
+    },
+    "PSE_v1": {
+      "direction": "lower_is_better",
+      "epsilon": 2e-12,
+      "max_relative_error": 0.0,
+      "pair_count": 3,
+      "positive_intrinsic_pair_count": 3,
+      "unit": "dimensionless_mean_relative_distance_error",
+      "value": 0.0
+    },
+    "PS_v1": {
+      "derived_from": "PSE_v1",
+      "direction": "higher_is_better",
+      "normalized_pse": 0.0,
+      "transform": "1 - clip(PSE_v1, 0, 1)",
+      "unit": "dimensionless_bounded_preservation_score",
+      "value": 1.0
+    },
+    "SO_v1": {
+      "aggregation": "product_of_all_required_components",
+      "components": {
+        "coverage": 1.0,
+        "metric_fidelity": 1.0,
+        "stability": 1.0,
+        "topology_preservation": 1.0
+      },
+      "correlation_method": "spearman_positive_part",
+      "coverage_declared_support": 3.0,
+      "coverage_method": "complete_declared_synthetic_support",
+      "coverage_observed_support": 3.0,
+      "coverage_support_id": "reference_coverage_support_v1",
+      "coverage_support_sha256": "27b72b53432fe3326e1c94fc6dee30ae0d9389e3ef9c4a2695a62dfe2c3290fe",
+      "direction": "higher_is_better",
+      "distance_correlation": 1.0,
+      "stability_derivation": "recomputed_PS_v1_from_shared_evaluation_support_and_scale",
+      "stability_frame_ids": [
+        "base",
+        "declared_identity_perturbation"
+      ],
+      "stability_manifest_id": "reference_stability_frames_v1",
+      "stability_projection_shadow_scores": [
+        1.0,
+        1.0
+      ],
+      "stability_support_sha256": "19ce361bce200e354797008cefdf8090ce99be11dfe2f381e359a678c5087f21",
+      "topology_adapter_id": "deterministic_reference_topology_adapter",
+      "topology_evidence_status": "external_named_adapter_attestation_not_derived_in_formal_v1",
+      "topology_result_id": "deterministic_reference_topology_result_v1",
+      "topology_result_sha256": "09bcd3575f17b1f589378e621fce912c5943b36ba3638077d96a4f8662590035",
+      "unit": "dimensionless_multiplicative_observability_score",
+      "value": 1.0
+    }
+  },
+  "observer_frame": {
+    "frame_distance_metric": "reference_frame_metric",
+    "frame_distance_unit": "unitless",
+    "guidance_coordinate_frame": "oriented_unitless_cartesian_2d",
+    "intrinsic_distance_metric": "reference_intrinsic_metric",
+    "intrinsic_distance_unit": "unitless",
+    "projection": "identity",
+    "state": "synthetic_distance_and_guidance_summary",
+    "system": "deterministic_formal_metric_reference"
+  },
+  "protocol_id": "sno_formal_metrics_v1_reference_contract",
+  "protocol_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+  "raw_payloads_embedded": false,
+  "schema_version": "sno.formal_metrics.v1",
+  "scientific_claim_ready": false
+}

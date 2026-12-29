@@ -1,0 +1,292 @@
+{
+  "analysis_contract": {
+    "capacity_interpretation": {
+      "capacity_conditioned_signal": "12b_minus_410m_candidate_density_at_least_0_20_and_12b_has_at_least_2_families_and_both_depth_fractions_and_median_rank_margin_difference_at_least_0_10_and_median_shape_margin_difference_at_least_0_05",
+      "mechanistic_or_causal_claim": "forbidden",
+      "mixed_or_inconclusive": "all_other_outcomes",
+      "no_12b_improvement": "both_12b_median_margin_differences_are_less_than_or_equal_to_zero",
+      "opportunity_surface_identifiability": "not_separately_identifiable_from_candidate_count_because_both_models_have_the_same_10_cell_denominator_and_the_observer_uses_whole_residual_vectors",
+      "resolution_limited_signal": "both_12b_median_margin_differences_meet_effect_thresholds_but_capacity_conditioned_signal_gate_fails"
+    },
+    "cell_aggregation": {
+      "cell_count": 20,
+      "cell_id": "model_key_depth_fraction_prompt_family",
+      "cross_template_persistence_margin": "minimum_of_type7_q25_rank_margins_and_type7_q25_shape_error_margins",
+      "distance_rank_margin": "arithmetic_mean_over_frozen_templates",
+      "joint_positive_template_fraction": "fraction_templates_with_both_strictly_positive_margins",
+      "projection_shape_error_margin": "arithmetic_mean_over_frozen_templates"
+    },
+    "inference": {
+      "alternative": "positive_margin_one_sided",
+      "cell_statistic": "studentized_mean_rank_margin_pseudovalue",
+      "degenerate_standard_error_action": "fail_cell_closed",
+      "family": "all_20_model_layer_prompt_family_cells",
+      "familywise_alpha": 0.05,
+      "influence_estimator": "within_template_leave_one_structure_label_out_jackknife_pseudovalue",
+      "method": "paired_sign_flip_max_statistic_familywise_error_control",
+      "plus_one_pvalue_correction": true,
+      "random_seed": 62041,
+      "resample_count": 10000,
+      "sign_key": "prompt_family_template_id_structure_label_shared_across_models_and_layers",
+      "unit": "matched_positive_control_prompt_template_label_pair"
+    },
+    "model_level_reporting": {
+      "410m_and_12b_cells_pooled": false,
+      "candidate_count": "passing_cells_out_of_10_per_model",
+      "candidate_density": "candidate_count_divided_by_10",
+      "continuous_distributions_reported_when_no_cell_passes": true,
+      "depth_replication": "distinct_depth_fractions_with_any_passing_cell",
+      "family_replication": "distinct_prompt_families_with_any_passing_cell"
+    },
+    "pocket_candidate_gate": {
+      "all_conditions_required": true,
+      "cross_template_persistence_margin_minimum": 0.025,
+      "distance_rank_margin_minimum": 0.1,
+      "joint_positive_template_fraction_minimum": 0.75,
+      "max_stat_adjusted_pvalue_maximum": 0.05,
+      "missing_or_nonfinite_action": "fail_cell_closed",
+      "projection_shape_error_margin_minimum": 0.05
+    },
+    "template_endpoints": {
+      "distance_rank_margin_positive_minus_control": "Spearman(observed_cosine_distances,positive_graph_distances)-Spearman(observed_cosine_distances,control_graph_distances)",
+      "formal_metric_disposition": "exploratory_shape_endpoint_not_PSE_v1_PS_v1_or_formal_metric_evidence",
+      "projection_shape_error_margin_control_minus_positive": "exploratory_scale_fitted_relative_shape_error(control)-exploratory_scale_fitted_relative_shape_error(positive)",
+      "shape_error_epsilon": "max(1e-12_times_median_positive_graph_distance,ulp_of_median_positive_graph_distance)",
+      "shape_scale": "sum(d_graph*d_observed)/sum(d_observed_squared)"
+    }
+  },
+  "analysis_runner_contract_id": "neural_geometry_capacity_jump_analysis_runner_contract_v1",
+  "claim_classification": "capacity_analysis_runner_contract_not_model_execution_pocket_or_scientific_evidence",
+  "evidence_class": "PAYLOAD_FREE_EXPLORATORY_CAPACITY_ANALYSIS_RUNNER_CONTRACT",
+  "execution_boundary": {
+    "capacity_one_shot_authorized": false,
+    "contract_only": true,
+    "hardware_memory_read": false,
+    "metric_execution_authorized": false,
+    "model_cache_read": false,
+    "model_inference_authorized": false,
+    "model_load_authorized": false,
+    "next_authorized_artifact": "guarded_capacity_jump_runner_implementation_and_synthetic_conformance",
+    "payload_generation_authorized": false,
+    "runner_implementation_complete": false,
+    "stage2g_role_reopened": false
+  },
+  "limitations": [
+    "the analysis uses exploratory shape error and must not be reported as formal PSE_v1 or PS_v1",
+    "the opportunity-surface mechanism is not separately identifiable under the whole-vector equal-cell observer",
+    "a 410M-to-12B contrast can detect a capacity-conditioned difference but cannot locate a scaling transition",
+    "passing this contract does not authorize or execute either model"
+  ],
+  "measured_object": {
+    "control_semantics": "same_model_activations_scored_against_frozen_shuffled_structural_assignments",
+    "distance": "pairwise_cosine_distance_only",
+    "euclidean_or_best_metric_selection": "forbidden",
+    "layer_policy": {
+      "pythia12b": [
+        18,
+        36
+      ],
+      "pythia410m": [
+        12,
+        24
+      ]
+    },
+    "state": "final_nonpadding_token_residual_stream_hidden_state",
+    "template_frame": "one_vector_per_structure_label_within_template",
+    "vector_preprocessing": [
+      "subtract_template_structure_label_mean_vector",
+      "L2_normalize_each_centered_vector",
+      "fail_closed_on_zero_or_nonfinite_norm"
+    ]
+  },
+  "output_contract": {
+    "aggregate_only": true,
+    "failure_or_abstention_preserved": true,
+    "fixture_model_contract_and_output_sha256_required": true,
+    "jackknife_pseudovalues_persisted": false,
+    "location": "outside_git",
+    "package_files": [
+      "capacity_jump_plan.json",
+      "pythia410m_aggregate.json",
+      "pythia12b_aggregate.json",
+      "capacity_jump_summary.json",
+      "capacity_jump_manifest.json"
+    ],
+    "per_prompt_vectors_persisted": false,
+    "prompt_text_persisted": false,
+    "raw_activations_persisted": false,
+    "raw_logits_persisted": false,
+    "wandb_mode": "offline",
+    "wandb_scalar_and_digest_only": true
+  },
+  "prompt_fixture_bindings": {
+    "condition_evaluations_per_model": 348,
+    "duplicate_control_forward_passes": 0,
+    "pair_count": 5,
+    "pairs": [
+      {
+        "control_canonical_sha256": "6ead696ff349b8c0302862d450c3340a7ae72177660f752f41f22120cdf15639",
+        "control_forward_pass_deduplicated": true,
+        "control_prompt_set_id": "letters_multitemplate_shuffled_labels_v0",
+        "forward_pass_source": "letters_multitemplate_v0",
+        "index_field": "line_index",
+        "positive_canonical_sha256": "a260bb1d103b8f021dcfcc7885399e4a091e54ae38d6327acb0763a9469cae91",
+        "positive_prompt_set_id": "letters_multitemplate_v0",
+        "prompt_count": 48,
+        "prompt_text_template_and_label_identity_verified": true,
+        "structural_assignment_differs": true,
+        "structure_label_count": 12,
+        "structure_type": "line",
+        "template_count": 4,
+        "template_ids": [
+          "current_item",
+          "focus_on",
+          "marked_letter",
+          "target_letter"
+        ]
+      },
+      {
+        "control_canonical_sha256": "c248ba8726c4ab281fa244977a12675b50b2e2b66a1d9c6b5ee03c4c6e9603e4",
+        "control_forward_pass_deduplicated": true,
+        "control_prompt_set_id": "clock_hours_shuffled_labels_v0",
+        "forward_pass_source": "clock_hours_v0",
+        "index_field": "cycle_index",
+        "positive_canonical_sha256": "0b367f6f6c086e79ba2306fb93b68c8f0806906e46c1f87b51d64a17db4f3839",
+        "positive_prompt_set_id": "clock_hours_v0",
+        "prompt_count": 36,
+        "prompt_text_template_and_label_identity_verified": true,
+        "structural_assignment_differs": true,
+        "structure_label_count": 12,
+        "structure_type": "cycle",
+        "template_count": 3,
+        "template_ids": [
+          "step_forward",
+          "successor_after",
+          "successor_of"
+        ]
+      },
+      {
+        "control_canonical_sha256": "0d8461395b0f846b7e36587598586a89ac20c581bb8dc6d75de8b0ac59107706",
+        "control_forward_pass_deduplicated": true,
+        "control_prompt_set_id": "compass_octants_shuffled_labels_v0",
+        "forward_pass_source": "compass_octants_v0",
+        "index_field": "cycle_index",
+        "positive_canonical_sha256": "7573923871d0cea8c12dcb8112a2b96beb17a8318debf147a62357cbb530f9bd",
+        "positive_prompt_set_id": "compass_octants_v0",
+        "prompt_count": 24,
+        "prompt_text_template_and_label_identity_verified": true,
+        "structural_assignment_differs": true,
+        "structure_label_count": 8,
+        "structure_type": "cycle",
+        "template_count": 3,
+        "template_ids": [
+          "step_forward",
+          "successor_after",
+          "successor_of"
+        ]
+      },
+      {
+        "control_canonical_sha256": "4b4c61a1eeeb21f19ad33db5668d7913f81d1b94a6e2c8a6e526e3062ad48125",
+        "control_forward_pass_deduplicated": true,
+        "control_prompt_set_id": "chromatic_notes_shuffled_labels_v0",
+        "forward_pass_source": "chromatic_notes_v0",
+        "index_field": "cycle_index",
+        "positive_canonical_sha256": "1d47f51e46a3fb5c4782d13831fba5a789566cf931463d4d75d5565259d3718e",
+        "positive_prompt_set_id": "chromatic_notes_v0",
+        "prompt_count": 36,
+        "prompt_text_template_and_label_identity_verified": true,
+        "structural_assignment_differs": true,
+        "structure_label_count": 12,
+        "structure_type": "cycle",
+        "template_count": 3,
+        "template_ids": [
+          "step_forward",
+          "successor_after",
+          "successor_of"
+        ]
+      },
+      {
+        "control_canonical_sha256": "1b3cce9d4c26e352890b1febd65bbde16d75d0e4a878b74bf61572c4f8e22eef",
+        "control_forward_pass_deduplicated": true,
+        "control_prompt_set_id": "mod10_residues_shuffled_labels_v0",
+        "forward_pass_source": "mod10_residues_v0",
+        "index_field": "cycle_index",
+        "positive_canonical_sha256": "5ed3bc0e573cf8eced66170d76481e2902ec59fb5a616fd273657c3e0bbbd788",
+        "positive_prompt_set_id": "mod10_residues_v0",
+        "prompt_count": 30,
+        "prompt_text_template_and_label_identity_verified": true,
+        "structural_assignment_differs": true,
+        "structure_label_count": 10,
+        "structure_type": "cycle",
+        "template_count": 3,
+        "template_ids": [
+          "step_forward",
+          "successor_after",
+          "successor_of"
+        ]
+      }
+    ],
+    "prompt_count_per_model": 174
+  },
+  "resource_preflight_contract": {
+    "available_memory_source": "vm_stat_free_plus_inactive_plus_speculative_pages_times_page_size",
+    "checks": [
+      "before_child_start",
+      "after_model_load",
+      "before_each_prompt_family",
+      "after_each_prompt_family",
+      "after_child_exit"
+    ],
+    "child_exit_required": true,
+    "declared_model_weight_bytes_source": "sum_regular_model_weight_files_in_exact_pinned_snapshot_without_loading_model",
+    "physical_memory_source": "sysctl_hw_memsize",
+    "post_child_exit_available_memory_minimum_fraction_of_preload": 0.9,
+    "preload_available_memory_minimum": "ceil(1.35_times_declared_model_weight_bytes)_plus_8_GiB",
+    "resource_failure_action": "abort_preserve_receipt_and_require_new_explicit_decision",
+    "runner_preflight_reads_model_cache": false,
+    "runtime_available_memory_floor_gib": 8,
+    "swap_delta_from_child_preload_baseline_bytes_maximum": 0,
+    "swap_used_source": "sysctl_vm_swapusage_used_bytes"
+  },
+  "runner_contract": {
+    "architecture": "parent_orchestrator_plus_one_fresh_child_process_per_model",
+    "automatic_retry": "forbidden",
+    "child_must_exit_before_next_model": true,
+    "child_process_concurrency": 1,
+    "condition_evaluation_count_total": 696,
+    "deterministic_eval_mode": true,
+    "family_activations_released_after_aggregate": true,
+    "forward_prompt_count_total": 348,
+    "local_files_only": true,
+    "logits_retained": false,
+    "microbatch_size": 1,
+    "model_order": [
+      "pythia410m",
+      "pythia12b"
+    ],
+    "network_access": "forbidden",
+    "partial_model_report_published_on_stop": true,
+    "raw_activations_persisted": false,
+    "sampling": "disabled",
+    "selected_layers_only_copied_to_cpu_float32": true
+  },
+  "schema_version": "sno.neural_geometry_capacity_jump_analysis_runner_contract.v1",
+  "scientific_claim_ready": false,
+  "upstream_bindings": {
+    "capacity_jump_preregistration": {
+      "canonical_sha256": "f43ba033668c16c504469ba91993b83333b28349321b50819a7d296bad672931",
+      "id": "neural_geometry_capacity_jump_410m_12b_v1",
+      "path": "protocols/measurement_contracts/neural_geometry_capacity_jump_preregistration_v1.json"
+    },
+    "model_registry": {
+      "canonical_sha256": "d9bd80ebc2b38b23bdcab6f6e69eeb4b1f9b58a9ecfd7094b37729cb12d00595",
+      "path": "protocols/models/small_causal_lms_v0.json"
+    },
+    "stage2g_v3_failure_review": {
+      "bound_transitively_by_preregistration": true,
+      "path": "docs/reviews/stage2g-v3-development-failure-review-2026-08-04.md",
+      "stage2g_role_reopened": false,
+      "stage2g_support_read": false
+    }
+  }
+}

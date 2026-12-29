@@ -1,0 +1,849 @@
+{
+  "claim_classification": "family_disposition_not_benchmark_evidence",
+  "evidence_class": "STAGE1_RETROSPECTIVE_FAMILY_DISPOSITION_METADATA",
+  "gate_results_recomputed": false,
+  "historical_gate_report_attestation": {
+    "artifact_uri": "lab://neural-geometry-lab/reports/pythia6_9b-counterfactual/gate_report.json",
+    "attestation_id": "historical_pythia6_9b_g3_g5_failure_v1",
+    "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+    "binding_basis": "registry_historical_reference_only_not_confirmatory_provenance",
+    "claim_classification": "computed_gate_report_not_benchmark_claim",
+    "evidence_class": "BENCHMARK_GATE_REPORT_COMPUTED",
+    "failed_gate_ids": [
+      "G3_CONTROL_EXPECTATIONS",
+      "G5_TOPOLOGY_VALIDITY"
+    ],
+    "gate_report_id": "gate_report_cyclic_weekday_month_contract_v0",
+    "gate_results": [
+      {
+        "blocks_claims": true,
+        "gate_id": "G1_CONTRACT_INTEGRITY",
+        "status": "PASS"
+      },
+      {
+        "blocks_claims": true,
+        "gate_id": "G2_SPLIT_ISOLATION",
+        "status": "PASS"
+      },
+      {
+        "blocks_claims": true,
+        "gate_id": "G3_CONTROL_EXPECTATIONS",
+        "status": "FAIL"
+      },
+      {
+        "blocks_claims": true,
+        "gate_id": "G4_STATISTICAL_VALIDITY",
+        "status": "PASS"
+      },
+      {
+        "blocks_claims": true,
+        "gate_id": "G5_TOPOLOGY_VALIDITY",
+        "status": "FAIL"
+      },
+      {
+        "blocks_claims": true,
+        "gate_id": "G6_REPORT_COMPLETENESS",
+        "status": "PASS"
+      },
+      {
+        "blocks_claims": true,
+        "gate_id": "G7_CLAIM_BOUNDARY",
+        "status": "PASS"
+      }
+    ],
+    "human_review_required": true,
+    "lineage_id": "lineage_pythia6_9b_bf8161eb840d3f2e8e9d",
+    "model_key": "pythia6_9b",
+    "model_revision": "372b1c08d9b5b0fc18ce86bbf294930e26e66ed5",
+    "overall_status": "FAIL",
+    "run_id": "cyclic_payload_aa04b9f21c538b9f",
+    "run_manifest_id": "run_manifest_cyclic_weekday_month_pythia6_9b_contract_v0",
+    "schema_version": "sno.gate_report.v0",
+    "sha256": "e3c7eaea086330c916ed2f6d413476a45d9669c4e6cc64758f16239ff79a40d7",
+    "source_report_has_typed_lineage_binding": false
+  },
+  "limitations": [
+    "metadata-only Stage 1 disposition matrix; raw payload bytes were not read, moved, rehashed, or rewritten",
+    "closure is by exact exclusion of eight legacy payloads, not by scientific validation",
+    "the historical report lacks a typed lineage field; its hash is bound through a governed exploratory attestation",
+    "layer, prompt-family, and control-role outcomes are not inferred where structured gate evidence is unavailable"
+  ],
+  "matrix_id": "pythia_cyclic_family_disposition_2026_07_15_v1",
+  "policy": {
+    "family_conclusions_require_superseding_confirmatory_dispositions": true,
+    "historical_gate_reference_does_not_restore_confirmatory_provenance": true,
+    "missing_gate_report_means_not_evaluated": true,
+    "payload_files_moved_or_rewritten": false,
+    "quarantined_payloads_are_excluded_from_gating_aggregation_and_claims": true
+  },
+  "raw_payloads_inspected": false,
+  "rows": [
+    {
+      "aggregate_conclusion_included": false,
+      "artifact_set_sha256": "aa87ab4631b67ec9230a1e4e8045cf86b80d1fb91bfde042b8649b19292fc538",
+      "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+      "dimension_coverage": {
+        "control_role_outcomes": "not_evaluated_quarantined",
+        "layer_outcomes": "not_evaluated_quarantined",
+        "prompt_family_outcomes": "not_evaluated_quarantined"
+      },
+      "disposition_status": "quarantined_exploratory_only",
+      "disposition_subject_sha256": "ff13c42e1bc6ebcdf7e79c3cc3e60d686b0587e95e2a08149ffd4163f3869ad6",
+      "family_aggregation_authorized": false,
+      "gate_report": {
+        "attestation_id": null,
+        "availability": "unavailable_not_recomputed",
+        "failed_gate_ids": [],
+        "gate_results": [
+          {
+            "blocks_claims": true,
+            "gate_id": "G1_CONTRACT_INTEGRITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G2_SPLIT_ISOLATION",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G3_CONTROL_EXPECTATIONS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G4_STATISTICAL_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G5_TOPOLOGY_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G6_REPORT_COMPLETENESS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G7_CLAIM_BOUNDARY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          }
+        ],
+        "overall_status": null
+      },
+      "identity_sha256": "bade4e91a0b153e289c7c1d7ace7211ce23dc4cd0c857bd7951dcea15c08c99d",
+      "lineage_id": "lineage_pythia12b_bade4e91a0b153e289c7",
+      "manifest_id_collision": true,
+      "missing_or_invalid_confirmatory_provenance": [
+        "hardware",
+        "origin_git_commit",
+        "runtime_versions",
+        "uv_lock_sha256",
+        "worktree_dirty"
+      ],
+      "model_key": "pythia12b",
+      "model_revision": "39c1bd94f9dbe4ebd1d191f364cb33a2e5c47707",
+      "observer_frame": {
+        "aggregation": "mean_final_token_state",
+        "distance_metrics": [
+          "cosine_distance",
+          "euclidean_distance"
+        ],
+        "layer_indices": [
+          18,
+          36
+        ],
+        "token_position": "final_token"
+      },
+      "payload_preserved_in_place": true,
+      "reason_codes": [
+        "missing_or_invalid_confirmatory_provenance_hardware",
+        "missing_or_invalid_confirmatory_provenance_origin_git_commit",
+        "missing_or_invalid_confirmatory_provenance_runtime_versions",
+        "missing_or_invalid_confirmatory_provenance_uv_lock_sha256",
+        "missing_or_invalid_confirmatory_provenance_worktree_dirty",
+        "run_manifest_id_collision"
+      ],
+      "retrospective_gating_authorized": false,
+      "run_id": "cyclic_payload_5c47ae842c82369d",
+      "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+      "scientific_claim_authorized": false
+    },
+    {
+      "aggregate_conclusion_included": false,
+      "artifact_set_sha256": "e60a7a99b7f83892d8e00c4b4e39c14e9fbeb88437eabb479d85ea3939f77487",
+      "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+      "dimension_coverage": {
+        "control_role_outcomes": "not_evaluated_quarantined",
+        "layer_outcomes": "not_evaluated_quarantined",
+        "prompt_family_outcomes": "not_evaluated_quarantined"
+      },
+      "disposition_status": "quarantined_exploratory_only",
+      "disposition_subject_sha256": "8bf72044f8bb7a21ba02f35e7862a2e6c578c53aab22cb141c6bd5c1b9269360",
+      "family_aggregation_authorized": false,
+      "gate_report": {
+        "attestation_id": null,
+        "availability": "unavailable_not_recomputed",
+        "failed_gate_ids": [],
+        "gate_results": [
+          {
+            "blocks_claims": true,
+            "gate_id": "G1_CONTRACT_INTEGRITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G2_SPLIT_ISOLATION",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G3_CONTROL_EXPECTATIONS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G4_STATISTICAL_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G5_TOPOLOGY_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G6_REPORT_COMPLETENESS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G7_CLAIM_BOUNDARY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          }
+        ],
+        "overall_status": null
+      },
+      "identity_sha256": "66cc47040814866ab1c9773da2dc95296f833cf2af2e4214ae3c0e1222c60fb7",
+      "lineage_id": "lineage_pythia160m_66cc47040814866ab1c9",
+      "manifest_id_collision": true,
+      "missing_or_invalid_confirmatory_provenance": [
+        "hardware",
+        "origin_git_commit",
+        "runtime_versions",
+        "uv_lock_sha256",
+        "worktree_dirty"
+      ],
+      "model_key": "pythia160m",
+      "model_revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+      "observer_frame": {
+        "aggregation": "mean_final_token_state",
+        "distance_metrics": [
+          "cosine_distance",
+          "euclidean_distance"
+        ],
+        "layer_indices": [
+          6,
+          12
+        ],
+        "token_position": "final_token"
+      },
+      "payload_preserved_in_place": true,
+      "reason_codes": [
+        "missing_or_invalid_confirmatory_provenance_hardware",
+        "missing_or_invalid_confirmatory_provenance_origin_git_commit",
+        "missing_or_invalid_confirmatory_provenance_runtime_versions",
+        "missing_or_invalid_confirmatory_provenance_uv_lock_sha256",
+        "missing_or_invalid_confirmatory_provenance_worktree_dirty",
+        "run_manifest_id_collision"
+      ],
+      "retrospective_gating_authorized": false,
+      "run_id": "cyclic_payload_beb9e14afbf5c7c4",
+      "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+      "scientific_claim_authorized": false
+    },
+    {
+      "aggregate_conclusion_included": false,
+      "artifact_set_sha256": "ddbcfacde4756258de0cc801acaa499ffa76a0ce0ce98172d249ea62fceacc5e",
+      "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+      "dimension_coverage": {
+        "control_role_outcomes": "not_evaluated_quarantined",
+        "layer_outcomes": "not_evaluated_quarantined",
+        "prompt_family_outcomes": "not_evaluated_quarantined"
+      },
+      "disposition_status": "quarantined_exploratory_only",
+      "disposition_subject_sha256": "44ffc49a6c6c1c87cb7ef8a924d57d120a1dccd9aa40e578e38656a0f40ee682",
+      "family_aggregation_authorized": false,
+      "gate_report": {
+        "attestation_id": null,
+        "availability": "unavailable_not_recomputed",
+        "failed_gate_ids": [],
+        "gate_results": [
+          {
+            "blocks_claims": true,
+            "gate_id": "G1_CONTRACT_INTEGRITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G2_SPLIT_ISOLATION",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G3_CONTROL_EXPECTATIONS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G4_STATISTICAL_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G5_TOPOLOGY_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G6_REPORT_COMPLETENESS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G7_CLAIM_BOUNDARY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          }
+        ],
+        "overall_status": null
+      },
+      "identity_sha256": "d07127721f2bceeaabac981e6be98aff4ea296b3f01dc1b1c520182b05d15cc5",
+      "lineage_id": "lineage_pythia1_4b_d07127721f2bceeaabac",
+      "manifest_id_collision": true,
+      "missing_or_invalid_confirmatory_provenance": [
+        "hardware",
+        "origin_git_commit",
+        "runtime_versions",
+        "uv_lock_sha256",
+        "worktree_dirty"
+      ],
+      "model_key": "pythia1_4b",
+      "model_revision": "554d9c1bae3877f740aece41feb90f912cf9fedc",
+      "observer_frame": {
+        "aggregation": "mean_final_token_state",
+        "distance_metrics": [
+          "cosine_distance",
+          "euclidean_distance"
+        ],
+        "layer_indices": [
+          12,
+          24
+        ],
+        "token_position": "final_token"
+      },
+      "payload_preserved_in_place": true,
+      "reason_codes": [
+        "missing_or_invalid_confirmatory_provenance_hardware",
+        "missing_or_invalid_confirmatory_provenance_origin_git_commit",
+        "missing_or_invalid_confirmatory_provenance_runtime_versions",
+        "missing_or_invalid_confirmatory_provenance_uv_lock_sha256",
+        "missing_or_invalid_confirmatory_provenance_worktree_dirty",
+        "run_manifest_id_collision"
+      ],
+      "retrospective_gating_authorized": false,
+      "run_id": "cyclic_payload_e7d2eaddf6452fb0",
+      "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+      "scientific_claim_authorized": false
+    },
+    {
+      "aggregate_conclusion_included": false,
+      "artifact_set_sha256": "3197e82a3a784648deeb6c810ccbd3ce24b68e8034f0ed2caba876650ead90e8",
+      "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+      "dimension_coverage": {
+        "control_role_outcomes": "not_evaluated_quarantined",
+        "layer_outcomes": "not_evaluated_quarantined",
+        "prompt_family_outcomes": "not_evaluated_quarantined"
+      },
+      "disposition_status": "quarantined_exploratory_only",
+      "disposition_subject_sha256": "1a8e9ea37bb26c990da3a6136b0b0407b25cbd0cb277973cee7029850b9588e3",
+      "family_aggregation_authorized": false,
+      "gate_report": {
+        "attestation_id": null,
+        "availability": "unavailable_not_recomputed",
+        "failed_gate_ids": [],
+        "gate_results": [
+          {
+            "blocks_claims": true,
+            "gate_id": "G1_CONTRACT_INTEGRITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G2_SPLIT_ISOLATION",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G3_CONTROL_EXPECTATIONS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G4_STATISTICAL_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G5_TOPOLOGY_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G6_REPORT_COMPLETENESS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G7_CLAIM_BOUNDARY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          }
+        ],
+        "overall_status": null
+      },
+      "identity_sha256": "87fbf7c436d33322139d493fb4b03bcbf411d1f709fb4c69843223469940a985",
+      "lineage_id": "lineage_pythia1b_87fbf7c436d33322139d",
+      "manifest_id_collision": true,
+      "missing_or_invalid_confirmatory_provenance": [
+        "hardware",
+        "origin_git_commit",
+        "runtime_versions",
+        "uv_lock_sha256",
+        "worktree_dirty"
+      ],
+      "model_key": "pythia1b",
+      "model_revision": "7199d8fc61a6d565cd1f3c62bf11525b563e13b2",
+      "observer_frame": {
+        "aggregation": "mean_final_token_state",
+        "distance_metrics": [
+          "cosine_distance",
+          "euclidean_distance"
+        ],
+        "layer_indices": [
+          8,
+          16
+        ],
+        "token_position": "final_token"
+      },
+      "payload_preserved_in_place": true,
+      "reason_codes": [
+        "missing_or_invalid_confirmatory_provenance_hardware",
+        "missing_or_invalid_confirmatory_provenance_origin_git_commit",
+        "missing_or_invalid_confirmatory_provenance_runtime_versions",
+        "missing_or_invalid_confirmatory_provenance_uv_lock_sha256",
+        "missing_or_invalid_confirmatory_provenance_worktree_dirty",
+        "run_manifest_id_collision"
+      ],
+      "retrospective_gating_authorized": false,
+      "run_id": "cyclic_payload_6e8f9e98f6f9e527",
+      "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+      "scientific_claim_authorized": false
+    },
+    {
+      "aggregate_conclusion_included": false,
+      "artifact_set_sha256": "9e2879e4b38a372efd76e717fb3bc064d991f18d65c01efa6a63a03c4ca4ec92",
+      "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+      "dimension_coverage": {
+        "control_role_outcomes": "not_evaluated_quarantined",
+        "layer_outcomes": "not_evaluated_quarantined",
+        "prompt_family_outcomes": "not_evaluated_quarantined"
+      },
+      "disposition_status": "quarantined_exploratory_only",
+      "disposition_subject_sha256": "d83bbac1db16df8cde0cbbcb2646aa0ec3a3f11f9c71b5adb55abcc0985656c3",
+      "family_aggregation_authorized": false,
+      "gate_report": {
+        "attestation_id": null,
+        "availability": "unavailable_not_recomputed",
+        "failed_gate_ids": [],
+        "gate_results": [
+          {
+            "blocks_claims": true,
+            "gate_id": "G1_CONTRACT_INTEGRITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G2_SPLIT_ISOLATION",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G3_CONTROL_EXPECTATIONS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G4_STATISTICAL_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G5_TOPOLOGY_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G6_REPORT_COMPLETENESS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G7_CLAIM_BOUNDARY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          }
+        ],
+        "overall_status": null
+      },
+      "identity_sha256": "762efab963647c3bd9a4a3b9ba1639229a238f73d263019dc262aa8c33e994d8",
+      "lineage_id": "lineage_pythia2_8b_762efab963647c3bd9a4",
+      "manifest_id_collision": true,
+      "missing_or_invalid_confirmatory_provenance": [
+        "hardware",
+        "origin_git_commit",
+        "runtime_versions",
+        "uv_lock_sha256",
+        "worktree_dirty"
+      ],
+      "model_key": "pythia2_8b",
+      "model_revision": "7d977fed8c4ce9649816af8cd5fe36a639cbe5b2",
+      "observer_frame": {
+        "aggregation": "mean_final_token_state",
+        "distance_metrics": [
+          "cosine_distance",
+          "euclidean_distance"
+        ],
+        "layer_indices": [
+          16,
+          32
+        ],
+        "token_position": "final_token"
+      },
+      "payload_preserved_in_place": true,
+      "reason_codes": [
+        "missing_or_invalid_confirmatory_provenance_hardware",
+        "missing_or_invalid_confirmatory_provenance_origin_git_commit",
+        "missing_or_invalid_confirmatory_provenance_runtime_versions",
+        "missing_or_invalid_confirmatory_provenance_uv_lock_sha256",
+        "missing_or_invalid_confirmatory_provenance_worktree_dirty",
+        "run_manifest_id_collision"
+      ],
+      "retrospective_gating_authorized": false,
+      "run_id": "cyclic_payload_152580c30c26faa8",
+      "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+      "scientific_claim_authorized": false
+    },
+    {
+      "aggregate_conclusion_included": false,
+      "artifact_set_sha256": "f0d95843be9b2f6c6dbda924fbd369ebec0f6a93577d6c6c6390041d99532c71",
+      "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+      "dimension_coverage": {
+        "control_role_outcomes": "not_evaluated_quarantined",
+        "layer_outcomes": "not_evaluated_quarantined",
+        "prompt_family_outcomes": "not_evaluated_quarantined"
+      },
+      "disposition_status": "quarantined_exploratory_only",
+      "disposition_subject_sha256": "cda615397d35b7387c6429a364408c3d7cc215309790d4598dd5bcd6a5cd76d4",
+      "family_aggregation_authorized": false,
+      "gate_report": {
+        "attestation_id": null,
+        "availability": "unavailable_not_recomputed",
+        "failed_gate_ids": [],
+        "gate_results": [
+          {
+            "blocks_claims": true,
+            "gate_id": "G1_CONTRACT_INTEGRITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G2_SPLIT_ISOLATION",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G3_CONTROL_EXPECTATIONS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G4_STATISTICAL_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G5_TOPOLOGY_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G6_REPORT_COMPLETENESS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G7_CLAIM_BOUNDARY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          }
+        ],
+        "overall_status": null
+      },
+      "identity_sha256": "94134f7ee1b4eafeebb9d1938095c6620738f8c8f4f653e7f98e071fd62200cf",
+      "lineage_id": "lineage_pythia410m_94134f7ee1b4eafeebb9",
+      "manifest_id_collision": true,
+      "missing_or_invalid_confirmatory_provenance": [
+        "hardware",
+        "origin_git_commit",
+        "runtime_versions",
+        "uv_lock_sha256",
+        "worktree_dirty"
+      ],
+      "model_key": "pythia410m",
+      "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+      "observer_frame": {
+        "aggregation": "mean_final_token_state",
+        "distance_metrics": [
+          "cosine_distance",
+          "euclidean_distance"
+        ],
+        "layer_indices": [
+          12,
+          24
+        ],
+        "token_position": "final_token"
+      },
+      "payload_preserved_in_place": true,
+      "reason_codes": [
+        "missing_or_invalid_confirmatory_provenance_hardware",
+        "missing_or_invalid_confirmatory_provenance_origin_git_commit",
+        "missing_or_invalid_confirmatory_provenance_runtime_versions",
+        "missing_or_invalid_confirmatory_provenance_uv_lock_sha256",
+        "missing_or_invalid_confirmatory_provenance_worktree_dirty",
+        "run_manifest_id_collision"
+      ],
+      "retrospective_gating_authorized": false,
+      "run_id": "cyclic_payload_e3331a9e828868f2",
+      "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+      "scientific_claim_authorized": false
+    },
+    {
+      "aggregate_conclusion_included": false,
+      "artifact_set_sha256": "bb4dff247c0e97f65cdd04d604b6d10311666a40998c83cfb117c2665f2831ea",
+      "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+      "dimension_coverage": {
+        "control_role_outcomes": "run_aggregate_only",
+        "layer_outcomes": "not_reported_at_gate_granularity",
+        "prompt_family_outcomes": "not_reported_at_gate_granularity"
+      },
+      "disposition_status": "quarantined_exploratory_only",
+      "disposition_subject_sha256": "6c6cfcd479c63aaa141f237a3b5c28584ab501c98c6bf748140e62f74642df1a",
+      "family_aggregation_authorized": false,
+      "gate_report": {
+        "attestation_id": "historical_pythia6_9b_g3_g5_failure_v1",
+        "availability": "historical_claim_blocking_reference",
+        "failed_gate_ids": [
+          "G3_CONTROL_EXPECTATIONS",
+          "G5_TOPOLOGY_VALIDITY"
+        ],
+        "gate_results": [
+          {
+            "blocks_claims": true,
+            "gate_id": "G1_CONTRACT_INTEGRITY",
+            "status": "PASS"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G2_SPLIT_ISOLATION",
+            "status": "PASS"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G3_CONTROL_EXPECTATIONS",
+            "status": "FAIL"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G4_STATISTICAL_VALIDITY",
+            "status": "PASS"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G5_TOPOLOGY_VALIDITY",
+            "status": "FAIL"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G6_REPORT_COMPLETENESS",
+            "status": "PASS"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G7_CLAIM_BOUNDARY",
+            "status": "PASS"
+          }
+        ],
+        "overall_status": "FAIL"
+      },
+      "identity_sha256": "bf8161eb840d3f2e8e9d710449dd8d00f37757714d71426e3b4ad1c05eefd3a1",
+      "lineage_id": "lineage_pythia6_9b_bf8161eb840d3f2e8e9d",
+      "manifest_id_collision": false,
+      "missing_or_invalid_confirmatory_provenance": [
+        "hardware",
+        "origin_git_commit",
+        "runtime_versions",
+        "uv_lock_sha256",
+        "worktree_dirty"
+      ],
+      "model_key": "pythia6_9b",
+      "model_revision": "372b1c08d9b5b0fc18ce86bbf294930e26e66ed5",
+      "observer_frame": {
+        "aggregation": "mean_final_token_state",
+        "distance_metrics": [
+          "cosine_distance",
+          "euclidean_distance"
+        ],
+        "layer_indices": [
+          16,
+          32
+        ],
+        "token_position": "final_token"
+      },
+      "payload_preserved_in_place": true,
+      "reason_codes": [
+        "missing_or_invalid_confirmatory_provenance_hardware",
+        "missing_or_invalid_confirmatory_provenance_origin_git_commit",
+        "missing_or_invalid_confirmatory_provenance_runtime_versions",
+        "missing_or_invalid_confirmatory_provenance_uv_lock_sha256",
+        "missing_or_invalid_confirmatory_provenance_worktree_dirty"
+      ],
+      "retrospective_gating_authorized": false,
+      "run_id": "cyclic_payload_aa04b9f21c538b9f",
+      "run_manifest_id": "run_manifest_cyclic_weekday_month_pythia6_9b_contract_v0",
+      "scientific_claim_authorized": false
+    },
+    {
+      "aggregate_conclusion_included": false,
+      "artifact_set_sha256": "423a8e22b177a9d8d091df0339418ae3902937c73efa3484213491aa29aaf68b",
+      "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+      "dimension_coverage": {
+        "control_role_outcomes": "not_evaluated_quarantined",
+        "layer_outcomes": "not_evaluated_quarantined",
+        "prompt_family_outcomes": "not_evaluated_quarantined"
+      },
+      "disposition_status": "quarantined_exploratory_only",
+      "disposition_subject_sha256": "a403132776ee6f146c455587d0ec31bc67cf35edf4cf5687d5f8e29cfc459452",
+      "family_aggregation_authorized": false,
+      "gate_report": {
+        "attestation_id": null,
+        "availability": "unavailable_not_recomputed",
+        "failed_gate_ids": [],
+        "gate_results": [
+          {
+            "blocks_claims": true,
+            "gate_id": "G1_CONTRACT_INTEGRITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G2_SPLIT_ISOLATION",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G3_CONTROL_EXPECTATIONS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G4_STATISTICAL_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G5_TOPOLOGY_VALIDITY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G6_REPORT_COMPLETENESS",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          },
+          {
+            "blocks_claims": true,
+            "gate_id": "G7_CLAIM_BOUNDARY",
+            "status": "NOT_EVALUATED_QUARANTINED"
+          }
+        ],
+        "overall_status": null
+      },
+      "identity_sha256": "fc01a1234071470116cd7fa467ec058d07f885c7a96221d4fb4538c43b096049",
+      "lineage_id": "lineage_pythia70m_fc01a1234071470116cd",
+      "manifest_id_collision": true,
+      "missing_or_invalid_confirmatory_provenance": [
+        "hardware",
+        "origin_git_commit",
+        "runtime_versions",
+        "uv_lock_sha256",
+        "worktree_dirty"
+      ],
+      "model_key": "pythia70m",
+      "model_revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c",
+      "observer_frame": {
+        "aggregation": "mean_final_token_state",
+        "distance_metrics": [
+          "cosine_distance",
+          "euclidean_distance"
+        ],
+        "layer_indices": [
+          0,
+          3,
+          6
+        ],
+        "token_position": "final_token"
+      },
+      "payload_preserved_in_place": true,
+      "reason_codes": [
+        "missing_or_invalid_confirmatory_provenance_hardware",
+        "missing_or_invalid_confirmatory_provenance_origin_git_commit",
+        "missing_or_invalid_confirmatory_provenance_runtime_versions",
+        "missing_or_invalid_confirmatory_provenance_uv_lock_sha256",
+        "missing_or_invalid_confirmatory_provenance_worktree_dirty",
+        "run_manifest_id_collision"
+      ],
+      "retrospective_gating_authorized": false,
+      "run_id": "cyclic_payload_78f4c9038a9be73e",
+      "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+      "scientific_claim_authorized": false
+    }
+  ],
+  "schema_version": "sno.retrospective_family_disposition_matrix.v1",
+  "source": {
+    "audit_sha256": "06e4b172424d7d2f2d19eeeec822c3e75a90b3aac2816e37777dbad4b47205fb",
+    "audit_subject_set_sha256": "b661a6061d12cd05a29d19cdff186e2d016c07780362e7c72e29aed4469a9d35",
+    "disposition_registry_id": "pythia_cyclic_legacy_disposition_2026_07_13_v1",
+    "disposition_sha256": "de9e6804f5d4fb3e17e3d6aaf72fd207378acbb39b7a3df63f21a53b126550c8"
+  },
+  "summary": {
+    "admitted_for_retrospective_gating_count": 0,
+    "available_gate_report_count": 1,
+    "excluded_from_aggregate_count": 8,
+    "family_conclusion_authorized": false,
+    "historical_failed_gate_report_count": 1,
+    "manifest_collision_payload_count": 7,
+    "payload_count": 8,
+    "quarantined_exploratory_only_count": 8,
+    "ready_for_bulk_gating": false,
+    "stage1_retrospective_closure_satisfied": true,
+    "unresolved_count": 0
+  }
+}

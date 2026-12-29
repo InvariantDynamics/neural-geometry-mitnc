@@ -1,0 +1,58 @@
+{
+  "authority_state": "VIEW_ONLY",
+  "bundle_contract_ref": "protocols/product_contracts/neural_atlas_bundle_v1.json",
+  "claim_classification": "pre_release_runtime_and_governance_review_not_hosted_scientific_or_release_evidence",
+  "evidence_class": "NEURAL_ATLAS_PRE_RELEASE_READINESS_REVIEW",
+  "hosted_environment_validated": false,
+  "hosted_release_preregistration_ref": "protocols/product_contracts/neural_atlas_hosted_release_preregistration_v1.json",
+  "hosted_release_ready": false,
+  "independent_assistive_technology_review_complete": false,
+  "loopback_runtime": {
+    "allowed_bind_hosts": [
+      "127.0.0.1",
+      "localhost"
+    ],
+    "required_negative_checks": {
+      "non_allowlisted_path_status": 404,
+      "post_method_status": 405
+    },
+    "required_response_headers": {
+      "Cache-Control": "no-store",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "Cross-Origin-Opener-Policy": "same-origin",
+      "Cross-Origin-Resource-Policy": "same-origin",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY"
+    }
+  },
+  "package_file_set": [
+    "local_runtime_launch.md",
+    "release_review.json",
+    "release_review.md",
+    "runtime_probe.json",
+    "validation.json"
+  ],
+  "product_proof_contract_ref": "protocols/product_contracts/neural_atlas_product_proof_v1.json",
+  "raw_payloads_included": false,
+  "release_authorized": false,
+  "report_schema_version": "sno.neural_atlas_release_review.v1",
+  "required_gates": [
+    "static_product_acceptance",
+    "exact_bundle_integrity",
+    "loopback_runtime_behavior",
+    "automated_accessibility_contract",
+    "independent_assistive_technology_review",
+    "hosted_environment_validation",
+    "release_authority"
+  ],
+  "schema_version": "sno.neural_atlas_release_review_contract.v1",
+  "scientific_claim_ready": false,
+  "status_policy": {
+    "go_state": "GO_HOSTED_RELEASE",
+    "no_go_state": "NO_GO_HOSTED_RELEASE",
+    "release_requires_all_gates_pass": true
+  },
+  "tls_validated": false
+}

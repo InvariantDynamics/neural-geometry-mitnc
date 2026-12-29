@@ -1,0 +1,21 @@
+{
+  "active_view": "overview",
+  "claim_classification": "review_view_state_not_source_measurement_model_or_scientific_evidence",
+  "created_at": "2026-08-04T23:30:00Z",
+  "evidence_class": "NEURAL_ATLAS_METADATA_ONLY_REVIEW_VIEW_STATE",
+  "gate_filter": "PASS",
+  "hidden_failure_count": 2,
+  "raw_payloads_included": false,
+  "read_model_canonical_sha256": "c26b8a1bfe755e8c7c8d9ef991ab058be73ea35878ad952472c73f5a72d017ec",
+  "research_recomputation_performed": false,
+  "reviewer_annotation": {
+    "classification": "REVIEWER_ANNOTATION_NOT_SOURCE_EVIDENCE",
+    "modifies_source_evidence": false,
+    "text": "Preserve failure; reviewer annotation only."
+  },
+  "schema_version": "sno.neural_atlas_review_view_state.v1",
+  "selected_artifact_id": "stage2g_v3_failure_review_payload_v1",
+  "selected_binding_id": "binding_v3_lgd_ordering",
+  "workspace_id": "neural_atlas_stage2g_v3_failure_review_v1",
+  "workspace_manifest_canonical_sha256": "61b7e9128e2d5f530f77bbfdb94fe9cddd7035d9f6120f7b2cbfb91113e5c374"
+}

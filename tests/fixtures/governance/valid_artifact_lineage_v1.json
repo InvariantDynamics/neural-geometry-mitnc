@@ -1,0 +1,26 @@
+{
+  "claim_classification": "artifact_lineage_contract_not_benchmark_evidence",
+  "evidence_class": "ARTIFACT_LINEAGE_CONTRACT",
+  "identity": {
+    "benchmark_id": "cyclic_weekday_month_v0",
+    "frame_policy": {
+      "layers": [
+        12,
+        24
+      ],
+      "token_position": "final_token"
+    },
+    "model_key": "pythia410m",
+    "model_revision": "a4f3d8d7e0d94a2d8444f2f26367f6bde3881c54",
+    "protocol_version": "sno.cyclic_benchmark_execution_plan.v0",
+    "run_id": "cyclic_payload_contract_fixture_v1"
+  },
+  "identity_sha256": "a5f56d58870b5c7f480795df1c5508944c962755796add1ec39997e65a1c55c6",
+  "limitations": [
+    "lineage identity only; not benchmark or SNO evidence",
+    "does not validate artifact content, topology recovery, behavior alignment, or steering"
+  ],
+  "lineage_id": "lineage_pythia410m_a5f56d58870b5c7f4807",
+  "raw_payloads_inspected": false,
+  "schema_version": "sno.artifact_lineage.v1"
+}

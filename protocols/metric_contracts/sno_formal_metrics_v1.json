@@ -1,0 +1,84 @@
+{
+  "calculation_binding_policy": {
+    "calculation_input_sha256": "canonical_json_sha256_over_observer_frame_and_calculation_inputs",
+    "calculation_inputs_embedded": true,
+    "raw_model_payloads_embedded": false,
+    "validation": "recompute_complete_report_and_require_exact_match"
+  },
+  "claim_classification": "formal_metric_implementation_not_sno_validity",
+  "evidence_class": "FORMAL_METRIC_IMPLEMENTATION_CONTRACT",
+  "limitations": [
+    "software semantics and deterministic reference contract only; not scientific metric validation",
+    "no v0 metric value may be converted into or promoted as a v1 metric value",
+    "the topology component consumes a bound external adapter attestation and does not validate its source report",
+    "a high score is frame-relative and does not establish topology, mechanism, behavior alignment, or safety"
+  ],
+  "metric_schema_version": "sno.formal_metrics.v1",
+  "metrics": {
+    "LGD_v1": {
+      "direction": "lower_is_better",
+      "equation": "mean_local(abs(d_M - alpha_F * d_F) / (d_M + epsilon_F))",
+      "local_support": "global_aggregate_over_all_evaluation_pairs_with_d_M_less_than_or_equal_to_local_radius_in_intrinsic_distance_unit_including_zero_distance_pairs",
+      "range": "[0,+inf)",
+      "unit": "dimensionless_mean_relative_local_geodesic_error"
+    },
+    "LGDisc_v1": {
+      "direction": "lower_is_better",
+      "equation": "1 - squared_norm(mean(unit_oriented_guidance_vectors))",
+      "range": "[0,1]",
+      "support": "at_least_two_nonzero_vectors_from_exact_declared_source_set_in_one_oriented_coordinate_frame",
+      "unit": "dimensionless_directional_variance"
+    },
+    "PSE_v1": {
+      "direction": "lower_is_better",
+      "equation": "mean(abs(d_M - alpha_F * d_F) / (d_M + epsilon_F))",
+      "range": "[0,+inf)",
+      "unit": "dimensionless_mean_relative_distance_error"
+    },
+    "PS_v1": {
+      "direction": "higher_is_better",
+      "equation": "1 - clip(PSE_v1, 0, 1)",
+      "range": "[0,1]",
+      "unit": "dimensionless_bounded_preservation_score"
+    },
+    "SO_v1": {
+      "coverage": "observed_support_mass / declared_support_mass",
+      "direction": "higher_is_better",
+      "equation": "MetricFidelity * Coverage * Stability * TopologyPreservation",
+      "metric_fidelity": "max(0, Spearman(d_M, alpha_F * d_F))",
+      "range": "[0,1]",
+      "stability": "minimum_recomputed_PS_over_exact_declared_frame_set_using_shared_evaluation_support_and_scale",
+      "topology_preservation": "binary_external_named_adapter_attestation_bound_by_result_id_and_sha256",
+      "unit": "dimensionless_multiplicative_observability_score"
+    }
+  },
+  "protocol_id": "sno_formal_metrics_v1_reference_contract",
+  "raw_payloads_required": false,
+  "scale_policy": {
+    "calibration_evaluation_pair_overlap": "must_equal_zero",
+    "commensurate_calibration_support": "must_be_empty",
+    "commensurate_units": "alpha_equals_one",
+    "disjoint_calibration_estimator": "sum(d_M*d_F)/sum(d_F^2)",
+    "evaluation_support_scale_fitting": "forbidden",
+    "noncommensurate_units": "alpha_locked_on_named_disjoint_calibration_support"
+  },
+  "schema_version": "sno.formal_metric_protocol.v1",
+  "scientific_claim_ready": false,
+  "support_policy": {
+    "calibration_support_identity": "named_disjoint_pair_membership_and_values_bound_by_canonical_sha256",
+    "complete_case_deletion": false,
+    "coverage_support_identity": "named_observed_and_declared_mass_inputs_bound_by_canonical_sha256",
+    "epsilon_policy": "max(1e-12_times_median_positive_intrinsic_evaluation_distance,ulp_of_that_median)",
+    "evaluation_support_identity": "named_pair_membership_and_values_bound_by_canonical_sha256",
+    "guidance_support_identity": "named_source_membership_bound_by_canonical_sha256",
+    "imputation": false,
+    "missing_or_nonfinite_value_policy": "fail_closed",
+    "pair_weighting": "uniform_over_preregistered_unordered_evaluation_pairs",
+    "stability_support_identity": "named_frame_membership_and_observed_distance_sets_bound_by_canonical_sha256"
+  },
+  "uncertainty_policy": {
+    "claim_thresholds": "not_defined_in_stage0",
+    "required_next_validation": "held_out_resampling_and_replication_in_stage2",
+    "stage0_output": "point_estimate_with_support_metadata_only"
+  }
+}

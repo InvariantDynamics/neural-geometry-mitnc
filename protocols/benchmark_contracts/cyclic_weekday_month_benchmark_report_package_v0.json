@@ -1,0 +1,127 @@
+{
+  "schema_version": "sno.benchmark_report_package.v0",
+  "report_package_id": "benchmark_report_package_cyclic_weekday_month_contract_v0",
+  "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+  "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+  "gate_report_id": "gate_report_cyclic_weekday_month_contract_v0",
+  "metric_bundle_manifest_id": "metric_bundle_manifest_cyclic_weekday_month_contract_v0",
+  "evidence_class": "BENCHMARK_REPORT_PACKAGE_CONTRACT",
+  "claim_classification": "benchmark_report_contract_only_not_benchmark_evidence",
+  "baselines": [
+    "flat_feature_model",
+    "randomized_label_control",
+    "degree_preserving_or_structure_shuffled_control"
+  ],
+  "controls": {
+    "positive_controls": [
+      "weekdays_cyclic_order",
+      "months_cyclic_order"
+    ],
+    "negative_controls": [
+      "letters_interval_order",
+      "shuffled_label_control"
+    ]
+  },
+  "statistics": {
+    "permutation_count": 10000,
+    "bootstrap_count": 10000,
+    "correction": "bonferroni",
+    "alpha": 0.025,
+    "effect_size": "dcor",
+    "cluster_unit": "concept_exemplar_template_seed_checkpoint"
+  },
+  "gate_results": [
+    {
+      "gate_id": "G1_CONTRACT_INTEGRITY",
+      "gate_name": "Contract integrity",
+      "threshold": "all required manifests and report fields validate",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "Report package fixture declares the required report boundary but does not run a benchmark.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G2_SPLIT_ISOLATION",
+      "gate_name": "Split isolation",
+      "threshold": "no unit, cluster, template, or seed leakage across split roles",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "Report package references the split contract; no benchmark output has been evaluated.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G3_CONTROL_EXPECTATIONS",
+      "gate_name": "Control behavior",
+      "threshold": "positive controls pass and negative controls fail before benchmark claims",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "Report package declares positive and negative controls but contains no benchmark outcomes.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G4_STATISTICAL_VALIDITY",
+      "gate_name": "Statistical validity",
+      "threshold": "cluster-aware inference, effect sizes, corrections, and replication are declared",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "Report package declares cluster-aware statistical metadata but does not include observed statistics.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G5_TOPOLOGY_VALIDITY",
+      "gate_name": "Topology validity",
+      "threshold": "topology summary method and failure modes are reported before topology claims",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "Report package reserves topology reporting without claiming topology recovery.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G6_REPORT_COMPLETENESS",
+      "gate_name": "Report completeness",
+      "threshold": "machine-readable report includes artifacts, limitations, controls, and failure taxonomy",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "Report package fixture includes the contract-only report completeness fields.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G7_CLAIM_BOUNDARY",
+      "gate_name": "Claim boundary",
+      "threshold": "claim class is explicit and excludes SNO, H1/H2, topology, behavior-alignment, and steering claims unless supported",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "Report package is explicitly contract-only and cannot support scientific or steering claims.",
+      "blocks_claims": true
+    }
+  ],
+  "metric_bundle_refs": [
+    "metric_bundle_manifest_cyclic_weekday_month_contract_v0"
+  ],
+  "failure_taxonomy": [
+    {
+      "failure_id": "contract_incomplete",
+      "severity": "blocking",
+      "trigger": "a required manifest, gate, control, statistic, limitation, or artifact reference is absent",
+      "response": "block benchmark claims and regenerate the report package from complete manifests"
+    },
+    {
+      "failure_id": "control_mismatch",
+      "severity": "blocking",
+      "trigger": "positive or negative controls do not match the declared control expectations",
+      "response": "block H1/H2 claims and preserve the failed control report for review"
+    },
+    {
+      "failure_id": "statistical_unit_violation",
+      "severity": "blocking",
+      "trigger": "resampling or inference uses prompt-level units instead of concept-exemplar-template-seed-checkpoint clusters",
+      "response": "reject the report package and rerun with cluster-aware inference"
+    }
+  ],
+  "limitations": [
+    "benchmark report package contract only; not benchmark evidence",
+    "declares report boundary, baselines, controls, statistics, gate results, metric-bundle references, and failure taxonomy without storing benchmark outputs in Git",
+    "does not validate Projection Shadow, Structural Observability, LGD, OME, topology, behavior alignment, H1, H2, or steering claims",
+    "requires benchmark-emitted activation, behavior, metric-bundle, and gate outputs before use in research or product claims"
+  ]
+}

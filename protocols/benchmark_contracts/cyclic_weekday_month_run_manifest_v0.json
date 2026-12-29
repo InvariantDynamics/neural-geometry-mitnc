@@ -1,0 +1,84 @@
+{
+  "schema_version": "sno.benchmark_run_manifest.v0",
+  "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+  "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+  "evidence_class": "BENCHMARK_RUN_MANIFEST_CONTRACT",
+  "claim_classification": "run_manifest_contract_only_not_benchmark_evidence",
+  "model_ref": {
+    "registry_id": "small_causal_lms_v0",
+    "model_key": "pythia410m",
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e"
+  },
+  "frame_policy": {
+    "layer_indices": [
+      12,
+      24
+    ],
+    "token_position": "final_token",
+    "distance_metrics": [
+      "cosine_distance",
+      "euclidean_distance"
+    ],
+    "aggregation": "mean_final_token_state"
+  },
+  "split_manifest_id": "split_cyclic_weekday_month_v0",
+  "gate_report_id": "gate_report_cyclic_weekday_month_contract_v0",
+  "artifact_refs": [
+    {
+      "artifact_kind": "model_registry",
+      "artifact_id": "small_causal_lms_v0",
+      "path": "../models/small_causal_lms_v0.json",
+      "sha256": "5a61b9bd1fb67d7e8d8df3c2f7383a28ed343caf40bdc31c240744b3ecba2118",
+      "evidence_class": "local_smoke_validation_contract"
+    },
+    {
+      "artifact_kind": "split_assignment_manifest",
+      "artifact_id": "split_cyclic_weekday_month_v0",
+      "path": "cyclic_weekday_month_split_manifest_v0.json",
+      "sha256": "e81b22ee774b3d153f0d0d577646398edfed9ec113c808c24fdad5adfe734f02",
+      "evidence_class": "BENCHMARK_CONTRACT"
+    },
+    {
+      "artifact_kind": "gate_report",
+      "artifact_id": "gate_report_cyclic_weekday_month_contract_v0",
+      "path": "cyclic_weekday_month_gate_report_v0.json",
+      "sha256": "171fd00488b913c13557d0e23c88b2a6889e9aa657f15cd5cce9fd167ce08440",
+      "evidence_class": "BENCHMARK_GATE_REPORT_CONTRACT"
+    },
+    {
+      "artifact_kind": "smoke_suite_spec",
+      "artifact_id": "letters_multitemplate_pythia410m_v0_local",
+      "path": "../smoke_suites/letters_multitemplate_pythia410m_v0.json",
+      "sha256": "45beaa093762b036c61d9b09b6f25fd2c6cf755bce9cbceb53c024ab4b4da424",
+      "evidence_class": "EXPLORATORY_SMOKE_SUITE_SPEC"
+    },
+    {
+      "artifact_kind": "activation_manifest",
+      "artifact_id": "activation_manifest_cyclic_weekday_month_contract_v0",
+      "path": "cyclic_weekday_month_activation_manifest_v0.json",
+      "sha256": "a20549ca25c22a70520f3392634174128792f0823e5b878cb9dbaca3d3ebe7a1",
+      "evidence_class": "BENCHMARK_ACTIVATION_MANIFEST_CONTRACT"
+    },
+    {
+      "artifact_kind": "behavior_manifest",
+      "artifact_id": "behavior_manifest_cyclic_weekday_month_contract_v0",
+      "path": "cyclic_weekday_month_behavior_manifest_v0.json",
+      "sha256": "490d5f5aa2e0f90c3d8df5a01c982b49017ba316f1f6681f1d198867f8f4235c",
+      "evidence_class": "BENCHMARK_BEHAVIOR_MANIFEST_CONTRACT"
+    },
+    {
+      "artifact_kind": "metric_bundle_manifest",
+      "artifact_id": "metric_bundle_manifest_cyclic_weekday_month_contract_v0",
+      "path": "cyclic_weekday_month_metric_bundle_manifest_v0.json",
+      "sha256": "37cf63985de7c1a47067bcdf7b809fa039ef74994664e7cd47218f167374d28c",
+      "evidence_class": "BENCHMARK_METRIC_BUNDLE_MANIFEST_CONTRACT"
+    }
+  ],
+  "limitations": [
+    "benchmark run manifest contract only; not benchmark evidence",
+    "references exploratory smoke-suite contracts and contract-only split/gate fixtures",
+    "does not validate Projection Shadow, topology recovery, steering, H1, or H2 claims",
+    "does not include raw prompts, activations, tensors, model outputs, or generated artifact payloads"
+  ]
+}

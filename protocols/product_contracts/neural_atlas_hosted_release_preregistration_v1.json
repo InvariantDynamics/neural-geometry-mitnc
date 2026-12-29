@@ -1,0 +1,107 @@
+{
+  "authority_state": "VIEW_ONLY",
+  "bundle_contract_ref": "protocols/product_contracts/neural_atlas_bundle_v1.json",
+  "claim_classification": "host_selection_and_review_preregistration_not_hosted_accessibility_scientific_or_release_evidence",
+  "deployment_authorized": false,
+  "evidence_class": "NEURAL_ATLAS_HOSTED_RELEASE_PREREGISTRATION",
+  "hosted_environment_validated": false,
+  "hosted_validation": {
+    "deployment_protection_required": true,
+    "expected_route_count": 7,
+    "negative_checks": {
+      "non_allowlisted_path_status": 404,
+      "post_method_status": 405
+    },
+    "required_response_headers": {
+      "Cache-Control": "no-store",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "Cross-Origin-Opener-Policy": "same-origin",
+      "Cross-Origin-Resource-Policy": "same-origin",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY"
+    },
+    "tls_required": true
+  },
+  "independent_accessibility_review": {
+    "acceptance_policy": {
+      "all_required_scenarios_pass": true,
+      "critical_findings_allowed": 0,
+      "serious_findings_allowed": 0
+    },
+    "independence_requirements": [
+      "reviewer_did_not_author_the_neural_atlas_bundle",
+      "reviewer_did_not_implement_the_hosted_release_package",
+      "reviewer_records_conflicts_and_tool_versions"
+    ],
+    "required_environments": [
+      {
+        "assistive_technology": "VoiceOver",
+        "browser": "Safari",
+        "environment_id": "macos_safari_voiceover",
+        "operating_system": "macOS"
+      },
+      {
+        "assistive_technology": "NVDA",
+        "browser": "Firefox",
+        "environment_id": "windows_firefox_nvda",
+        "operating_system": "Windows"
+      },
+      {
+        "assistive_technology": "NONE_KEYBOARD_ONLY",
+        "browser": "Chrome",
+        "environment_id": "keyboard_only_chrome",
+        "operating_system": "desktop"
+      }
+    ],
+    "required_scenarios": [
+      "route_navigation_and_current_location",
+      "heading_landmark_and_reading_order",
+      "interactive_name_role_state",
+      "keyboard_reachability_and_activation",
+      "no_keyboard_trap",
+      "visible_and_unobscured_focus",
+      "status_failure_abstention_and_blocked_state_announcement",
+      "table_and_evidence_lineage_navigation",
+      "zoom_200_percent",
+      "reflow_320_css_pixels",
+      "color_independent_state_comprehension",
+      "reduced_motion_preference"
+    ],
+    "standard": "WCAG_2_2_LEVEL_AA"
+  },
+  "independent_assistive_technology_review_complete": false,
+  "package_file_set": [
+    "deployment_runbook.md",
+    "hosted_release_preregistration.json",
+    "hosted_release_preregistration.md",
+    "hosted_validation_template.json",
+    "independent_accessibility_review_template.json",
+    "static",
+    "validation.json",
+    "vercel.json"
+  ],
+  "production_promotion_authorized": false,
+  "raw_payloads_included": false,
+  "release_authorized": false,
+  "release_review_contract_ref": "protocols/product_contracts/neural_atlas_release_review_v1.json",
+  "report_schema_version": "sno.neural_atlas_hosted_release_preregistration.v1",
+  "schema_version": "sno.neural_atlas_hosted_release_preregistration_contract.v1",
+  "scientific_claim_ready": false,
+  "selected_host": {
+    "config_schema": "https://openapi.vercel.sh/vercel.json",
+    "config_template_name": "vercel.json",
+    "deployment_class": "PROTECTED_PREVIEW_FIRST",
+    "preview_url": null,
+    "production_domain": null,
+    "project_binding": null,
+    "provider": "VERCEL",
+    "selection_basis": [
+      "established_resonance_systems_product_stack",
+      "static_output_directory_and_response_headers_supported",
+      "protected_preview_and_shareable_review_supported"
+    ],
+    "static_output_directory": "static"
+  }
+}

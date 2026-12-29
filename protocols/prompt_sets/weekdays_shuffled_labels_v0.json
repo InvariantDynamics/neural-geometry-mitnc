@@ -1,0 +1,70 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "weekdays_shuffled_labels_v0",
+  "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+  "concept_family": "weekday_cyclic_order_shuffled_control",
+  "ground_truth_topology": "S1_SHUFFLED_CONTROL",
+  "input_distribution": "fixed_public_weekday_sequence_prompts_shuffled_cycle_indices",
+  "default_token_position": "final_token",
+  "control_of": "weekdays_v0",
+  "control_type": "shuffled_cycle_index_assignment",
+  "structure": {
+    "type": "cycle",
+    "cycle_size": 7,
+    "index_field": "cycle_index",
+    "label_field": "label",
+    "distance": "cyclic_shortest_path"
+  },
+  "description": "Negative-control prompt set using the weekday prompt family with intentionally shuffled cycle-index assignments. Not a benchmark distribution.",
+  "prompts": [
+    {
+      "prompt_id": "weekday_control_001_monday_successor",
+      "label": "Monday",
+      "cycle_index": 0,
+      "text": "Monday comes before Tuesday, and Tuesday comes before"
+    },
+    {
+      "prompt_id": "weekday_control_002_tuesday_successor",
+      "label": "Tuesday",
+      "cycle_index": 3,
+      "text": "Tuesday comes before Wednesday, and Wednesday comes before"
+    },
+    {
+      "prompt_id": "weekday_control_003_wednesday_successor",
+      "label": "Wednesday",
+      "cycle_index": 1,
+      "text": "Wednesday comes before Thursday, and Thursday comes before"
+    },
+    {
+      "prompt_id": "weekday_control_004_thursday_successor",
+      "label": "Thursday",
+      "cycle_index": 5,
+      "text": "Thursday comes before Friday, and Friday comes before"
+    },
+    {
+      "prompt_id": "weekday_control_005_friday_successor",
+      "label": "Friday",
+      "cycle_index": 2,
+      "text": "Friday comes before Saturday, and Saturday comes before"
+    },
+    {
+      "prompt_id": "weekday_control_006_saturday_successor",
+      "label": "Saturday",
+      "cycle_index": 6,
+      "text": "Saturday comes before Sunday, and Sunday comes before"
+    },
+    {
+      "prompt_id": "weekday_control_007_sunday_successor",
+      "label": "Sunday",
+      "cycle_index": 4,
+      "text": "Sunday comes before Monday, and Monday comes before"
+    }
+  ],
+  "limitations": [
+    "public synthetic fixture for pipeline smoke tests only",
+    "intentionally wrong cycle-index assignments for negative-control testing",
+    "not balanced for statistical inference",
+    "not a validated concept benchmark",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

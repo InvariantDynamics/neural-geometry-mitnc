@@ -1,0 +1,27 @@
+{
+  "schema_version": "sno.cluster_manifest.v0",
+  "cluster_id": "cluster_2beab08a370415c9",
+  "concept_family": "weekday",
+  "exemplar": "Monday",
+  "template_id": "weekday_successor_template_v0",
+  "seed": 42,
+  "split_role": "PRIMARY_EVALUATION",
+  "prompt_ids": [
+    "prompt_weekday_monday_successor_001",
+    "prompt_weekday_monday_successor_002"
+  ],
+  "model_id": "openai-community/gpt2",
+  "frame_id": "frame_gpt2_layer6_final_token_weekday",
+  "clustering_unit": "concept_exemplar_template_seed",
+  "evidence_class": "EXPLORATORY",
+  "statistical_metadata": {
+    "schema_version": "sno.statistical_metadata.v0",
+    "test_type": "CLUSTER_PERMUTATION",
+    "permutation_count": 1000,
+    "correction_method": "NONE",
+    "alpha": 0.05,
+    "effect_size_type": "spearman_rho",
+    "clustering_unit": "prompt_id",
+    "confirmatory": true
+  }
+}

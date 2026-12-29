@@ -1,0 +1,56 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "months_offset_addition_shuffled_labels_v0",
+  "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+  "concept_family": "month_offset_addition_result_cyclic_order_shuffled_control",
+  "ground_truth_topology": "S1_SHUFFLED_CONTROL",
+  "input_distribution": "fixed_public_month_offset_addition_result_prompts_shuffled_cycle_indices",
+  "default_token_position": "final_token",
+  "control_of": "months_offset_addition_v0",
+  "control_type": "shuffled_cycle_index_assignment",
+  "operation": {
+    "type": "cyclic_offset_addition",
+    "modulus": 12,
+    "operand_fields": ["left_operand", "right_operand"],
+    "expected_index_field": "expected_result_index",
+    "expected_label_field": "expected_label",
+    "native_period": 12,
+    "candidate_fourier_periods": [2, 5, 10],
+    "manifold_role": "concept_computation_mismatch_diagnostic_control",
+    "interpretation": "negative-control fixture preserving month offset prompt text while shuffling result labels across structural cycle indices"
+  },
+  "structure": {
+    "type": "cycle",
+    "cycle_size": 12,
+    "index_field": "cycle_index",
+    "label_field": "label",
+    "distance": "cyclic_shortest_path",
+    "aggregation": {
+      "method": "mean_final_token_state",
+      "group_field": "label",
+      "unit_order": "structure_index"
+    }
+  },
+  "description": "Negative-control prompt set matching months_offset_addition_v0 with intentionally shuffled cycle-index assignments. Not a benchmark distribution.",
+  "prompts": [
+    {"prompt_id": "months_offset_control_result_january", "template_id": "month_offset_after", "label": "January", "cycle_index": 9, "left_operand": 5, "right_operand": 7, "expected_result_index": 0, "expected_label": "January", "text": "The month 7 months after June is"},
+    {"prompt_id": "months_offset_control_result_february", "template_id": "month_offset_after", "label": "February", "cycle_index": 5, "left_operand": 7, "right_operand": 6, "expected_result_index": 1, "expected_label": "February", "text": "The month 6 months after August is"},
+    {"prompt_id": "months_offset_control_result_march", "template_id": "month_offset_after", "label": "March", "cycle_index": 3, "left_operand": 10, "right_operand": 4, "expected_result_index": 2, "expected_label": "March", "text": "The month 4 months after November is"},
+    {"prompt_id": "months_offset_control_result_april", "template_id": "month_offset_after", "label": "April", "cycle_index": 0, "left_operand": 1, "right_operand": 2, "expected_result_index": 3, "expected_label": "April", "text": "The month 2 months after February is"},
+    {"prompt_id": "months_offset_control_result_may", "template_id": "month_offset_after", "label": "May", "cycle_index": 6, "left_operand": 11, "right_operand": 5, "expected_result_index": 4, "expected_label": "May", "text": "The month 5 months after December is"},
+    {"prompt_id": "months_offset_control_result_june", "template_id": "month_offset_after", "label": "June", "cycle_index": 10, "left_operand": 8, "right_operand": 9, "expected_result_index": 5, "expected_label": "June", "text": "The month 9 months after September is"},
+    {"prompt_id": "months_offset_control_result_july", "template_id": "month_offset_after", "label": "July", "cycle_index": 2, "left_operand": 2, "right_operand": 4, "expected_result_index": 6, "expected_label": "July", "text": "The month 4 months after March is"},
+    {"prompt_id": "months_offset_control_result_august", "template_id": "month_offset_after", "label": "August", "cycle_index": 11, "left_operand": 4, "right_operand": 3, "expected_result_index": 7, "expected_label": "August", "text": "The month 3 months after May is"},
+    {"prompt_id": "months_offset_control_result_september", "template_id": "month_offset_after", "label": "September", "cycle_index": 4, "left_operand": 0, "right_operand": 8, "expected_result_index": 8, "expected_label": "September", "text": "The month 8 months after January is"},
+    {"prompt_id": "months_offset_control_result_october", "template_id": "month_offset_after", "label": "October", "cycle_index": 8, "left_operand": 3, "right_operand": 6, "expected_result_index": 9, "expected_label": "October", "text": "The month 6 months after April is"},
+    {"prompt_id": "months_offset_control_result_november", "template_id": "month_offset_after", "label": "November", "cycle_index": 1, "left_operand": 6, "right_operand": 4, "expected_result_index": 10, "expected_label": "November", "text": "The month 4 months after July is"},
+    {"prompt_id": "months_offset_control_result_december", "template_id": "month_offset_after", "label": "December", "cycle_index": 7, "left_operand": 9, "right_operand": 2, "expected_result_index": 11, "expected_label": "December", "text": "The month 2 months after October is"}
+  ],
+  "limitations": [
+    "public exploratory control fixture for pipeline smoke tests only",
+    "preserves month offset prompt text while intentionally shuffling structural cycle-index assignments",
+    "operation metadata supports behavior diagnostics but does not establish causal computation",
+    "does not replicate Goodfire/Feucht et al. layer-18 Llama 3.1 8B causal patching, DAS, neuron ablation, or steering evidence",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

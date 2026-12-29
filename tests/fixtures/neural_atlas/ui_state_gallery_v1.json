@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-08-05T00:00:00Z",
+  "evidence_class": "NEURAL_ATLAS_UI_STATE_FIXTURE",
+  "fixture_id": "neural_atlas_ui_state_gallery_fixture_v1",
+  "limitations": [
+    "Interface state coverage only.",
+    "Contains no research measurement or execution authority."
+  ],
+  "schema_version": "sno.neural_atlas_ui_state_gallery_fixture.v1",
+  "states": [
+    {
+      "artifact_validity": "VALID",
+      "authority_state": "VIEW_ONLY",
+      "detail": "The declared software gate passed; no broader claim is implied.",
+      "gate_outcome": "PASS",
+      "label": "Passing gate",
+      "state_id": "pass"
+    },
+    {
+      "artifact_validity": "VALID",
+      "authority_state": "EXECUTION_BLOCKED",
+      "detail": "The package is valid and the declared decision rule failed.",
+      "gate_outcome": "FAIL",
+      "label": "Valid failed gate",
+      "state_id": "fail"
+    },
+    {
+      "artifact_validity": "INVALID",
+      "authority_state": "EXECUTION_BLOCKED",
+      "detail": "The package violates its software contract and cannot support downstream interpretation.",
+      "gate_outcome": "FAIL",
+      "label": "Invalid artifact",
+      "state_id": "invalid"
+    },
+    {
+      "artifact_validity": "VALID",
+      "authority_state": "VIEW_ONLY",
+      "detail": "The contract expected the observer to decline classification.",
+      "gate_outcome": "ABSTAIN",
+      "label": "Expected abstention",
+      "state_id": "abstain"
+    },
+    {
+      "artifact_validity": "VALID",
+      "authority_state": "EXECUTION_BLOCKED",
+      "detail": "An upstream gate prevents this surface from executing.",
+      "gate_outcome": "BLOCKED",
+      "label": "Blocked authority",
+      "state_id": "blocked"
+    },
+    {
+      "artifact_validity": "UNVALIDATED",
+      "authority_state": "EXECUTION_BLOCKED",
+      "detail": "A required evidence artifact is absent and cannot inherit success.",
+      "gate_outcome": "MISSING",
+      "label": "Missing evidence",
+      "state_id": "missing"
+    },
+    {
+      "artifact_validity": "UNVALIDATED",
+      "authority_state": "SEPARATE_AUTHORIZATION_REQUIRED",
+      "detail": "The role has not executed and requires a separate authorization.",
+      "gate_outcome": "NOT_RUN",
+      "label": "Not run",
+      "state_id": "not_run"
+    }
+  ]
+}

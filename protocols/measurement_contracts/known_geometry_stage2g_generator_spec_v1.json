@@ -1,0 +1,117 @@
+{
+  "claim_classification": "stage2g_generator_software_not_measurement_model_or_scientific_evidence",
+  "determinism_contract": {
+    "different_seed_semantic_variation": "required",
+    "numeric_round_digits": 10,
+    "point_count": 16,
+    "projection_dimension": 4,
+    "same_seed_same_case_digest": "required",
+    "semantic_randomness": "sha256_counter_uniform_and_box_muller_normal_v1",
+    "source_dimension": 8
+  },
+  "evidence_class": "PAYLOAD_FREE_GENERATOR_SOFTWARE_VALIDATION",
+  "family_algorithms": {
+    "seeded_distance_permutation": "symmetric_off_diagonal_distance_value_permutation_with_zero_diagonal",
+    "stochastic_cycle": "seed_phase_and_jittered_ring_coordinates_with_cycle_graph",
+    "stochastic_grid_out_of_recognition_library": "seed_jittered_four_by_four_grid_with_grid_graph",
+    "stochastic_line": "ordered_seed_jittered_path_coordinates_with_path_graph",
+    "stochastic_tree": "seed_jittered_binary_tree_layout_with_tree_graph"
+  },
+  "generator_implementation_id": "known_geometry_stage2g_deterministic_generator_v1",
+  "generator_spec_id": "known_geometry_stage2g_deterministic_generator_spec_v1",
+  "limitations": [
+    "sentinel-only deterministic software evidence; no preregistered support was generated",
+    "no metric parameter, calibration value, held-out result, or model result exists",
+    "passing this contract authorizes no execution and no scientific claim"
+  ],
+  "nuisance_algorithms": {
+    "complete_case_deletion": "forbidden",
+    "imputation": "forbidden",
+    "missingness": "seed_ranked_point_mask_with_null_incident_distances",
+    "noise": "seeded_coordinate_or_symmetric_distance_noise_before_missingness"
+  },
+  "observer_adapter_firewall": {
+    "input_envelope": "observed_frame_only",
+    "out_of_library_decision_stage": "before_metric_application",
+    "target_truth_family_role_and_seed_fields": "forbidden"
+  },
+  "observer_frame_algorithms": {
+    "collapse_to_point": "all_source_points_mapped_to_origin",
+    "coordinate_permutation": "seeded_axis_permutation_preserving_euclidean_distances",
+    "degree_preserving_rewiring": "seeded_connected_double_edge_swaps_then_shortest_paths",
+    "disconnected_graph_policy": "fail_closed",
+    "edge_rewiring": "seeded_connected_unconstrained_edge_rewiring_then_shortest_paths",
+    "identity": "source_frame_copy",
+    "seeded_gaussian_random_projection": "seeded_standard_normal_matrix_divided_by_sqrt_four_without_refit",
+    "source_embedding": "seeded_signed_axis_injection_into_eight_dimensions"
+  },
+  "preregistration_binding": {
+    "canonical_sha256": "5cbde3a1e731f7d66c01eae22a5b9610c554c66c19758a0fbb5d79f9b37f3826",
+    "preregistration_spec_id": "known_geometry_stage2g_model_entry_preregistration_v1"
+  },
+  "reserved_generation_interface": {
+    "allowed_split_roles": [
+      "METRIC_TRAINING",
+      "CALIBRATION"
+    ],
+    "authorization_guard_position": "before_reserved_seed_derivation_and_generation",
+    "primary_and_replication_access": "forbidden",
+    "raw_or_per_case_persistence": "forbidden",
+    "raw_truth_and_observer_vectors": "memory_only_for_guarded_runner",
+    "seed_source": "exact_bound_preregistration_role_and_cluster_index",
+    "validation_entrypoint_invocation": "forbidden"
+  },
+  "reserved_workload": {
+    "clusters_per_family_per_role": 16,
+    "frame_transform_ids": [
+      "identity",
+      "coordinate_permutation",
+      "seeded_gaussian_random_projection",
+      "edge_rewiring",
+      "degree_preserving_rewiring",
+      "collapse_to_point"
+    ],
+    "no_geometry_control_case_count": 2304,
+    "nuisance_cell_count": 12,
+    "observer_frame_case_count": 18432,
+    "out_of_library_family_id": "stochastic_grid_out_of_recognition_library",
+    "recognition_family_ids": [
+      "stochastic_line",
+      "stochastic_cycle",
+      "stochastic_tree"
+    ],
+    "seed_metadata_source": "bound_preregistration_only",
+    "split_roles": [
+      "METRIC_TRAINING",
+      "CALIBRATION",
+      "PRIMARY_EVALUATION",
+      "REPLICATION"
+    ],
+    "total_case_count": 20736
+  },
+  "runtime_boundary": {
+    "calibration_primary_or_replication_payloads_read": false,
+    "future_reserved_execution_requires_separate_guarded_runner_and_explicit_authorization": true,
+    "metric_values_read": false,
+    "model_inference_used": false,
+    "raw_or_per_case_payloads_persisted": false,
+    "reserved_seed_values_consumed": false,
+    "reserved_support_generated": false,
+    "validation_entrypoint_exposes_reserved_generation": false
+  },
+  "schema_version": "sno.known_geometry_stage2g_generator_spec.v1",
+  "scientific_claim_ready": false,
+  "sentinel_software_validation": {
+    "raw_sentinel_payloads_persisted": false,
+    "reserved_seed_intersection_count": 0,
+    "sentinel_case_count": 324,
+    "sentinel_case_records_sha256": "f38360b54627e8a692392c5c0014f1bb162b5b757eef97fb44ca0b72541c6a71",
+    "sentinel_seed_namespaces": {
+      "latent_generation": 990001,
+      "missingness": 990201,
+      "observation_noise": 990101,
+      "observer_frame_transform": 990301,
+      "topology_control": 990401
+    }
+  }
+}

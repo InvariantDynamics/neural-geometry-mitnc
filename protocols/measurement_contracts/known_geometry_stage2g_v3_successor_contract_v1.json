@@ -1,0 +1,408 @@
+{
+  "claim_classification": "stage2g_v3_successor_contract_not_development_heldout_model_or_scientific_evidence",
+  "decision_gate": {
+    "all_nonreserved_candidates_fit_and_score_required": true,
+    "all_successor_seed_namespaces_fresh_and_disjoint_required": true,
+    "execution_authorized_by_valid_contract": false,
+    "failed_gate_action": "stop_before_support_generation",
+    "next_authorized_artifact": "payload_free_stage2g_v3_generator_and_analysis_implementation",
+    "status": "PAYLOAD_FREE_SUCCESSOR_CONTRACT_ONLY"
+  },
+  "evidence_class": "PAYLOAD_FREE_STAGE2G_V3_SUCCESSOR_CONTRACT",
+  "execution_boundary": {
+    "calibration_authorized": false,
+    "contract_only": true,
+    "development_execution_authorized": false,
+    "held_out_access_authorized": false,
+    "metric_training_authorized": false,
+    "model_inference_authorized": false,
+    "numeric_parameter_selection_performed": false,
+    "primary_authorized": false,
+    "raw_or_per_case_payloads_persisted": false,
+    "replication_authorized": false,
+    "support_generation_authorized": false
+  },
+  "failure_lineage": {
+    "consumed_role": "V2_REDESIGN_DEVELOPMENT",
+    "disposition": "QUARANTINED_NO_RETRY",
+    "historical_failure_stage_recoverable": false,
+    "observed_failure": {
+      "development_execution_id": "known_geometry_stage2g_v2_development_execution_v1_d3dcb2ca29051b61d52e",
+      "development_plan_canonical_sha256": "5aabfd4d036ee245523acec35370d8629abec799777c5b3d4531835406e033e7",
+      "development_plan_id": "known_geometry_stage2g_v2_development_execution_plan_v1_a41f4c0ab73c8e0e2947",
+      "development_summary_canonical_sha256": "8deba9d6cc9477c3fa4f631f7d0529be885e9c3702912450951c9b98101eb8f1",
+      "failure_code": "ValueError",
+      "manifest_file_sha256": "573c9b87744bc6451a4c82eec6052f51ebf741011295ba0959fc6d46b2aa8467",
+      "outcome_status": "FAIL_OPERATIONAL",
+      "runner_configuration_canonical_sha256": "b0a68a37d8b126c9ec818ba7cab02b91ef5e392e311e92b8dcafd0288f5b18e6",
+      "summary_file_sha256": "c5b6b88d0acaee94559813bf0cd918e0d3f7a45e78b237215b2efd044676c362"
+    },
+    "root_cause_status": "CONFIRMED_UNAVOIDABLE_CURRENT_PATH_DEFECT_NOT_HISTORICAL_TRACE",
+    "v2_retry_authorized": false
+  },
+  "fresh_split_reservations": {
+    "V3_CALIBRATION": {
+      "cluster_count_per_family": 16,
+      "cluster_index_range": {
+        "count": 16,
+        "first": 0,
+        "last": 15
+      },
+      "matched_conditions_remain_with_latent_cluster": true,
+      "reservation_only": true,
+      "role": "V3_CALIBRATION",
+      "seed_namespaces": {
+        "latent_generation": {
+          "count": 16,
+          "first": 171001,
+          "last": 171016
+        },
+        "missingness": {
+          "count": 16,
+          "first": 171201,
+          "last": 171216
+        },
+        "observation_noise": {
+          "count": 16,
+          "first": 171101,
+          "last": 171116
+        },
+        "observer_frame_transform": {
+          "count": 16,
+          "first": 171301,
+          "last": 171316
+        },
+        "topology_control": {
+          "count": 16,
+          "first": 171401,
+          "last": 171416
+        }
+      },
+      "support_generation_authorized": false,
+      "support_persistence": "forbidden_raw_and_per_case"
+    },
+    "V3_METRIC_TRAINING": {
+      "cluster_count_per_family": 16,
+      "cluster_index_range": {
+        "count": 16,
+        "first": 0,
+        "last": 15
+      },
+      "matched_conditions_remain_with_latent_cluster": true,
+      "reservation_only": true,
+      "role": "V3_METRIC_TRAINING",
+      "seed_namespaces": {
+        "latent_generation": {
+          "count": 16,
+          "first": 161001,
+          "last": 161016
+        },
+        "missingness": {
+          "count": 16,
+          "first": 161201,
+          "last": 161216
+        },
+        "observation_noise": {
+          "count": 16,
+          "first": 161101,
+          "last": 161116
+        },
+        "observer_frame_transform": {
+          "count": 16,
+          "first": 161301,
+          "last": 161316
+        },
+        "topology_control": {
+          "count": 16,
+          "first": 161401,
+          "last": 161416
+        }
+      },
+      "support_generation_authorized": false,
+      "support_persistence": "forbidden_raw_and_per_case"
+    },
+    "V3_PRIMARY_EVALUATION": {
+      "cluster_count_per_family": 16,
+      "cluster_index_range": {
+        "count": 16,
+        "first": 0,
+        "last": 15
+      },
+      "matched_conditions_remain_with_latent_cluster": true,
+      "reservation_only": true,
+      "role": "V3_PRIMARY_EVALUATION",
+      "seed_namespaces": {
+        "latent_generation": {
+          "count": 16,
+          "first": 181001,
+          "last": 181016
+        },
+        "missingness": {
+          "count": 16,
+          "first": 181201,
+          "last": 181216
+        },
+        "observation_noise": {
+          "count": 16,
+          "first": 181101,
+          "last": 181116
+        },
+        "observer_frame_transform": {
+          "count": 16,
+          "first": 181301,
+          "last": 181316
+        },
+        "topology_control": {
+          "count": 16,
+          "first": 181401,
+          "last": 181416
+        }
+      },
+      "support_generation_authorized": false,
+      "support_persistence": "forbidden_raw_and_per_case"
+    },
+    "V3_REPLICATION": {
+      "cluster_count_per_family": 16,
+      "cluster_index_range": {
+        "count": 16,
+        "first": 0,
+        "last": 15
+      },
+      "matched_conditions_remain_with_latent_cluster": true,
+      "reservation_only": true,
+      "role": "V3_REPLICATION",
+      "seed_namespaces": {
+        "latent_generation": {
+          "count": 16,
+          "first": 191001,
+          "last": 191016
+        },
+        "missingness": {
+          "count": 16,
+          "first": 191201,
+          "last": 191216
+        },
+        "observation_noise": {
+          "count": 16,
+          "first": 191101,
+          "last": 191116
+        },
+        "observer_frame_transform": {
+          "count": 16,
+          "first": 191301,
+          "last": 191316
+        },
+        "topology_control": {
+          "count": 16,
+          "first": 191401,
+          "last": 191416
+        }
+      },
+      "support_generation_authorized": false,
+      "support_persistence": "forbidden_raw_and_per_case"
+    },
+    "V3_SUCCESSOR_DEVELOPMENT": {
+      "cluster_count_per_family": 16,
+      "cluster_index_range": {
+        "count": 16,
+        "first": 0,
+        "last": 15
+      },
+      "matched_conditions_remain_with_latent_cluster": true,
+      "reservation_only": true,
+      "role": "V3_SUCCESSOR_DEVELOPMENT",
+      "seed_namespaces": {
+        "latent_generation": {
+          "count": 16,
+          "first": 151001,
+          "last": 151016
+        },
+        "missingness": {
+          "count": 16,
+          "first": 151201,
+          "last": 151216
+        },
+        "observation_noise": {
+          "count": 16,
+          "first": 151101,
+          "last": 151116
+        },
+        "observer_frame_transform": {
+          "count": 16,
+          "first": 151301,
+          "last": 151316
+        },
+        "topology_control": {
+          "count": 16,
+          "first": 151401,
+          "last": 151416
+        }
+      },
+      "support_generation_authorized": false,
+      "support_persistence": "forbidden_raw_and_per_case"
+    }
+  },
+  "limitations": [
+    "nonreserved sentinel success is software design evidence only",
+    "the eligible feature set has not been fit on fresh reserved support",
+    "no OOD error control calibration held-out model or scientific result exists",
+    "validity authorizes only payload-free successor implementation"
+  ],
+  "nonreserved_end_to_end_gate": {
+    "all_candidates_fit_and_score": true,
+    "candidate_count": 6,
+    "candidate_receipts": [
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.0
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.005
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.01
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.02
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.03
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.04
+      }
+    ],
+    "eligible_feature_ids": [
+      "distance_q10",
+      "distance_q25",
+      "distance_q75",
+      "distance_q90",
+      "present_fraction",
+      "triangle_slack_q25",
+      "triangle_slack_q50",
+      "triangle_slack_q75",
+      "triangle_slack_q90"
+    ],
+    "evidence_class": "NONRESERVED_SENTINEL_SOFTWARE_GATE",
+    "model_inference_used": false,
+    "out_of_library_count_per_candidate": 12,
+    "raw_or_per_case_payloads_persisted": false,
+    "reference_support_count_per_candidate": 252,
+    "reserved_support_generated": false,
+    "reserved_support_read": false,
+    "schema_version": "sno.stage2g_v3_nonreserved_successor_gate.v1",
+    "sentinel_seed_policy": "fixed_explicit_nonreserved_seeds_at_or_above_995001"
+  },
+  "schema_version": "sno.known_geometry_stage2g_v3_successor_contract.v1",
+  "scientific_claim_ready": false,
+  "successor_OOD_contract": {
+    "all_observer_feature_ids": [
+      "distance_q10",
+      "distance_q25",
+      "distance_q50",
+      "distance_q75",
+      "distance_q90",
+      "graph_edge_density",
+      "graph_max_degree_fraction",
+      "present_fraction",
+      "triangle_slack_q10",
+      "triangle_slack_q25",
+      "triangle_slack_q50",
+      "triangle_slack_q75",
+      "triangle_slack_q90"
+    ],
+    "audit_edges_available_to_decision": false,
+    "common_feature_space_required_across_candidates": true,
+    "eligible_feature_ids": [
+      "distance_q10",
+      "distance_q25",
+      "distance_q75",
+      "distance_q90",
+      "present_fraction",
+      "triangle_slack_q25",
+      "triangle_slack_q50",
+      "triangle_slack_q75",
+      "triangle_slack_q90"
+    ],
+    "excluded_feature_dispositions": {
+      "distance_q50": "excluded_from_OOD_only_due_to_structural_self_normalization",
+      "graph_edge_density": "excluded_from_OOD_only_due_to_zero_MAD_at_candidate_0_0_retained_as_separate_topology_endpoint_information",
+      "graph_max_degree_fraction": "excluded_from_OOD_only_due_to_zero_MAD_at_candidate_0_0_retained_as_separate_topology_endpoint_information",
+      "triangle_slack_q10": "excluded_from_OOD_only_due_to_zero_MAD_across_all_candidates"
+    },
+    "excluded_feature_ids": [
+      "distance_q50",
+      "graph_edge_density",
+      "graph_max_degree_fraction",
+      "triangle_slack_q10"
+    ],
+    "family_truth_available_to_decision": false,
+    "feature_eligibility_rule": "intersection_of_strictly_positive_MAD_features_across_every_candidate_on_the_full_nonreserved_grid",
+    "method_id": "observer_feature_split_conformal_v2_frozen_common_features",
+    "nonconformity": "minimum_robust_normalized_distance_to_recognition_support_over_frozen_eligible_features",
+    "normalization": "featurewise_median_and_positive_MAD",
+    "numeric_epsilon_or_floor": "forbidden",
+    "post_support_feature_exclusion": "forbidden",
+    "topology_and_edge_endpoints_unchanged": true,
+    "zero_MAD_action": "fail_closed_before_reserved_support_generation"
+  },
+  "successor_contract_id": "known_geometry_stage2g_v3_successor_contract_v1",
+  "upstream_bindings": {
+    "operational_failure_review": {
+      "document_sha256": "ef7c494cc89e46f054626d1157eead7489ecd6fdbe40159d2844d2cb29c0b36d",
+      "path": "docs/reviews/stage2g-v2-development-operational-failure-review-2026-08-03.md",
+      "payload_canonical_sha256": "1b4118a7636777fe36ab6fe5f241cc12d9bdc2e29311e014f70c25960f05c1ee"
+    },
+    "stage2g_preregistration": {
+      "canonical_sha256": "5cbde3a1e731f7d66c01eae22a5b9610c554c66c19758a0fbb5d79f9b37f3826",
+      "id": "known_geometry_stage2g_model_entry_preregistration_v1"
+    },
+    "stage2g_v2_analysis": {
+      "canonical_sha256": "d0c103d235d28f68013e221c24e202da83301e13474f3c7355459915a5e5ee70",
+      "id": "known_geometry_stage2g_v2_premeasurement_analysis_spec_v1"
+    },
+    "stage2g_v2_generator": {
+      "canonical_sha256": "59a45439c80074f49c95f09d988b76a46b12e90040a9044ebf22b0e4cc855dbb",
+      "id": "known_geometry_stage2g_v2_deterministic_generator_spec_v1"
+    },
+    "stage2g_v2_redesign": {
+      "canonical_sha256": "70a2e6a193c2d34091c192456eb7ac48de656dbd9b0e241f88f051921e467351",
+      "id": "known_geometry_stage2g_v2_redesign_spec_v1"
+    }
+  }
+}

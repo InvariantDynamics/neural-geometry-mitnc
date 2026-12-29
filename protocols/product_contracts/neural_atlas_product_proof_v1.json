@@ -1,0 +1,157 @@
+{
+  "accessibility_requirements": {
+    "content_security_policy": true,
+    "document_language": "en",
+    "evidence_inspector_live_region": true,
+    "main_landmark": true,
+    "minimum_table_counts": {
+      "atlas_tomology": 6,
+      "evidence_cockpit": 1,
+      "frame_shadow": 3,
+      "reconstruction_playback": 6
+    },
+    "custom_role_button_requires_keyboard_parity": true,
+    "navigation_accessible_name": "Neural Atlas instruments",
+    "reduced_motion_policy": true
+  },
+  "authority_state": "VIEW_ONLY",
+  "browser_network_access": false,
+  "bundle_contract_ref": "protocols/product_contracts/neural_atlas_bundle_v1.json",
+  "claim_language_requirements": {
+    "prohibited_assertions": [
+      "scientific claim ready: true",
+      "execution authorized: true",
+      "proves true topology",
+      "is a causal transition",
+      "proven reconstruction",
+      "production ready"
+    ],
+    "required_boundaries": {
+      "atlas_tomology": "No research recomputation",
+      "evidence_cockpit": "No research execution authority",
+      "frame_shadow": "No metric recomputation",
+      "reconstruction_playback": "No run button or execution endpoint"
+    }
+  },
+  "claim_classification": "static_product_proof_not_measurement_model_scientific_or_release_evidence",
+  "evidence_class": "NEURAL_ATLAS_STATIC_PRODUCT_PROOF_REVIEW",
+  "expected_snapshot_sha256": {
+    "atlas_tomology": "27a8b2811953db6a9bf5ddaec3a6d2029d01a2f16361da199f0e718bab9b677b",
+    "evidence_cockpit": "5b37bae07783ec074b82b2ed1ee018182c6481e7d129400c0dd23c35c160bb40",
+    "frame_shadow": "af389871e2b303b771a72960560f6637770330e4534ca62785dbf73cac93a217",
+    "reconstruction_playback": "3061b9dcaa09f88f6aeb7b7e60983a7e3031b5b5c7fb553e0b6e6f7a733185ab"
+  },
+  "fixture_expectations": {
+    "artifact_validity_states": [
+      "VALID",
+      "UNVALIDATED",
+      "INVALID"
+    ],
+    "gate_outcomes": [
+      "PASS",
+      "FAIL",
+      "ABSTAIN",
+      "BLOCKED",
+      "MISSING",
+      "NOT_RUN"
+    ],
+    "reconstruction_case_states": [
+      "PLAYBACK_PASS",
+      "PLAYBACK_FAILED_CONTROL",
+      "PLAYBACK_INSUFFICIENT_EVIDENCE"
+    ]
+  },
+  "go_no_go_policy": {
+    "broader_implementation_requires_all_audits_pass": true,
+    "broader_implementation_requires_single_bundle_navigation": true,
+    "current_single_bundle_navigation_implemented": true,
+    "go_recommendation_does_not_grant_authority": true,
+    "no_go_state": "NO_GO_BROADER_IMPLEMENTATION",
+    "pass_state": "GO_BROADER_IMPLEMENTATION"
+  },
+  "offline_requirements": {
+    "allow_external_resources": false,
+    "allow_fetch_or_xhr": false,
+    "allow_iframes_or_embeds": false,
+    "require_static_csp": true
+  },
+  "package_file_set": [
+    "local_launch.md",
+    "product_proof_report.json",
+    "product_proof_report.md",
+    "validation.json"
+  ],
+  "performance_budgets": {
+    "maximum_individual_html_bytes": 100000,
+    "maximum_total_html_bytes": 350000,
+    "maximum_external_resource_count": 0
+  },
+  "raw_payloads_included": false,
+  "report_schema_version": "sno.neural_atlas_product_proof_report.v1",
+  "required_audits": [
+    "fixture_state_coverage",
+    "snapshot_regression",
+    "static_accessibility",
+    "offline_network",
+    "static_performance",
+    "scientific_traceability",
+    "claim_language",
+    "local_packaging_launch",
+    "single_bundle_navigation"
+  ],
+  "required_binding_field_sets": [
+    [
+      "source_binding_id",
+      "source_artifact_id",
+      "source_artifact_digest",
+      "source_json_pointer",
+      "source_schema_version",
+      "observer_frame_id",
+      "split_role",
+      "evidence_class",
+      "claim_classification",
+      "view_id",
+      "mark_id",
+      "display_field"
+    ],
+    [
+      "source_binding_id",
+      "artifact_id",
+      "canonical_sha256",
+      "json_pointer",
+      "observer_frame_id",
+      "split_role",
+      "evidence_class",
+      "claim_classification",
+      "rendered_fields"
+    ]
+  ],
+  "required_screens": [
+    "Overview",
+    "Frames",
+    "Atlas",
+    "Shadows",
+    "Tomology",
+    "Reconstruction",
+    "Evidence"
+  ],
+  "schema_version": "sno.neural_atlas_product_proof_contract.v1",
+  "scientific_claim_ready": false,
+  "surface_screen_map": {
+    "atlas_tomology": [
+      "Atlas",
+      "Tomology"
+    ],
+    "evidence_cockpit": [
+      "Overview",
+      "Evidence"
+    ],
+    "frame_shadow": [
+      "Frames",
+      "Shadows"
+    ],
+    "reconstruction_playback": [
+      "Reconstruction"
+    ]
+  }
+}

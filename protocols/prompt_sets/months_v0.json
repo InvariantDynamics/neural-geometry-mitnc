@@ -1,0 +1,97 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "months_v0",
+  "evidence_class": "EXPLORATORY_FIXTURE",
+  "concept_family": "month_cyclic_order",
+  "ground_truth_topology": "S1",
+  "input_distribution": "fixed_public_month_sequence_prompts",
+  "default_token_position": "final_token",
+  "structure": {
+    "type": "cycle",
+    "cycle_size": 12,
+    "index_field": "cycle_index",
+    "label_field": "label",
+    "distance": "cyclic_shortest_path"
+  },
+  "description": "Small public prompt set for smoke-testing month cyclic-order hidden-state extraction. Not a benchmark distribution.",
+  "prompts": [
+    {
+      "prompt_id": "month_001_january_successor",
+      "label": "January",
+      "cycle_index": 0,
+      "text": "January comes before February, and February comes before"
+    },
+    {
+      "prompt_id": "month_002_february_successor",
+      "label": "February",
+      "cycle_index": 1,
+      "text": "February comes before March, and March comes before"
+    },
+    {
+      "prompt_id": "month_003_march_successor",
+      "label": "March",
+      "cycle_index": 2,
+      "text": "March comes before April, and April comes before"
+    },
+    {
+      "prompt_id": "month_004_april_successor",
+      "label": "April",
+      "cycle_index": 3,
+      "text": "April comes before May, and May comes before"
+    },
+    {
+      "prompt_id": "month_005_may_successor",
+      "label": "May",
+      "cycle_index": 4,
+      "text": "May comes before June, and June comes before"
+    },
+    {
+      "prompt_id": "month_006_june_successor",
+      "label": "June",
+      "cycle_index": 5,
+      "text": "June comes before July, and July comes before"
+    },
+    {
+      "prompt_id": "month_007_july_successor",
+      "label": "July",
+      "cycle_index": 6,
+      "text": "July comes before August, and August comes before"
+    },
+    {
+      "prompt_id": "month_008_august_successor",
+      "label": "August",
+      "cycle_index": 7,
+      "text": "August comes before September, and September comes before"
+    },
+    {
+      "prompt_id": "month_009_september_successor",
+      "label": "September",
+      "cycle_index": 8,
+      "text": "September comes before October, and October comes before"
+    },
+    {
+      "prompt_id": "month_010_october_successor",
+      "label": "October",
+      "cycle_index": 9,
+      "text": "October comes before November, and November comes before"
+    },
+    {
+      "prompt_id": "month_011_november_successor",
+      "label": "November",
+      "cycle_index": 10,
+      "text": "November comes before December, and December comes before"
+    },
+    {
+      "prompt_id": "month_012_december_successor",
+      "label": "December",
+      "cycle_index": 11,
+      "text": "December comes before January, and January comes before"
+    }
+  ],
+  "limitations": [
+    "public synthetic fixture for pipeline smoke tests only",
+    "not balanced for statistical inference",
+    "not a validated concept benchmark",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

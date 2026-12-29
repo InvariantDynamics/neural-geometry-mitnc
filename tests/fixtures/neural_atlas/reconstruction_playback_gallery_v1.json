@@ -1,0 +1,110 @@
+{
+  "schema_version": "sno.neural_atlas_reconstruction_playback_gallery_fixture.v1",
+  "fixture_id": "neural_atlas_reconstruction_playback_gallery_fixture_v1",
+  "created_at": "2026-08-07T21:25:00Z",
+  "evidence_class": "NEURAL_ATLAS_SYNTHETIC_RECONSTRUCTION_UI_FIXTURE",
+  "claim_classification": "ui_fixture_not_research_or_scientific_evidence",
+  "subject_id": "synthetic_partial_geography_playback_subject_v1",
+  "observer_frame": {
+    "observer_frame_id": "synthetic_reconstruction_playback_frame_v1",
+    "label": "Synthetic aggregate reconstruction playback frame",
+    "system": "synthetic_partial_geography_gallery",
+    "layer_or_state": "PLAYBACK_STEP_0_TO_1",
+    "projection": "aggregate_patch_and_candidate_summary",
+    "metric_set": "coverage_candidate_score_heldout_diagnostic_entropy_reduction",
+    "role": "DIAGNOSTIC_PLAYBACK",
+    "unit_contract": "normalized_unitless",
+    "split_role": "SYNTHETIC_PLAYBACK"
+  },
+  "default_case_id": "line_gap_control_failure",
+  "cases": [
+    {
+      "case_id": "cycle_two_branches",
+      "label": "Cycle with two branches",
+      "case_state": "PLAYBACK_PASS",
+      "coverage_summary": {
+        "observed_patch_count": 7,
+        "heldout_patch_count": 1,
+        "masked_patch_count": 2,
+        "coverage_fraction": 0.70,
+        "missingness_status": "DECLARED_MASKED_AND_HELDOUT",
+        "uncertainty_label": "MATERIAL_AMBIGUITY_REMAINS"
+      },
+      "candidates": [
+        {"candidate_id": "cycle_with_two_branches", "label": "Cycle + two branches", "rank": 1, "score": 0.58, "posterior_probability": 0.52, "candidate_state": "INFERRED_LEAD", "ambiguity_group": "A", "heldout_patch_recall": 1.0, "inferred_structure": true, "latent_truth": false},
+        {"candidate_id": "cycle_with_one_branch", "label": "Cycle + one branch", "rank": 2, "score": 0.52, "posterior_probability": 0.34, "candidate_state": "AMBIGUOUS", "ambiguity_group": "A", "heldout_patch_recall": 1.0, "inferred_structure": true, "latent_truth": false},
+        {"candidate_id": "pure_cycle", "label": "Pure cycle", "rank": 3, "score": 0.34, "posterior_probability": 0.10, "candidate_state": "PLAUSIBLE", "ambiguity_group": "B", "heldout_patch_recall": 1.0, "inferred_structure": true, "latent_truth": false},
+        {"candidate_id": "tree", "label": "Tree candidate", "rank": 4, "score": 0.21, "posterior_probability": 0.04, "candidate_state": "REJECTED_BY_FIXTURE", "ambiguity_group": "C", "heldout_patch_recall": 0.0, "inferred_structure": true, "latent_truth": false}
+      ],
+      "ambiguity": {"score_margin": 0.06, "candidate_entropy_before": 1.44, "candidate_entropy_after": 0.88, "ambiguity_state": "MATERIAL_AMBIGUITY_REMAINS"},
+      "heldout_diagnostics": [
+        {"metric_id": "heldout_patch_recall_of_lead", "value": 1.0, "metric_state": "VALID_DIAGNOSTIC"},
+        {"metric_id": "lead_candidate_calibration_proxy", "value": 0.52, "metric_state": "AMBIGUOUS"},
+        {"metric_id": "masked_control_recall", "value": 0.25, "metric_state": "FAILED_DIAGNOSTIC"}
+      ],
+      "acquisition_playback": {"action_id": "Q-017", "label": "Check synthetic bridge patch", "acquisition_state": "PLAYED_BACK", "prior_entropy": 1.44, "expected_entropy_reduction": 0.45, "actual_entropy_reduction": 0.56, "posterior_entropy": 0.88, "observed_outcome": "PATCH_PRESENT_IN_FIXTURE", "live_execution_authorized": false},
+      "named_control": {"control_id": "mean_enumerated_available_action_outcome", "mean_actual_entropy_reduction": 0.31, "comparison_outcome": "ACTIVE_ABOVE_NAMED_CONTROL", "independent_random_policy_experiment": false},
+      "next_observation": {"state": "RECOMMENDED_IN_PLAYBACK", "action_id": "Q-023", "label": "Inspect the second synthetic branch patch", "rationale": "Largest remaining fixture-declared candidate disagreement.", "execution_authorized": false}
+    },
+    {
+      "case_id": "line_gap_control_failure",
+      "label": "Line with a held-out gap",
+      "case_state": "PLAYBACK_FAILED_CONTROL",
+      "coverage_summary": {
+        "observed_patch_count": 8,
+        "heldout_patch_count": 1,
+        "masked_patch_count": 1,
+        "coverage_fraction": 0.80,
+        "missingness_status": "DECLARED_HELDOUT_GAP",
+        "uncertainty_label": "LOW_MARGIN_AMBIGUITY"
+      },
+      "candidates": [
+        {"candidate_id": "line", "label": "Line candidate", "rank": 1, "score": 0.63, "posterior_probability": 0.44, "candidate_state": "INFERRED_LEAD", "ambiguity_group": "A", "heldout_patch_recall": 1.0, "inferred_structure": true, "latent_truth": false},
+        {"candidate_id": "pure_cycle", "label": "Pure cycle", "rank": 2, "score": 0.62, "posterior_probability": 0.42, "candidate_state": "AMBIGUOUS", "ambiguity_group": "A", "heldout_patch_recall": 1.0, "inferred_structure": true, "latent_truth": false},
+        {"candidate_id": "tree", "label": "Tree candidate", "rank": 3, "score": 0.31, "posterior_probability": 0.14, "candidate_state": "PLAUSIBLE", "ambiguity_group": "B", "heldout_patch_recall": 0.0, "inferred_structure": true, "latent_truth": false}
+      ],
+      "ambiguity": {"score_margin": 0.01, "candidate_entropy_before": 1.28, "candidate_entropy_after": 1.10, "ambiguity_state": "LOW_MARGIN_AMBIGUITY"},
+      "heldout_diagnostics": [
+        {"metric_id": "heldout_patch_recall_of_lead", "value": 1.0, "metric_state": "VALID_DIAGNOSTIC"},
+        {"metric_id": "lead_candidate_calibration_proxy", "value": 0.44, "metric_state": "AMBIGUOUS"},
+        {"metric_id": "active_vs_named_control_delta", "value": -0.06, "metric_state": "FAILED_DIAGNOSTIC"}
+      ],
+      "acquisition_playback": {"action_id": "Q-006", "label": "Check synthetic gap patch", "acquisition_state": "PLAYED_BACK_BELOW_CONTROL", "prior_entropy": 1.28, "expected_entropy_reduction": 0.26, "actual_entropy_reduction": 0.18, "posterior_entropy": 1.10, "observed_outcome": "PATCH_PRESENT_IN_FIXTURE", "live_execution_authorized": false},
+      "named_control": {"control_id": "mean_enumerated_available_action_outcome", "mean_actual_entropy_reduction": 0.24, "comparison_outcome": "ACTIVE_BELOW_NAMED_CONTROL", "independent_random_policy_experiment": false},
+      "next_observation": {"state": "RECOMMENDED_IN_PLAYBACK", "action_id": "Q-009", "label": "Inspect the synthetic closure patch", "rationale": "Line and cycle candidates remain within the declared low-margin group.", "execution_authorized": false}
+    },
+    {
+      "case_id": "tree_missing_leaf_insufficient",
+      "label": "Tree with insufficient leaf support",
+      "case_state": "PLAYBACK_INSUFFICIENT_EVIDENCE",
+      "coverage_summary": {
+        "observed_patch_count": 4,
+        "heldout_patch_count": 1,
+        "masked_patch_count": 3,
+        "coverage_fraction": 0.50,
+        "missingness_status": "INSUFFICIENT_DECLARED_SUPPORT",
+        "uncertainty_label": "CANDIDATES_UNSCORED"
+      },
+      "candidates": [
+        {"candidate_id": "tree", "label": "Tree candidate", "rank": null, "score": null, "posterior_probability": null, "candidate_state": "UNSCORED", "ambiguity_group": "UNKNOWN", "heldout_patch_recall": null, "inferred_structure": true, "latent_truth": false},
+        {"candidate_id": "star", "label": "Star candidate", "rank": null, "score": null, "posterior_probability": null, "candidate_state": "UNSCORED", "ambiguity_group": "UNKNOWN", "heldout_patch_recall": null, "inferred_structure": true, "latent_truth": false}
+      ],
+      "ambiguity": {"score_margin": null, "candidate_entropy_before": null, "candidate_entropy_after": null, "ambiguity_state": "INSUFFICIENT_EVIDENCE"},
+      "heldout_diagnostics": [
+        {"metric_id": "heldout_patch_recall_of_lead", "value": null, "metric_state": "NOT_OBSERVED"},
+        {"metric_id": "lead_candidate_calibration_proxy", "value": null, "metric_state": "NOT_OBSERVED"}
+      ],
+      "acquisition_playback": {"action_id": null, "label": "No acquisition playback available", "acquisition_state": "UNAVAILABLE_INSUFFICIENT_EVIDENCE", "prior_entropy": null, "expected_entropy_reduction": null, "actual_entropy_reduction": null, "posterior_entropy": null, "observed_outcome": "NOT_OBSERVED", "live_execution_authorized": false},
+      "named_control": {"control_id": "mean_enumerated_available_action_outcome", "mean_actual_entropy_reduction": null, "comparison_outcome": "NOT_COMPARABLE", "independent_random_policy_experiment": false},
+      "next_observation": {"state": "UNAVAILABLE", "action_id": null, "label": "No next observation is authorized", "rationale": "Fixture support is insufficient for a playback recommendation.", "execution_authorized": false}
+    }
+  ],
+  "limitations": [
+    "Deterministic interface fixture only; values are not research measurements.",
+    "Every case is synthetic and playback-only; no observation is acquired by this product.",
+    "Candidate geometries are inferred synthetic structures and never latent truth.",
+    "The named control is the mean outcome over enumerated available actions, not an independent random-policy experiment.",
+    "Held-out diagnostics, failures, ambiguity, and insufficient evidence remain reviewer-visible.",
+    "No primary or replication evidence is present or pooled."
+  ]
+}

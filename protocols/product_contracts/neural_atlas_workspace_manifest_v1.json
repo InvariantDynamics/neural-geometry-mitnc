@@ -1,0 +1,58 @@
+{
+  "allowed_entries": [
+    {
+      "media_type": "text/html",
+      "path": "index.html",
+      "role": "COCKPIT_HTML"
+    },
+    {
+      "media_type": "application/json",
+      "path": "neural_atlas_read_model.json",
+      "role": "READ_MODEL"
+    },
+    {
+      "media_type": "application/json",
+      "path": "validation.json",
+      "role": "PACKAGE_VALIDATION"
+    }
+  ],
+  "authority_state": "VIEW_ONLY",
+  "browser_network_access": false,
+  "load_policy": {
+    "absolute_paths": "reject",
+    "cockpit_html_validation": "required",
+    "digest_match": "required",
+    "exact_directory_file_set": true,
+    "package_validation": "required",
+    "parent_traversal": "reject",
+    "read_model_validation": "required",
+    "symlinks": "reject"
+  },
+  "manifest_claim_classification": "workspace_manifest_not_measurement_model_or_scientific_evidence",
+  "manifest_evidence_class": "NEURAL_ATLAS_METADATA_ONLY_WORKSPACE_MANIFEST",
+  "manifest_schema_version": "sno.neural_atlas_workspace_manifest.v1",
+  "raw_payloads_included": false,
+  "recursive_artifact_discovery": false,
+  "required_entry_fields": [
+    "role",
+    "path",
+    "media_type",
+    "canonical_sha256"
+  ],
+  "required_top_level_fields": [
+    "schema_version",
+    "workspace_id",
+    "created_at",
+    "evidence_class",
+    "claim_classification",
+    "scientific_claim_ready",
+    "authority_state",
+    "raw_payloads_included",
+    "browser_network_access_required",
+    "recursive_artifact_discovery_performed",
+    "contract_ref",
+    "entries"
+  ],
+  "schema_version": "sno.neural_atlas_workspace_manifest_contract.v1",
+  "scientific_claim_ready": false
+}

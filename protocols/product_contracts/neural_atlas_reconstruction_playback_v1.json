@@ -1,0 +1,117 @@
+{
+  "schema_version": "sno.neural_atlas_reconstruction_playback_contract.v1",
+  "contract_id": "sno.neural_atlas_reconstruction_playback_contract.v1",
+  "read_model_schema_version": "sno.neural_atlas_reconstruction_playback_read_model.v1",
+  "read_model_evidence_class": "NEURAL_ATLAS_METADATA_ONLY_SYNTHETIC_RECONSTRUCTION_PLAYBACK",
+  "read_model_claim_classification": "synthetic_reconstruction_playback_not_measurement_model_or_scientific_evidence",
+  "manifest_schema_version": "sno.neural_atlas_reconstruction_playback_manifest.v1",
+  "authority_state": "PLAYBACK_ONLY",
+  "scientific_claim_ready": false,
+  "raw_payloads_included": false,
+  "browser_network_access": false,
+  "research_recomputation_allowed": false,
+  "live_acquisition_allowed": false,
+  "allowed_split_roles": ["SYNTHETIC_PLAYBACK"],
+  "allowed_case_states": [
+    "PLAYBACK_PASS",
+    "PLAYBACK_AMBIGUOUS",
+    "PLAYBACK_FAILED_CONTROL",
+    "PLAYBACK_INSUFFICIENT_EVIDENCE"
+  ],
+  "allowed_candidate_states": [
+    "INFERRED_LEAD",
+    "PLAUSIBLE",
+    "AMBIGUOUS",
+    "REJECTED_BY_FIXTURE",
+    "UNSCORED"
+  ],
+  "allowed_metric_states": [
+    "VALID_DIAGNOSTIC",
+    "FAILED_DIAGNOSTIC",
+    "AMBIGUOUS",
+    "NOT_OBSERVED"
+  ],
+  "allowed_acquisition_states": [
+    "PLAYED_BACK",
+    "PLAYED_BACK_BELOW_CONTROL",
+    "UNAVAILABLE_INSUFFICIENT_EVIDENCE"
+  ],
+  "allowed_next_observation_states": [
+    "RECOMMENDED_IN_PLAYBACK",
+    "UNAVAILABLE"
+  ],
+  "allowed_control_id": "mean_enumerated_available_action_outcome",
+  "required_top_level_fields": [
+    "schema_version",
+    "read_model_id",
+    "created_at",
+    "evidence_class",
+    "claim_classification",
+    "authority_state",
+    "scientific_claim_ready",
+    "raw_payloads_included",
+    "research_recomputation_performed",
+    "live_acquisition_authorized",
+    "contract_ref",
+    "source_fixture_ref",
+    "observer_frame",
+    "default_case_id",
+    "cases",
+    "source_bindings",
+    "limitations"
+  ],
+  "required_source_binding_fields": [
+    "source_binding_id",
+    "artifact_id",
+    "canonical_sha256",
+    "json_pointer",
+    "observer_frame_id",
+    "split_role",
+    "evidence_class",
+    "claim_classification",
+    "rendered_fields"
+  ],
+  "package_file_set": [
+    "reconstruction_playback_read_model.json",
+    "index.html",
+    "manifest.json",
+    "validation.json"
+  ],
+  "prohibited_keys": [
+    "prompt",
+    "prompt_text",
+    "raw_payload",
+    "raw_payloads",
+    "activation",
+    "activations",
+    "hidden_state",
+    "hidden_states",
+    "logit",
+    "logits",
+    "embedding",
+    "embeddings",
+    "coordinates",
+    "edge_list",
+    "edges",
+    "nodes",
+    "tensor",
+    "tensors",
+    "model_output",
+    "top_tokens"
+  ],
+  "prohibited_claims": [
+    "true latent geometry",
+    "proven reconstruction",
+    "validated topology recovery",
+    "live acquisition",
+    "steering safe",
+    "production ready"
+  ],
+  "limitations": [
+    "Every case is synthetic and playback-only; no observation is acquired by this product.",
+    "Candidate geometries are inferred synthetic structures and never latent truth.",
+    "The named control is the mean outcome over enumerated available actions, not an independent random-policy experiment.",
+    "Held-out metrics are fixture diagnostics and do not validate model-level reconstruction or topology recovery.",
+    "The product performs no optimization, model execution, retry, steering, acquisition, or claim promotion."
+  ]
+}

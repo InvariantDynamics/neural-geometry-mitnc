@@ -1,0 +1,218 @@
+{
+  "analysis_population": {
+    "calibration_internal_support_policy": "disjoint_latent_instances",
+    "calibration_scale_latent_index": 0,
+    "calibration_scale_threshold_latent_overlap": "forbidden",
+    "calibration_threshold_latent_index": 1,
+    "condition_ids": [
+      "cycle_axis_collapse",
+      "cycle_identity",
+      "line_identity",
+      "line_point_collapse",
+      "no_geometry_control",
+      "stratified_out_of_recognition_library"
+    ],
+    "matched_conditions_remain_clustered": true,
+    "out_of_library_excluded_from_threshold_fit": true,
+    "out_of_library_expected_decision": "ABSTAIN",
+    "primary_and_replication_pooling": "forbidden",
+    "primary_evaluation_split_role": "PRIMARY_EVALUATION",
+    "replication_split_role": "REPLICATION",
+    "threshold_selection_expected_decisions": [
+      "PRESERVE",
+      "REJECT"
+    ],
+    "threshold_selection_split_role": "CALIBRATION"
+  },
+  "analysis_spec_id": "known_geometry_analysis_spec_v1",
+  "artifact_policy": {
+    "committed_spec_contains_results": false,
+    "failure_preservation": "required",
+    "generated_payload_location": "outside_git",
+    "result_package_destination": "absent_or_empty",
+    "source_bindings": "canonical_sha256_required"
+  },
+  "calibration_lock_requirements": {
+    "calibration_payload_read_before_valid_analysis_spec": "forbidden",
+    "must_bind": [
+      "protocol_id",
+      "protocol_canonical_sha256",
+      "generator_validation_id",
+      "generator_validation_canonical_sha256",
+      "analysis_spec_id",
+      "analysis_spec_canonical_sha256"
+    ],
+    "must_freeze": [
+      "selected_PS_v1_threshold",
+      "selected_PS_v1_scale",
+      "calibration_support_id_and_canonical_sha256",
+      "candidate_objective_table_canonical_sha256"
+    ],
+    "next_artifact_schema": "sno.known_geometry_calibration_lock.v1"
+  },
+  "claim_classification": "analysis_specification_not_measurement_evidence",
+  "decision_rule": {
+    "allowed_inputs": [
+      "metric_id",
+      "metric_value",
+      "metric_direction",
+      "recognition_library_membership",
+      "frozen_threshold"
+    ],
+    "binary_rule": "PRESERVE_if_PS_v1_greater_than_or_equal_to_frozen_threshold_else_REJECT",
+    "condition_specific_thresholds": "forbidden",
+    "equality_decision": "PRESERVE",
+    "forbidden_inputs": [
+      "condition_id",
+      "expected_decision",
+      "split_role",
+      "family_id",
+      "seed",
+      "ground_truth"
+    ],
+    "recognition_precedence": [
+      "CONTROL_ROLE_BYPASSES_RECOGNITION_ONLY",
+      "NONCONTROL_OUT_OF_LIBRARY_RETURNS_ABSTAIN",
+      "OTHERWISE_APPLY_FROZEN_METRIC_DECISION_RULE",
+      "COMPARE_OBSERVED_TO_EXPECTED_POSTHOC"
+    ],
+    "rule_id": "ps_v1_global_threshold_decision_v1",
+    "threshold_scope": "one_global_threshold_for_PS_v1_across_all_pilot_families_conditions_and_split_roles"
+  },
+  "estimator": {
+    "abstention_endpoint": "mean_indicator_decision_equals_ABSTAIN_over_out_of_library_conditions",
+    "balanced_accuracy": "arithmetic_mean_of_preserve_recall_and_reject_recall",
+    "elementary_observation": "condition_decision",
+    "independent_statistical_unit": "latent_fixture_instance_seed",
+    "matched_control_weighting": "retain_all_conditions_within_resampled_latent_instance",
+    "missing_or_nonfinite_policy": "fail_closed_without_imputation_or_complete_case_deletion",
+    "preserve_recall": "mean_indicator_decision_equals_PRESERVE_over_expected_PRESERVE_conditions",
+    "primary_endpoint": "balanced_accuracy_preserve_reject",
+    "reject_recall": "mean_indicator_decision_equals_REJECT_over_expected_REJECT_conditions"
+  },
+  "evidence_class": "PRECALIBRATION_ANALYSIS_SPECIFICATION",
+  "failure_rule": {
+    "cross_split_seed_or_latent_overlap": "fail_closed",
+    "failed_matched_control": "preserve_failure_and_block_claims",
+    "missing_condition_or_split_coverage": "fail_closed",
+    "missing_or_nonfinite_metric": "fail_closed",
+    "no_candidate_satisfies_hard_constraints": "calibration_lock_not_created",
+    "out_of_library_reclassified": "forbidden",
+    "primary_or_replication_feedback_used_for_selection": "invalidate_analysis_and_preserve_outputs",
+    "target_or_truth_reaches_observer_adapter": "fail_closed",
+    "unmappable_duplicate_or_out_of_range_point_id": "fail_closed"
+  },
+  "formal_metric_binding": {
+    "canonical_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+    "companion_audit_metric_id": "PSE_v1",
+    "primary_metric_id": "PS_v1",
+    "protocol_id": "sno_formal_metrics_v1_reference_contract"
+  },
+  "generator_validation_binding": {
+    "canonical_sha256": "c8aac9bba8e5914e636c7526e0cb737b136d1e9facbe1c88cbe7ac470cc65e3d",
+    "generator_validation_id": "known_geometry_generator_validation_v1_47f631afb9288619990b",
+    "passed_required": true,
+    "schema_version": "sno.known_geometry_generator_validation.v1"
+  },
+  "interval_method": {
+    "bootstrap_seed": 52031,
+    "confidence_level": 0.95,
+    "method_id": "stratified_percentile_cluster_bootstrap_v1",
+    "minimum_unique_clusters_per_stratum": 2,
+    "primary_and_replication_intervals_reported_separately": true,
+    "quantile_definition": "Hyndman_Fan_type_7_linear_interpolation",
+    "resample_with_replacement": true,
+    "retain_matched_conditions_with_cluster": true,
+    "stratification_field": "family_id",
+    "tail_probabilities": [
+      0.025,
+      0.975
+    ]
+  },
+  "latent_instance_resampling_unit": {
+    "cluster_id_field": "latent_instance_id",
+    "family_stratification": "required",
+    "point_pair_or_condition_row_resampling": "forbidden",
+    "unit": "latent_fixture_instance_seed"
+  },
+  "limitations": [
+    "contract-only Stage 2C artifact; no calibration payload or metric value was read",
+    "PS_v1 is the smallest formal distance-preservation endpoint and does not validate topology or mechanism",
+    "SO_v1, LGD_v1, and LGDisc_v1 remain deferred pending their own justified support contracts",
+    "no numeric threshold, scale value, calibration lock, primary result, replication result, or model claim is produced"
+  ],
+  "model_inference_required": false,
+  "observer_and_metric_policy": {
+    "baselines": [
+      "observed_pairwise_distance",
+      "rank_only_distance",
+      "seeded_distance_permutation"
+    ],
+    "companion_audit_metric_id": "PSE_v1",
+    "deferred_metric_ids": [
+      "SO_v1",
+      "LGD_v1",
+      "LGDisc_v1"
+    ],
+    "evaluation_pair_order": "lexicographic_unordered_pairs_over_observed_point_ids",
+    "distance_matrix_validation": "finite_nonnegative_symmetric_zero_diagonal",
+    "expected_distance_axis_index_rule": "p_zero_padded_nonnegative_integer_suffix",
+    "expected_distance_lookup": "scoring_evaluator_only_after_observer_output_is_immutable",
+    "expected_distance_matrix_axis_order": "p000_through_p015_ascending",
+    "immutable_observer_output": "point_id_bound_pairwise_distance_vector",
+    "locked_numeric_round_digits": 12,
+    "observed_distance_metric": "euclidean_l2_or_declared_pairwise_distance_matrix",
+    "observed_distance_round_digits": 10,
+    "observer_adapter_input_fields": [
+      "observed_frame"
+    ],
+    "primary_metric_direction": "higher_is_better",
+    "primary_metric_id": "PS_v1",
+    "primary_observer_id": "observed_pairwise_distance",
+    "scale_estimator": "sum(d_M*d_F)/sum(d_F^2)",
+    "scale_policy": "disjoint_calibration_support",
+    "scale_scope": "one_global_scale_for_PS_v1_across_pilot_families",
+    "scale_support": "CALIBRATION_preserving_controls_only"
+  },
+  "protocol_binding": {
+    "canonical_sha256": "e1bcfbca779a8a6461f2b436e93691a8f9b050526e894b7da33047b3f73e1d70",
+    "protocol_id": "known_geometry_measurement_protocol_v1"
+  },
+  "raw_payloads_required": false,
+  "resampling_count": 10000,
+  "schema_version": "sno.known_geometry_analysis_spec.v1",
+  "scientific_claim_ready": false,
+  "selection_objective": {
+    "candidate_metric_value_use": "calibration_only",
+    "candidate_threshold_rule": "sorted_unique_finite_PS_v1_values_union_closed_metric_bounds_0_and_1",
+    "evaluation_support_feedback": "forbidden",
+    "optimization_target": "maximize_balanced_accuracy_over_PRESERVE_and_REJECT",
+    "required_hard_constraints": [
+      "all_preserving_controls_classified_PRESERVE",
+      "all_destructive_controls_classified_REJECT",
+      "all_no_geometry_controls_classified_REJECT",
+      "all_out_of_library_conditions_return_ABSTAIN_before_threshold_application"
+    ],
+    "support_split_role": "CALIBRATION"
+  },
+  "stage_scope": {
+    "calibration_lock_authorized": false,
+    "calibration_payloads_read": false,
+    "contract_only": true,
+    "metric_values_observed": false,
+    "numeric_threshold_selected": false,
+    "primary_evaluation_authorized": false,
+    "replication_authorized": false,
+    "scale_value_selected": false,
+    "stage_id": "stage2c_known_geometry_precalibration_analysis_specification"
+  },
+  "tie_break": {
+    "numeric_comparison_tolerance": "none_exact_finite_values",
+    "ordered_rules": [
+      "maximize_minimum_of_preserve_recall_and_reject_recall",
+      "maximize_balanced_accuracy",
+      "select_highest_numeric_threshold"
+    ],
+    "unresolved_tie": "fail_closed"
+  }
+}

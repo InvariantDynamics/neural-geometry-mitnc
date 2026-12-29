@@ -1,0 +1,189 @@
+{
+  "allowed_artifact_validity_states": [
+    "VALID",
+    "INVALID",
+    "UNVALIDATED"
+  ],
+  "allowed_authority_states": [
+    "VIEW_ONLY",
+    "EXECUTION_BLOCKED",
+    "SEPARATE_AUTHORIZATION_REQUIRED"
+  ],
+  "allowed_evidence_maturity_states": [
+    "CONTRACT",
+    "SYNTHETIC_DIAGNOSTIC",
+    "EXPLORATORY_MODEL",
+    "PRIMARY",
+    "REPLICATION"
+  ],
+  "allowed_gate_outcomes": [
+    "PASS",
+    "FAIL",
+    "ABSTAIN",
+    "BLOCKED",
+    "MISSING",
+    "NOT_RUN"
+  ],
+  "allowed_lineage_relations": [
+    "BINDS",
+    "GENERATES",
+    "VALIDATES",
+    "SUMMARIZES",
+    "RENDERS"
+  ],
+  "allowed_split_roles": [
+    "CONTRACT_ONLY",
+    "DEVELOPMENT",
+    "METRIC_TRAINING",
+    "CALIBRATION",
+    "PRIMARY_EVALUATION",
+    "REPLICATION",
+    "NOT_APPLICABLE"
+  ],
+  "claim_classification": "ui_read_model_contract_not_measurement_model_or_scientific_evidence",
+  "evidence_class": "NEURAL_ATLAS_UI_READ_MODEL_SOFTWARE_CONTRACT",
+  "field_source_binding_required": true,
+  "lineage_node_required_fields": [
+    "artifact_id",
+    "artifact_kind",
+    "label",
+    "schema_version",
+    "canonical_sha256",
+    "artifact_validity",
+    "gate_outcome",
+    "evidence_maturity",
+    "authority_state",
+    "evidence_class",
+    "claim_classification"
+  ],
+  "observer_frame_required_fields": [
+    "observer_frame_id",
+    "system",
+    "layer_or_state",
+    "token_or_time",
+    "distribution",
+    "projection",
+    "metric",
+    "sampling_or_density",
+    "intervention_family",
+    "canonical_sha256"
+  ],
+  "raw_payload_policy": {
+    "allowed_source_content": "metadata_only",
+    "arbitrary_artifact_traversal": false,
+    "browser_network_access": false,
+    "prohibited_keys": [
+      "prompt_text",
+      "prompts",
+      "top_tokens",
+      "raw_logits",
+      "logits",
+      "activations",
+      "hidden_states",
+      "tensors",
+      "distance_matrix",
+      "distance_matrices",
+      "metric_arrays",
+      "model_output",
+      "model_outputs",
+      "model_weights",
+      "wandb_payload"
+    ],
+    "raw_payloads_rendered": false
+  },
+  "read_model_claim_classification": "metadata_ui_read_model_not_measurement_model_or_scientific_evidence",
+  "read_model_evidence_class": "NEURAL_ATLAS_METADATA_ONLY_UI_READ_MODEL",
+  "read_model_schema_version": "sno.neural_atlas_ui_read_model.v1",
+  "renderer_permissions": {
+    "allowed": [
+      "filter_existing_rows",
+      "sort_existing_rows",
+      "group_existing_rows",
+      "select_existing_rows",
+      "render_presentation_coordinates",
+      "export_metadata_only_view_state"
+    ],
+    "forbidden": [
+      "research_metric_recomputation",
+      "threshold_or_adapter_selection",
+      "missing_value_imputation",
+      "primary_replication_pooling",
+      "evidence_class_inference",
+      "research_execution",
+      "retry_authorization",
+      "steering_or_control"
+    ]
+  },
+  "required_gate_cell_fields": [
+    "gate_id",
+    "label",
+    "family_id",
+    "observer_frame_id",
+    "split_role",
+    "endpoint_id",
+    "artifact_validity",
+    "gate_outcome",
+    "evidence_maturity",
+    "authority_state",
+    "decision_detail",
+    "source_binding_id"
+  ],
+  "required_source_binding_fields": [
+    "source_binding_id",
+    "view_id",
+    "mark_id",
+    "display_field",
+    "source_artifact_id",
+    "source_artifact_digest",
+    "source_schema_version",
+    "source_json_pointer",
+    "observer_frame_id",
+    "split_role",
+    "evidence_class",
+    "claim_classification"
+  ],
+  "required_top_level_fields": [
+    "schema_version",
+    "workspace_id",
+    "created_at",
+    "product_name",
+    "workspace_name",
+    "subject_ref",
+    "contract_ref",
+    "artifact_validity",
+    "gate_outcome",
+    "evidence_maturity",
+    "authority_state",
+    "evidence_class",
+    "claim_classification",
+    "observer_frames",
+    "lineage_nodes",
+    "lineage_edges",
+    "source_bindings",
+    "gate_cells",
+    "failure_ledger",
+    "state_summary",
+    "blockers",
+    "limitations",
+    "raw_payloads_rendered"
+  ],
+  "schema_version": "sno.neural_atlas_ui_read_model_contract.v1",
+  "scientific_claim_ready": false,
+  "ui_authority": {
+    "metric_recomputation_authorized": false,
+    "model_execution_authorized": false,
+    "research_execution_authorized": false,
+    "retry_authorized": false,
+    "steering_authorized": false,
+    "threshold_editing_authorized": false
+  },
+  "validation_policy": {
+    "cycles_in_lineage": "reject",
+    "duplicate_ids": "reject",
+    "failed_and_missing_gate_visibility": "required",
+    "observer_frame_for_scientific_marks": "required",
+    "primary_replication_pooling": "reject",
+    "source_artifact_digest_match": "required",
+    "unknown_fields": "allowed_if_metadata_safe"
+  }
+}

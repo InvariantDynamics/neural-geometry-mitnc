@@ -1,0 +1,89 @@
+{
+  "schema_version": "sno.tomographic_mfkan_ng2d_decision.v0",
+  "contract_id": "tomographic_mfkan_ng2d_decision_v0",
+  "contract_status": "preregistered_disposition_decision",
+  "evidence_stage": "E1",
+  "evidence_stage_ceiling": "E2",
+  "claim_classification": "diagnostic_disposition_not_model_evidence",
+  "authored_date": "2026-12-25",
+  "decision_rule": {
+    "rule_id": "ng2d_pass_or_retire",
+    "gate_id": "tomographic_mfkan_escalation_gate_v0",
+    "pass_condition": "any_frozen_variant_gate_pass",
+    "required_gate_checks": [
+      "primary_beats_role_rate",
+      "grouped_model_beats_mlp_baseline",
+      "grouped_family_beats_mlp_baseline"
+    ],
+    "retire_condition": "all_frozen_variants_gate_hold",
+    "retirement_scope": "tomographic_surrogate_observer_escalation_line",
+    "retained_roles": [
+      "diagnostic_runner",
+      "dkm_orion_continuous_regression_component"
+    ],
+    "reopening_condition": "separate_z3_scale_preregistration_with_authorized_grouped_support",
+    "gate_relaxation_permitted": false,
+    "rerun_or_refit_permitted": false,
+    "new_model_inference_permitted": false
+  },
+  "frozen_variant_roster": [
+    "baseline",
+    "bernoulli_objective",
+    "firing_rate_cap_0.5_w5.0",
+    "bernoulli_firing_rate_cap_0.5_w5.0",
+    "bernoulli_combined_l1_0.01_cap_0.5_w5.0",
+    "bernoulli_nested_platt",
+    "bernoulli_nested_isotonic"
+  ],
+  "frozen_evidence": {
+    "ng2_evaluation_doc": {
+      "path": "docs/tomographic-mfkan-ng2-evaluation-20261224.md",
+      "file_sha256": "5c8f484284f94d3e4328340bcedcfec2e6cc715d852f2d307e72871f3b1d0921"
+    },
+    "sparsity_ablation_doc": {
+      "path": "docs/tomographic-mfkan-sparsity-ablation-20261224.md",
+      "file_sha256": "46d08fa7c7457ca3d6d1ef90741eea29793e0f2011568eff01a2270e79142e4d"
+    },
+    "ng2_comparison_report": {
+      "lab_relative_path": "reports/2026-12-24-ng2-bspline-mfkan-evaluation/tomographic_mfkan_comparison.json",
+      "file_sha256": "4529584b454210a68bf56f42c4595790e6489e0af86b477c98a1cf3e8ab8afb7"
+    },
+    "sparsity_comparison_report": {
+      "lab_relative_path": "reports/2026-12-24-ng2-bspline-mfkan-evaluation/mfkan_sparsity_comparison.json",
+      "file_sha256": "6516bf49c0c5c87d4ef2ffff177014bfb1033bf43a24f924797bc460b7215ec0"
+    },
+    "surrogate_dataset": {
+      "lab_relative_path": "reports/2026-12-24-ng2-bspline-mfkan-evaluation/surrogate_dataset.json",
+      "file_sha256": "cbb4e6006395a1479c1c130f80d4407c280b912ebe2174bd978ba15523631a5e"
+    },
+    "training_contract": {
+      "lab_relative_path": "reports/2026-12-24-ng2-bspline-mfkan-evaluation/mfkan_training_contract.json",
+      "file_sha256": "1443e94330999014d23524385df5ad02eed996b213cadd6aa5465246777db898"
+    },
+    "baseline_observer": {
+      "lab_relative_path": "reports/2026-12-24-ng2-bspline-mfkan-evaluation/surrogate_baseline.json",
+      "file_sha256": "fbebcea3290645857dd1e22a42c657d908e8ab4e5096aa093c9face0ef904e90"
+    }
+  },
+  "expected_outcome": {
+    "disposition": "computed_by_validator_from_bound_evidence",
+    "authorized_dispositions": [
+      "pass_retained_as_surrogate_observer",
+      "retired_from_tomographic_observer_line_pending_z3"
+    ],
+    "outcome_preservation": "disposition and bound evidence are preserved pass or fail; no retry under this contract"
+  },
+  "authorization": {
+    "new_model_inference_authorized": false,
+    "z3_support_generation_authorized": false,
+    "gate_relaxation_authorized": false,
+    "rerun_authorized": false,
+    "execution_authorized": false
+  },
+  "claims_not_supported": [
+    "This disposition is a diagnostic status decision about the MFKAN surrogate-observer escalation line, not evidence about model internals or latent geometry.",
+    "No new model inference, Z3 support generation, gate relaxation, or rerun is authorized.",
+    "The retained DKM/Orion continuous-regression role is a separate regime and is not promoted by this decision.",
+    "No claim is made that the underlying language model has interpretable attention neurons; sparse-basis diagnostics describe the surrogate only."
+  ]
+}

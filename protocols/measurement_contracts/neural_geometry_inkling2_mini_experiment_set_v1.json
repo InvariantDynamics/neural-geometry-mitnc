@@ -1,0 +1,338 @@
+{
+  "analysis_gates": {
+    "g4_style_map_fit": {
+      "calibration_selection": "minimum_calibration_macro_error_then_penalty",
+      "claim_bearing_group_count": 6,
+      "control_primary_group_count": 3,
+      "input_visit": 24,
+      "macro_error_tolerance": 0.5,
+      "mandatory_subgroup_reporting": [
+        "overall_primary_macro_nrmse",
+        "structured_primary_subgroup_macro_nrmse",
+        "control_primary_subgroup_macro_nrmse",
+        "per_group_within_0_50_count",
+        "raw_per_metric_rmse"
+      ],
+      "minimum_groups_within_tolerance": 4,
+      "normalizer": "train_only_median_iqr_scale_floor_1e-6",
+      "penalty_grid": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "require_structured_subgroup_beats_all_controls": true,
+      "required_controls": [
+        "same_cell_source_persistence",
+        "inkling2_training_mean",
+        "coupled_family_block_permutation_B1000_seed_73021",
+        "flat_feature_ablation"
+      ],
+      "structured_primary_group_count": 3,
+      "target_visit": 48,
+      "unpenalized_intercept": true
+    },
+    "g5_style_localization": {
+      "fixed_map_refit_permitted": false,
+      "fixed_map_reselection_permitted": false,
+      "measurement_cell_count": 9,
+      "normalizer_refit_permitted": false,
+      "pocket_candidate_rule": "predictive_gate AND cost_gate, where predictive_gate = direct_replay_error<=1e-4 AND candidate_macro_error<=0.5 AND groups_within_tolerance>=4 of 6 AND candidate_beats_all_controls, and cost_gate = shortcut_gain>0"
+    }
+  },
+  "authorization": {
+    "execution_authorized": false,
+    "model_cache_access_authorized": false,
+    "model_load_authorized": false,
+    "one_shot_authorization_present": false,
+    "record_generation_authorized": false,
+    "scientific_claim_authorized": false
+  },
+  "cells": [
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "visit_position_fixed_gap_24",
+      "cell_id": "fixed-gap-24__visit08-to32",
+      "horizon": 24,
+      "source_token_position": "final_token",
+      "source_visit": 8,
+      "target_token_position": "final_token",
+      "target_visit": 32
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "visit_position_fixed_gap_24",
+      "cell_id": "fixed-gap-24__visit12-to36",
+      "horizon": 24,
+      "source_token_position": "final_token",
+      "source_visit": 12,
+      "target_token_position": "final_token",
+      "target_visit": 36
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "visit_position_fixed_gap_24",
+      "cell_id": "fixed-gap-24__visit16-to40",
+      "horizon": 24,
+      "source_token_position": "final_token",
+      "source_visit": 16,
+      "target_token_position": "final_token",
+      "target_visit": 40
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "visit_position_fixed_gap_24",
+      "cell_id": "fixed-gap-24__visit20-to44",
+      "horizon": 24,
+      "source_token_position": "final_token",
+      "source_visit": 20,
+      "target_token_position": "final_token",
+      "target_visit": 44
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "horizon_fixed_target_visit_48",
+      "cell_id": "fixed-target-48__visit16-to48",
+      "horizon": 32,
+      "source_token_position": "final_token",
+      "source_visit": 16,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "horizon_fixed_target_visit_48",
+      "cell_id": "fixed-target-48__visit20-to48",
+      "horizon": 28,
+      "source_token_position": "final_token",
+      "source_visit": 20,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "horizon_fixed_target_visit_48",
+      "cell_id": "fixed-target-48__visit28-to48",
+      "horizon": 20,
+      "source_token_position": "final_token",
+      "source_visit": 28,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "horizon_fixed_target_visit_48",
+      "cell_id": "fixed-target-48__visit32-to48",
+      "horizon": 16,
+      "source_token_position": "final_token",
+      "source_visit": 32,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    },
+    {
+      "atlas_scope_expansion_eligible": false,
+      "axis_id": "observer_frame_ablation",
+      "cell_id": "observer-ablation__visit24-penultimate-to48-final",
+      "horizon": 24,
+      "source_token_position": "penultimate_token",
+      "source_visit": 24,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    }
+  ],
+  "claim_classification": "preexecution_contract_not_model_measurement_or_scientific_evidence",
+  "claims_not_supported": [
+    "No Inkling-2-Mini measurement has been executed under this contract.",
+    "This contract does not establish cross-model transfer, fresh-prompt generalization, replication, scaling, allometry, mechanism, resonance, or product readiness.",
+    "The four sealed letters-family replication groups have not been opened."
+  ],
+  "contract_id": "neural_geometry_inkling2_mini_experiment_set_v1",
+  "evidence_class": "PAYLOAD_FREE_PREEXECUTION_CROSS_MODEL_OBSERVER_CONTRACT",
+  "formal_v1_metrics": {
+    "aggregation": "mean of final-token unit vectors per structure unit",
+    "builder": "neural_geometry.cyclic_sno_metric_bridge.build_full_rank_formal_v1_target_vector",
+    "expected_distance_rule": "cycle/line graph distance over distance units in prompt-set structure order",
+    "local_radius": 1.0,
+    "metric_names": [
+      "PSE_v1",
+      "Spearman_fidelity",
+      "LGD_v1",
+      "neighbor_edge_recall"
+    ],
+    "neighbor_rule": "expected graph distance == 1",
+    "scale_fit_rule": "least_squares dot(expected, observed) / dot(observed, observed) per prompt set and state"
+  },
+  "limitations": [
+    "The Inkling-2-Mini checkpoint is MLX oQ4e mixed-precision quantized; hidden states come from the oMLX 0.8.9 MLX implementation and are not a full-precision reference.",
+    "Captured visit states are the partial block sum entering a layer visit under the Attention Residual layout, not a standard transformer residual stream; final index 48 is the final-norm readout.",
+    "The oMLX Inkling2 patch is third-party software bound by file hashes; an oMLX upgrade requires a new contract version.",
+    "Inkling-2-Mini is a vision-language model; only text-only inputs without image tokens are permitted by this observer frame."
+  ],
+  "model_binding": {
+    "architecture": "Inkling2LoopForConditionalGeneration",
+    "base_model_id": "thinkingmachines/Inkling-2-Mini",
+    "duplicate_loop_start_visits": [
+      18,
+      30
+    ],
+    "eos_token_id": 200006,
+    "file_digests": {
+      ".gitattributes": {
+        "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+        "size_bytes": 1570
+      },
+      "README.md": {
+        "sha256": "0169fca4308aea7d0a972b65d654e0859276a6ed84c30cb60127395728169163",
+        "size_bytes": 2258
+      },
+      "chat_template.jinja": {
+        "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+        "size_bytes": 6868
+      },
+      "config.json": {
+        "sha256": "748bb4b83536f53a6088efa7c227a0ff33a0177214b306d46e6659d0ffa058a4",
+        "size_bytes": 24033
+      },
+      "generation_config.json": {
+        "sha256": "a08737c07a65a8fdf69f7cf086576210e5aad4b241437090b26d7b0c4f7905f7",
+        "size_bytes": 98
+      },
+      "model-00001-of-00004.safetensors": {
+        "sha256": "373cb3fc7ac7062b26c5e0b7076ababf0a1e30e645559a5459bb02bc04a9c52d",
+        "size_bytes": 5077690550
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "707f7027e43c4c8fd44acc14a8809acbacea8096c13599461ab2df95367ed9fb",
+        "size_bytes": 5063799732
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "913fd1e825cc296957c77ae05e0fac846ce8359dd343a36cd4bd069f87c748dc",
+        "size_bytes": 5256611079
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "fefe61b2e58b41aabc44e1113c8d903aac0fb2472322eaba0bba78fc75de1ada",
+        "size_bytes": 813590578
+      },
+      "model.safetensors.index.json": {
+        "sha256": "b4004624596ed521094a7b2c054e12687d91a85082d5cb73e8b4935b96488e7d",
+        "size_bytes": 90429
+      },
+      "mtp.safetensors": {
+        "sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2",
+        "size_bytes": 635801416
+      },
+      "processor_config.json": {
+        "sha256": "d7350adce18c8be4b607f261c8f0f7eabbf720bb7aaf648a43d4f8372bbacc2d",
+        "size_bytes": 461
+      },
+      "special_tokens_map.json": {
+        "sha256": "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0",
+        "size_bytes": 529
+      },
+      "tokenizer.json": {
+        "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+        "size_bytes": 26178678
+      },
+      "tokenizer_config.json": {
+        "sha256": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636",
+        "size_bytes": 13235
+      }
+    },
+    "final_readout_index": 48,
+    "head_dim": 128,
+    "hidden_size": 2304,
+    "loop_core": {
+      "core_end": 18,
+      "core_start": 6,
+      "is_varloop": false,
+      "num_passes": 3
+    },
+    "model_directory_outside_git": "$OMLX_MODELS_DIR/Inkling-2-Mini-oQ4e-mtp",
+    "model_id": "Inkling-2-Mini-oQ4e-mtp",
+    "model_type": "inkling2_loop",
+    "n_layers_per_attn_res_block": 6,
+    "num_attention_heads": 24,
+    "num_hidden_layers": 24,
+    "num_key_value_heads": 8,
+    "quantization": "oQ4e mixed precision (oMLX v0.8.1); 26.389B total / 3.4B active; 4.915 bits/weight LM+vision (5.047 incl. DSpark)",
+    "rel_extent": 1024,
+    "sliding_window_size": 1024,
+    "text_model_type": "inkling2_loop_text",
+    "unpadded_vocab_size": 200058,
+    "visit_count": 48,
+    "vocab_size": 201024
+  },
+  "observer_frame": {
+    "batch_size": 1,
+    "final_readout_semantics": "final_norm_output_at_visit_48",
+    "forward": "Model.forward(inputs, cache=None, input_embeddings=None, return_hidden=True, capture_layer_ids=<visits>)",
+    "frame_id": "inkling2_loop_oq4e_partial_block_sum_final_nonpadding_token",
+    "input_modality": "text_only_no_image_tokens",
+    "loader": "omlx.patches.inkling2.vlm.load",
+    "notes": "Model.forward accepts no attention_mask and cache=None leaves KVCache.left_padding unset, so batch size 1 avoids left-padding contamination. Visits 6, 18, and 30 capture the identical prelude state; the cell grid avoids 18 and 30 as source visits.",
+    "observer_ablation_source_token_position": "penultimate_token",
+    "padding": "none",
+    "token_position": "final_token",
+    "tokenizer": "Inkling2Processor.from_pretrained; add_special_tokens=false",
+    "visit_capture_semantics": "partial_block_sum_entering_layer_visit"
+  },
+  "prompt_roster_binding": {
+    "g4_group_records_file_sha256": "63befd1b213bcdb0a3fd208692bdab62935bd32245c79a9bc9e748462877636a",
+    "g4_group_records_path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.4/group_records.jsonl",
+    "g4_receipt_file_sha256": "9c891826bee4dd104ff46d65a729b9eaa913b2905bd5b327a2b0919641aeb328",
+    "g4_receipt_path": "artifacts/reference/neural-geometry-pythia410m-g4-primary.v0.4/receipt.json",
+    "inherited_role_counts": {
+      "primary_evaluation": 6,
+      "shortcut_calibration": 6,
+      "shortcut_training": 14
+    },
+    "opened_assignments_sha256": "f58063cb478db552b3ae9fa706c2c9d08343b0df49badc743d936b6ec4a39397",
+    "opened_group_count": 26,
+    "permanently_excluded_prompt_sets": [
+      "compass_octants_fullword_shuffled_labels_v0",
+      "compass_octants_fullword_v0",
+      "months_line_order_control_v0",
+      "weekdays_line_order_control_v0",
+      "weekdays_shuffled_labels_v0",
+      "weekdays_v0"
+    ],
+    "prompt_text_persisted": false,
+    "replication_opened": false,
+    "sealed_replication_family": "letters",
+    "sealed_replication_group_count": 4,
+    "source": "G4 v0.4 opened roster (26 groups) and sealed replication roster (4 letters groups)"
+  },
+  "runtime_binding": {
+    "address": "<local-lan-ip>",
+    "hardware": "Apple M1 Max",
+    "host_alias": "local-m1max-host",
+    "macos_version": "26.2",
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+    "mlx_vlm": "0.8.1",
+    "numpy": "2.3.5",
+    "omlx": "0.8.9",
+    "omlx_patch_file_sha256": {
+      "__init__.py": "f4d7c8ae4ac63da3db541e977de00eb8a361678149e800e718dee40f978eef19",
+      "cache.py": "77d7c70689dc21504198718719c1ae9a6d718666356a9e51610edd6f35155777",
+      "kernels.py": "fab6de254e9dc55f27498709eaab012df61a90c3540a8de68dda90fb5cbd2b0d",
+      "loader.py": "b6acaef1cb3678a0ccef6c8123937bdb88c722c6a2dd2c0280df264eafe7cbc3",
+      "model.py": "e63ae2a0b016ace94f8116ebb00f7c21408bae580f08fdc88466a4ee207643e3",
+      "oq_layout.py": "40276fe6bbb46b8fbc7b703bb03526adff1b2a2aa5c0002d959cbb287e0ba559",
+      "processing.py": "7b8c67b4cb78dae7c7f28b1328a4e2bd38eb386ed6426929a8cfbc4415a928f6",
+      "vlm.py": "a704df654128d385f17ff53fba17573fede7f0afce82e8dde08e02990ab6c941"
+    },
+    "omlx_patch_root": "/opt/homebrew/Cellar/omlx/0.8.9/libexec/lib/python3.11/site-packages/omlx/patches/inkling2",
+    "python": "3.11.18",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "transformers": "5.25.1",
+    "unified_memory_bytes": 34359738368
+  },
+  "schema_version": "sno.neural_geometry_inkling2_mini_experiment_set.v1",
+  "scientific_claim_ready": false,
+  "status": "CONTRACT_READY_EXECUTION_NOT_AUTHORIZED"
+}

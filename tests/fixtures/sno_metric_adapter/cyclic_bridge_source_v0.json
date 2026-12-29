@@ -1,0 +1,50 @@
+{
+  "schema_version": "sno.cyclic_benchmark_metric_bundle_payload.v0",
+  "source_report_id": "cyclic_bridge_source_fixture_v0",
+  "benchmark_id": "cyclic_fixture_v0",
+  "model_ref": {
+    "model_key": "fixture-model",
+    "model_id": "fixture/model",
+    "model_revision": "fixture-revision"
+  },
+  "frame_policy": {
+    "layer_indices": [1, 2],
+    "token_position": "final_token",
+    "distance_metrics": ["cosine_distance", "euclidean_distance"],
+    "aggregation": "mean_final_token_state"
+  },
+  "distance_summaries_by_prompt_set": {
+    "weekdays_v0": [
+      {
+        "layer_index": 1,
+        "state_shape": [7, 32],
+        "source_prompt_count": 7,
+        "distance_unit_count": 7,
+        "pair_count": 21,
+        "structure_neighbor_pair_count": 7,
+        "non_neighbor_pair_count": 14,
+        "structure_neighbor_cosine_distance_mean": 0.2,
+        "non_neighbor_cosine_distance_mean": 0.6,
+        "structure_neighbor_euclidean_distance_mean": 0.4,
+        "non_neighbor_euclidean_distance_mean": 0.8
+      },
+      {
+        "layer_index": 2,
+        "state_shape": [7, 32],
+        "source_prompt_count": 7,
+        "distance_unit_count": 7,
+        "pair_count": 21,
+        "structure_neighbor_pair_count": 7,
+        "non_neighbor_pair_count": 14,
+        "structure_neighbor_cosine_distance_mean": 0.3,
+        "non_neighbor_cosine_distance_mean": 0.5,
+        "structure_neighbor_euclidean_distance_mean": 0.5,
+        "non_neighbor_euclidean_distance_mean": 0.7
+      }
+    ]
+  },
+  "limitations": [
+    "metadata-only cyclic bridge fixture; not model evidence",
+    "contains aggregate distance means only and no raw matrices, prompts, activations, logits, or model outputs"
+  ]
+}

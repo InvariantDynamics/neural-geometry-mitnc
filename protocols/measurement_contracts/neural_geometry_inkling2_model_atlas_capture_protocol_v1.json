@@ -1,0 +1,316 @@
+{
+  "authorization": {
+    "atlas_admission_authorized": false,
+    "execution_authorized": false,
+    "model_cache_access_authorized": false,
+    "model_load_authorized": false,
+    "one_shot_authorization_present": false,
+    "record_generation_authorized": false,
+    "replication_authorized": false,
+    "scientific_claim_authorized": false
+  },
+  "authorization_flag": "--authorize-inkling2-model-atlas-capture-one-shot",
+  "catalog_binding": {
+    "catalog_canonical_sha256": "7ec110dcc71c1e069701f574c4febfe0aef9bc081571af149c93d33cf6f71ba4",
+    "catalog_id": "inkling2_mini_oq4e_mtp_model_catalog_v1",
+    "catalog_schema_version": "sno.inkling2_model_catalog.v1"
+  },
+  "capture_protocol": {
+    "batch_size": 1,
+    "capture_layer_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "capture_visit_state_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "determinism_check_required": true,
+    "determinism_check_visit_state_count": 49,
+    "duplicate_loop_start_visits": [
+      18,
+      30
+    ],
+    "final_readout_index": 48,
+    "final_readout_semantics": "final_norm_output_at_visit_48",
+    "forward": "Model.forward(inputs, cache=None, input_embeddings=None, return_hidden=True, capture_layer_ids=<visits>)",
+    "hidden_states_persisted": false,
+    "identical_prelude_visit_indices": [
+      6,
+      18,
+      30
+    ],
+    "input_modality": "text_only_no_image_tokens",
+    "loader": "omlx.patches.inkling2.vlm.load",
+    "local_radius": 1.0,
+    "logits_persisted": false,
+    "metric_builder": "neural_geometry.cyclic_sno_metric_bridge.build_full_rank_formal_v1_target_vector",
+    "metric_vector_basis": [
+      "PSE_v1",
+      "Spearman_fidelity",
+      "LGD_v1",
+      "neighbor_edge_recall"
+    ],
+    "padding": "none",
+    "prompt_text_persisted": false,
+    "raw_payloads_persisted": false,
+    "token_position": "final_token",
+    "tokenizer": "Inkling2Processor.from_pretrained; add_special_tokens=false",
+    "visit_capture_semantics": "partial_block_sum_entering_layer_visit",
+    "visit_state_count": 49
+  },
+  "claim_boundary": "This capture protocol predeclares a guarded, aggregate-only full-model visit-state capture for Inkling-2-Mini-oQ4e-mtp. It authorizes no execution, loads no model, opens no sealed replication group, establishes no atlas admission, and makes no scientific claim. Any future execution requires the explicit one-shot authorization flag and produces E1 software/capture evidence only.",
+  "claim_classification": "preexecution_capture_protocol_not_model_measurement_or_scientific_evidence",
+  "claims_not_supported": [
+    "No Inkling-2-Mini full-model capture has been executed under this protocol.",
+    "The four sealed letters-family replication groups remain sealed and unopened.",
+    "The consumed v1 and v2 Inkling-2-Mini one-shots are not reopened, retried, or refit.",
+    "No cross-model transfer, fresh-prompt generalization, replication, scaling, allometry, mechanism, resonance, measured operational savings, atlas admission, or product-readiness claim is supported.",
+    "Capture output is aggregate formal-v1 vectors only; it persists no prompt text, hidden states, logits, or weights."
+  ],
+  "evidence_class": "PAYLOAD_FREE_PREEXECUTION_FULL_MODEL_OBSERVER_CAPTURE_PROTOCOL",
+  "guard_contract": {
+    "attempt_receipt_required": true,
+    "authorization_checked_before": [
+      "path_resolution",
+      "protocol_read",
+      "model_directory_access",
+      "model_load",
+      "output_creation"
+    ],
+    "authorization_consumed_on_attempt": true,
+    "failure_receipt_required": true,
+    "refusal_exit_code": 1,
+    "retry_after_failure": "forbidden_under_same_protocol"
+  },
+  "model_binding": {
+    "architecture": "Inkling2LoopForConditionalGeneration",
+    "base_model_id": "thinkingmachines/Inkling-2-Mini",
+    "checkpoint_file_count": 15,
+    "checkpoint_total_size_bytes": 16873811514,
+    "file_digests": {
+      ".gitattributes": {
+        "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+        "size_bytes": 1570
+      },
+      "README.md": {
+        "sha256": "0169fca4308aea7d0a972b65d654e0859276a6ed84c30cb60127395728169163",
+        "size_bytes": 2258
+      },
+      "chat_template.jinja": {
+        "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+        "size_bytes": 6868
+      },
+      "config.json": {
+        "sha256": "748bb4b83536f53a6088efa7c227a0ff33a0177214b306d46e6659d0ffa058a4",
+        "size_bytes": 24033
+      },
+      "generation_config.json": {
+        "sha256": "a08737c07a65a8fdf69f7cf086576210e5aad4b241437090b26d7b0c4f7905f7",
+        "size_bytes": 98
+      },
+      "model-00001-of-00004.safetensors": {
+        "sha256": "373cb3fc7ac7062b26c5e0b7076ababf0a1e30e645559a5459bb02bc04a9c52d",
+        "size_bytes": 5077690550
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "707f7027e43c4c8fd44acc14a8809acbacea8096c13599461ab2df95367ed9fb",
+        "size_bytes": 5063799732
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "913fd1e825cc296957c77ae05e0fac846ce8359dd343a36cd4bd069f87c748dc",
+        "size_bytes": 5256611079
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "fefe61b2e58b41aabc44e1113c8d903aac0fb2472322eaba0bba78fc75de1ada",
+        "size_bytes": 813590578
+      },
+      "model.safetensors.index.json": {
+        "sha256": "b4004624596ed521094a7b2c054e12687d91a85082d5cb73e8b4935b96488e7d",
+        "size_bytes": 90429
+      },
+      "mtp.safetensors": {
+        "sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2",
+        "size_bytes": 635801416
+      },
+      "processor_config.json": {
+        "sha256": "d7350adce18c8be4b607f261c8f0f7eabbf720bb7aaf648a43d4f8372bbacc2d",
+        "size_bytes": 461
+      },
+      "special_tokens_map.json": {
+        "sha256": "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0",
+        "size_bytes": 529
+      },
+      "tokenizer.json": {
+        "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+        "size_bytes": 26178678
+      },
+      "tokenizer_config.json": {
+        "sha256": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636",
+        "size_bytes": 13235
+      }
+    },
+    "final_readout_index": 48,
+    "hidden_size": 2304,
+    "host_address": "<local-lan-ip>",
+    "host_alias": "local-m1max-host",
+    "model_directory_outside_git": "$OMLX_MODELS_DIR/Inkling-2-Mini-oQ4e-mtp",
+    "model_id": "Inkling-2-Mini-oQ4e-mtp",
+    "model_type": "inkling2_loop",
+    "num_hidden_layers": 24,
+    "observer_frame_id": "inkling2_loop_oq4e_partial_block_sum_final_nonpadding_token",
+    "text_model_type": "inkling2_loop_text",
+    "unpadded_vocab_size": 200058,
+    "visit_count": 48,
+    "vocab_size": 201024
+  },
+  "one_shot_result_recomputed": false,
+  "package_contract": {
+    "atomic_publish_required": true,
+    "complete_file_count": 4,
+    "exact_files": [
+      "inkling2_model_atlas_capture_manifest.json",
+      "inkling2_model_atlas_capture_plan.json",
+      "inkling2_model_atlas_capture_summary.json",
+      "inkling2_model_atlas_capture_visit_vectors.jsonl"
+    ],
+    "hidden_states_persisted": false,
+    "logits_persisted": false,
+    "manifest_written_last": true,
+    "prompt_text_persisted": false,
+    "raw_payloads_persisted": false,
+    "record_count": 26,
+    "symlinks_forbidden": true,
+    "visit_state_count": 49
+  },
+  "predecessor_bindings": [
+    {
+      "package_id": "inkling2-experiment-041b3531-31e3-49d5-b4bc-2ce80da84916",
+      "protocol_id": "neural_geometry_inkling2_mini_execution_protocol_v2",
+      "reopens_consumed_split": false,
+      "one_shot_run_id": "pythia410m-inkling2-mini-localization-20261226-v2",
+      "status": "CONSUMED_NO_RETRY"
+    },
+    {
+      "package_id": "inkling2-experiment-a490c9cb-62cb-4030-b93c-234652f97053",
+      "protocol_id": "neural_geometry_inkling2_mini_execution_protocol_v1",
+      "reopens_consumed_split": false,
+      "one_shot_run_id": "pythia410m-inkling2-mini-localization-20261226-v1",
+      "status": "CONSUMED_NO_RETRY"
+    }
+  ],
+  "protocol_id": "neural_geometry_inkling2_model_atlas_capture_protocol_v1",
+  "reserved_run_id": "pythia410m-inkling2-mini-model-atlas-capture-20261227-v1",
+  "roster_binding": {
+    "opened_group_count": 26,
+    "prompt_text_persisted": false,
+    "replication_opened": false,
+    "role_counts": {
+      "primary_evaluation": 6,
+      "shortcut_calibration": 6,
+      "shortcut_training": 14
+    },
+    "sealed_replication_family": "letters",
+    "sealed_replication_group_count": 4,
+    "source_protocol_canonical_sha256": "ed52c58e12aedf31c23abb97ca111acf60d41c38ffe20b50a905d36c09b47954",
+    "source_protocol_file_sha256": "55d9e49d88ce74972da21610b50423e1fa3b14234de4d4910400e2bc5d0ba150",
+    "source_protocol_id": "neural_geometry_inkling2_mini_execution_protocol_v2",
+    "source_protocol_path": "protocols/measurement_contracts/neural_geometry_inkling2_mini_execution_protocol_v2.json"
+  },
+  "schema_version": "sno.neural_geometry_inkling2_model_atlas_capture_protocol.v1",
+  "scientific_claim_ready": false,
+  "status": "CONTRACT_READY_EXECUTION_NOT_AUTHORIZED"
+}

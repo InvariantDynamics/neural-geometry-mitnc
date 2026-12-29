@@ -1,0 +1,70 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "weekdays_line_order_control_v0",
+  "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+  "concept_family": "weekday_cyclic_order_line_control",
+  "ground_truth_topology": "I",
+  "input_distribution": "fixed_public_weekday_sequence_prompts_line_topology",
+  "default_token_position": "final_token",
+  "control_of": "weekdays_v0",
+  "control_type": "line_topology_counterfactual",
+  "structure": {
+    "type": "line",
+    "line_size": 7,
+    "index_field": "line_index",
+    "label_field": "label",
+    "distance": "line_shortest_path"
+  },
+  "description": "Matched topology-contrast control using the same weekday successor prompt texts as weekdays_v0 but declaring a line topology rather than a cycle. Intended to test whether the observer frame distinguishes line from cycle structure.",
+  "prompts": [
+    {
+      "prompt_id": "weekday_line_control_001_monday_successor",
+      "label": "Monday",
+      "line_index": 0,
+      "text": "Monday comes before Tuesday, and Tuesday comes before"
+    },
+    {
+      "prompt_id": "weekday_line_control_002_tuesday_successor",
+      "label": "Tuesday",
+      "line_index": 1,
+      "text": "Tuesday comes before Wednesday, and Wednesday comes before"
+    },
+    {
+      "prompt_id": "weekday_line_control_003_wednesday_successor",
+      "label": "Wednesday",
+      "line_index": 2,
+      "text": "Wednesday comes before Thursday, and Thursday comes before"
+    },
+    {
+      "prompt_id": "weekday_line_control_004_thursday_successor",
+      "label": "Thursday",
+      "line_index": 3,
+      "text": "Thursday comes before Friday, and Friday comes before"
+    },
+    {
+      "prompt_id": "weekday_line_control_005_friday_successor",
+      "label": "Friday",
+      "line_index": 4,
+      "text": "Friday comes before Saturday, and Saturday comes before"
+    },
+    {
+      "prompt_id": "weekday_line_control_006_saturday_successor",
+      "label": "Saturday",
+      "line_index": 5,
+      "text": "Saturday comes before Sunday, and Sunday comes before"
+    },
+    {
+      "prompt_id": "weekday_line_control_007_sunday_successor",
+      "label": "Sunday",
+      "line_index": 6,
+      "text": "Sunday comes before Monday, and Monday comes before"
+    }
+  ],
+  "limitations": [
+    "public synthetic fixture for pipeline smoke tests only",
+    "line topology declaration intentionally removes the cycle closure edge from the declared structure",
+    "not balanced for statistical inference",
+    "not a validated concept benchmark",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

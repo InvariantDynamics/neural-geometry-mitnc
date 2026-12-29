@@ -1,0 +1,100 @@
+{
+  "accessibility_requirements": {
+    "document_language": "en",
+    "main_landmark_id": "neural-atlas-main",
+    "main_landmark_programmatically_focusable": true,
+    "navigation_accessible_name": "Neural Atlas bundle navigation",
+    "reduced_motion_policy": true,
+    "responsive_viewports": [
+      390,
+      1024,
+      1280
+    ],
+    "route_status_live_region": true,
+    "skip_link": true,
+    "visible_focus_indicator": true
+  },
+  "authority_state": "VIEW_ONLY",
+  "browser_network_access": false,
+  "bundle_id": "neural_atlas_v1_static_workspace",
+  "bundle_schema_version": "sno.neural_atlas_bundle.v1",
+  "claim_classification": "static_product_bundle_not_measurement_model_scientific_or_release_evidence",
+  "evidence_class": "NEURAL_ATLAS_STATIC_PRODUCT_BUNDLE",
+  "package_file_set": [
+    "atlas_tomology.html",
+    "evidence_cockpit.html",
+    "frame_shadow.html",
+    "index.html",
+    "manifest.json",
+    "reconstruction_playback.html",
+    "validation.json"
+  ],
+  "performance_budgets": {
+    "maximum_shell_html_bytes": 40000,
+    "maximum_surface_overhead_bytes": 15000,
+    "maximum_total_bundle_html_bytes": 425000
+  },
+  "platform_shell_requirements": {
+    "collapsed_mode_rail_width_px": 56,
+    "context_bar": true,
+    "evidence_posture_rail": true,
+    "expanded_mode_rail_width_px": 224,
+    "lens_controls_authority": "VIEW_ONLY_PRESENTATIONAL_FILTER",
+    "observer_lattice_claim_label": "INTERFACE_ROUTE_TOPOLOGY_NOT_MEASURED_NEURAL_GEOMETRY",
+    "observer_lattice_text_equivalent": true,
+    "responsive_bottom_dock_viewport_px": 800
+  },
+  "raw_payloads_included": false,
+  "required_routes": [
+    {
+      "href": "index.html",
+      "route_id": "overview",
+      "screen": "Overview",
+      "surface_id": "bundle_shell"
+    },
+    {
+      "href": "frame_shadow.html#frames",
+      "route_id": "frames",
+      "screen": "Frames",
+      "surface_id": "frame_shadow"
+    },
+    {
+      "href": "atlas_tomology.html#atlas",
+      "route_id": "atlas",
+      "screen": "Atlas",
+      "surface_id": "atlas_tomology"
+    },
+    {
+      "href": "frame_shadow.html#shadows",
+      "route_id": "shadows",
+      "screen": "Shadows",
+      "surface_id": "frame_shadow"
+    },
+    {
+      "href": "atlas_tomology.html#tomology",
+      "route_id": "tomology",
+      "screen": "Tomology",
+      "surface_id": "atlas_tomology"
+    },
+    {
+      "href": "reconstruction_playback.html#reconstruction",
+      "route_id": "reconstruction",
+      "screen": "Reconstruction",
+      "surface_id": "reconstruction_playback"
+    },
+    {
+      "href": "evidence_cockpit.html#evidence",
+      "route_id": "evidence",
+      "screen": "Evidence",
+      "surface_id": "evidence_cockpit"
+    }
+  ],
+  "schema_version": "sno.neural_atlas_bundle_contract.v1",
+  "scientific_claim_ready": false,
+  "source_snapshot_sha256": {
+    "atlas_tomology": "27a8b2811953db6a9bf5ddaec3a6d2029d01a2f16361da199f0e718bab9b677b",
+    "evidence_cockpit": "5b37bae07783ec074b82b2ed1ee018182c6481e7d129400c0dd23c35c160bb40",
+    "frame_shadow": "af389871e2b303b771a72960560f6637770330e4534ca62785dbf73cac93a217",
+    "reconstruction_playback": "3061b9dcaa09f88f6aeb7b7e60983a7e3031b5b5c7fb553e0b6e6f7a733185ab"
+  }
+}

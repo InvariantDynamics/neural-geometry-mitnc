@@ -1,0 +1,83 @@
+{
+  "bindings": {
+    "expected_shape": [
+      8,
+      3,
+      512
+    ],
+    "failed_run_id": "pythia70m-adapter-stage-b-equivalence-20260806-v1",
+    "layer_indices": [
+      0,
+      3,
+      6
+    ],
+    "model_id": "EleutherAI/pythia-70m-deduped",
+    "model_revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c",
+    "remediation_contract": {
+      "canonical_sha256": "72c65a59c2d4a00d6770d99b4f1d90207e9536a5628e3305b5732734a9c4bade",
+      "path": "protocols/measurement_contracts/neural_geometry_reference_capture_remediation_v1.json"
+    },
+    "runtime_versions": {
+      "numpy": "2.4.5",
+      "python": "3.12.13",
+      "torch": "2.12.0",
+      "transformers": "5.8.1"
+    },
+    "sentinel_prompt_canonical_sha256": "67d22658bf8d814fe5bc3006763337fe857d4c888e01d683bd1779031b04ae00",
+    "source_weight_sha256": "3da388330e4549156d76b58d6d268c63cd005e9336b4f4d2d378421e7b7a33fd"
+  },
+  "candidate_recapture_authorized": false,
+  "capacity_jump_execution_authorized": false,
+  "claim_classification": "guarded_runner_not_reference_capture_backend_equivalence_or_scientific_evidence",
+  "contract_id": "neural_geometry_reference_capture_v2_runner_v1",
+  "evidence_class": "REFERENCE_CAPTURE_RUNNER_SOFTWARE_CONFORMANCE",
+  "failure_policy": {
+    "authorized_failure_receipt_required": true,
+    "failed_v1_capture_rewrite_forbidden": true,
+    "partial_capture_never_published_as_success": true,
+    "same_contract_retry_authorized": false
+  },
+  "model_load_or_inference_authorized": false,
+  "next_gate": {
+    "next_eligible_action_after_pass": "separately_authorized_stage_b_evaluation_against_preserved_single_host_capture",
+    "passing_capture_authorizes_candidate_recapture": false,
+    "passing_capture_authorizes_pythia12b": false,
+    "passing_capture_authorizes_rpc": false,
+    "passing_capture_authorizes_stage_b_equivalence": false
+  },
+  "pythia12b_load_authorized": false,
+  "reference_capture_v2_execution_authorized": false,
+  "rpc_listener_or_remote_command_authorized": false,
+  "runner": {
+    "atomic_success_or_failure_publication": true,
+    "attention_implementation": "eager",
+    "authorization_guard_precedes_path_or_asset_access": true,
+    "automatic_retry": false,
+    "capture_dtype": "float32_little_endian",
+    "device": "mps",
+    "forward_pass_count": 8,
+    "fused_mps_view_device_and_dtype_conversion_forbidden": true,
+    "local_files_only": true,
+    "materialization_helper": "neural_geometry.reference_capture_remediation.materialize_mps_float16_tensor",
+    "microbatch_size": 1,
+    "output_directory_must_be_absent_and_outside_git": true,
+    "prepublication_sanity_gate_required": true,
+    "required_authorization_flag": "--authorize-pythia70m-reference-capture-v2",
+    "run_id": "pythia70m-reference-capture-v2-20260807-v1",
+    "sampling": false,
+    "source_dtype": "float16",
+    "use_cache": false
+  },
+  "schema_version": "sno.neural_geometry_reference_capture_v2_runner.v1",
+  "scientific_claim_ready": false,
+  "stage_b_equivalence_authorized": false,
+  "status": "REFERENCE_CAPTURE_V2_RUNNER_READY_EXECUTION_BLOCKED",
+  "validation_boundary": {
+    "forward_pass_performed": false,
+    "model_cache_read": false,
+    "model_or_tokenizer_loaded": false,
+    "mps_accessed": false,
+    "passing_validation_authorizes_execution": false,
+    "synthetic_only": true
+  }
+}

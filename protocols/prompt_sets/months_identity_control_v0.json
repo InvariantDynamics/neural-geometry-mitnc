@@ -1,0 +1,41 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "months_identity_control_v0",
+  "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+  "concept_family": "month_cyclic_order_identity_control",
+  "ground_truth_topology": "S1_IDENTITY_CONTROL",
+  "input_distribution": "fixed_public_month_identity_prompts",
+  "default_token_position": "final_token",
+  "control_of": "months_v0",
+  "control_type": "same_label_identity_prompt_control",
+  "structure": {
+    "type": "cycle",
+    "cycle_size": 12,
+    "index_field": "cycle_index",
+    "label_field": "label",
+    "distance": "cyclic_shortest_path"
+  },
+  "description": "Matched negative-control prompt set preserving month labels and declared cycle indices while replacing successor relations with same-label identity prompts. Not benchmark evidence by itself.",
+  "prompts": [
+    {"prompt_id": "month_identity_control_001_january", "label": "January", "cycle_index": 0, "text": "January is the same month as"},
+    {"prompt_id": "month_identity_control_002_february", "label": "February", "cycle_index": 1, "text": "February is the same month as"},
+    {"prompt_id": "month_identity_control_003_march", "label": "March", "cycle_index": 2, "text": "March is the same month as"},
+    {"prompt_id": "month_identity_control_004_april", "label": "April", "cycle_index": 3, "text": "April is the same month as"},
+    {"prompt_id": "month_identity_control_005_may", "label": "May", "cycle_index": 4, "text": "May is the same month as"},
+    {"prompt_id": "month_identity_control_006_june", "label": "June", "cycle_index": 5, "text": "June is the same month as"},
+    {"prompt_id": "month_identity_control_007_july", "label": "July", "cycle_index": 6, "text": "July is the same month as"},
+    {"prompt_id": "month_identity_control_008_august", "label": "August", "cycle_index": 7, "text": "August is the same month as"},
+    {"prompt_id": "month_identity_control_009_september", "label": "September", "cycle_index": 8, "text": "September is the same month as"},
+    {"prompt_id": "month_identity_control_010_october", "label": "October", "cycle_index": 9, "text": "October is the same month as"},
+    {"prompt_id": "month_identity_control_011_november", "label": "November", "cycle_index": 10, "text": "November is the same month as"},
+    {"prompt_id": "month_identity_control_012_december", "label": "December", "cycle_index": 11, "text": "December is the same month as"}
+  ],
+  "limitations": [
+    "public synthetic fixture for pipeline counterfactual controls only",
+    "preserves label and index coverage but removes successor-relation content",
+    "intended to expose token-identity or lexical shortcuts",
+    "not balanced for statistical inference",
+    "not a validated concept benchmark",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

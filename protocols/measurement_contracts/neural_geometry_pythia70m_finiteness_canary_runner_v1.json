@@ -1,0 +1,115 @@
+{
+  "artifact_policy": {
+    "allowed_output": "token_count_and_digest_plus_per_layer_and_logits_finiteness_range_counts",
+    "hidden_states_persisted": false,
+    "logits_persisted": false,
+    "raw_prompt_text_persisted": false,
+    "raw_tensor_values_persisted": false,
+    "token_ids_persisted": false
+  },
+  "bindings": {
+    "failed_v2_run_id": "pythia70m-reference-capture-v2-20260807-v1",
+    "failure_review_contract": {
+      "canonical_sha256": "c73711d7d485103d4cf526b62d59b3d57646c9c2dee4471777cd6274e7cba4cb",
+      "path": "protocols/measurement_contracts/neural_geometry_reference_capture_v2_failure_review_v1.json"
+    },
+    "model_id": "EleutherAI/pythia-70m-deduped",
+    "model_revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c",
+    "public_sentinel_canonical_sha256": "df7cfec8afbb97a513b132a64a8f5e10d813895b10e27865aec05431605ac142",
+    "public_sentinel_id": "ascii_pangram",
+    "runtime_versions": {
+      "numpy": "2.4.5",
+      "python": "3.12.13",
+      "torch": "2.12.0",
+      "transformers": "5.8.1"
+    },
+    "source_weight_sha256": "3da388330e4549156d76b58d6d268c63cd005e9336b4f4d2d378421e7b7a33fd"
+  },
+  "canary_execution_authorized": false,
+  "candidate_recapture_authorized": false,
+  "capacity_jump_execution_authorized": false,
+  "claim_classification": "guarded_canary_runner_not_reference_backend_equivalence_or_scientific_evidence",
+  "contract_id": "neural_geometry_pythia70m_finiteness_canary_runner_v1",
+  "decision_table": {
+    "any_arm_operational_failure": "FAIL_CANARY_OPERATIONAL",
+    "cpu_finite_sdpa_finite_eager_finite": "CANARY_ALL_ARMS_FINITE_FULL_RUN_INTERACTION_UNRESOLVED",
+    "cpu_finite_sdpa_finite_eager_nonfinite": "CANARY_EAGER_PATH_DIFFERENTIAL_OBSERVED",
+    "cpu_finite_sdpa_nonfinite_eager_finite": "CANARY_SDPA_SPECIFIC_OR_ORDERING_ANOMALY",
+    "cpu_finite_sdpa_nonfinite_eager_nonfinite": "CANARY_MPS_FLOAT16_SHARED_NONFINITE",
+    "cpu_nonfinite": "CANARY_CPU_CONTROL_INVALID"
+  },
+  "evidence_class": "MODEL_FINITENESS_CANARY_RUNNER_SOFTWARE_CONFORMANCE",
+  "hypothesis": {
+    "candidate": "eager attention is a necessary contributor to the observed nonfinite MPS float16 reference output",
+    "falsifiers": [
+      "MPS SDPA is also nonfinite",
+      "MPS eager is finite",
+      "the CPU float32 eager control is nonfinite or operationally invalid"
+    ],
+    "supporting_pattern": "CPU eager finite, MPS SDPA finite, and MPS eager nonfinite"
+  },
+  "preservation_and_next_gate": {
+    "canary_result_alone_authorizes_no_later_execution": true,
+    "candidate_reference_v3_authorized": false,
+    "passing_or_discriminating_result_requires_failure_review": true,
+    "pythia12b_load_authorized": false,
+    "same_contract_retry_authorized": false,
+    "stage_b_equivalence_authorized": false,
+    "v1_and_v2_failures_immutable": true
+  },
+  "pythia12b_load_authorized": false,
+  "reference_recapture_authorized": false,
+  "rpc_listener_or_remote_command_authorized": false,
+  "runner": {
+    "atomic_metadata_only_publication": true,
+    "authorization_guard_precedes_path_or_asset_access": true,
+    "automatic_retry": false,
+    "continuation_is_not_retry": true,
+    "continue_to_distinct_arms_after_arm_failure": true,
+    "expected_hidden_state_count": 7,
+    "local_files_only": true,
+    "maximum_forward_pass_count": 3,
+    "microbatch_size": 1,
+    "ordered_arms": [
+      {
+        "arm_id": "cpu_float32_eager_control",
+        "attention_implementation": "eager",
+        "device": "cpu",
+        "dtype": "float32",
+        "use_cache": false
+      },
+      {
+        "arm_id": "mps_float16_sdpa",
+        "attention_implementation": "sdpa",
+        "device": "mps",
+        "dtype": "float16",
+        "use_cache": false
+      },
+      {
+        "arm_id": "mps_float16_eager",
+        "attention_implementation": "eager",
+        "device": "mps",
+        "dtype": "float16",
+        "use_cache": false
+      }
+    ],
+    "output_directory_must_be_absent_and_outside_git": true,
+    "public_sentinel_count": 1,
+    "required_authorization_flag": "--authorize-pythia70m-attention-path-finiteness-canary-v1",
+    "run_id": "pythia70m-attention-path-finiteness-canary-v1",
+    "sampling": false,
+    "use_cache": false
+  },
+  "schema_version": "sno.neural_geometry_pythia70m_finiteness_canary_runner.v1",
+  "scientific_claim_ready": false,
+  "stage_b_equivalence_authorized": false,
+  "status": "PYTHIA70M_FINITENESS_CANARY_RUNNER_READY_EXECUTION_BLOCKED",
+  "validation_boundary": {
+    "forward_pass_performed": false,
+    "model_cache_read": false,
+    "model_or_tokenizer_loaded": false,
+    "mps_accessed": false,
+    "passing_validation_authorizes_execution": false,
+    "synthetic_only": true
+  }
+}

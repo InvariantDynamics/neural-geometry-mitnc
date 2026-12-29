@@ -1,0 +1,127 @@
+{
+  "schema_version": "sno.neural_atlas_atlas_tomology_contract.v1",
+  "contract_id": "sno.neural_atlas_atlas_tomology_contract.v1",
+  "read_model_schema_version": "sno.neural_atlas_atlas_tomology_read_model.v1",
+  "read_model_evidence_class": "NEURAL_ATLAS_METADATA_ONLY_ATLAS_TOMOLOGY_READ_MODEL",
+  "read_model_claim_classification": "atlas_tomology_read_model_not_measurement_model_or_scientific_evidence",
+  "manifest_schema_version": "sno.neural_atlas_atlas_tomology_manifest.v1",
+  "authority_state": "VIEW_ONLY",
+  "scientific_claim_ready": false,
+  "raw_payloads_included": false,
+  "browser_network_access": false,
+  "research_recomputation_allowed": false,
+  "allowed_split_roles": ["CONTRACT_ONLY"],
+  "allowed_atlas_cell_states": [
+    "SUPPORTED",
+    "AMBIGUOUS",
+    "UNKNOWN",
+    "FAILED_CONTROL",
+    "MISSING",
+    "BLOCKED"
+  ],
+  "allowed_pattern_states": [
+    "KNOWN_COMPATIBLE",
+    "MIXED_COMPATIBLE",
+    "AMBIGUOUS",
+    "UNKNOWN",
+    "NEGATIVE_CONTROL_FAILED"
+  ],
+  "allowed_transition_states": [
+    "OBSERVED_COMPATIBLE",
+    "OBSERVED_AMBIGUOUS",
+    "OBSERVED_FAILED_CONTROL",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "allowed_registry_states": [
+    "OPEN",
+    "EXPLAINED_BY_KNOWN_ARTIFACT",
+    "STILL_AMBIGUOUS",
+    "RETIRED"
+  ],
+  "allowed_structural_glyphs": [
+    "IDENTITY_BAND",
+    "LINE_RIDGE",
+    "CYCLE_LOOP",
+    "MIXED_SIGNATURE",
+    "UNKNOWN_SIGNATURE",
+    "FAILED_CONTROL_MARK",
+    "NO_MARK"
+  ],
+  "allowed_contribution_keys": [
+    "identity",
+    "line",
+    "cycle",
+    "residual"
+  ],
+  "required_top_level_fields": [
+    "schema_version",
+    "read_model_id",
+    "created_at",
+    "evidence_class",
+    "claim_classification",
+    "authority_state",
+    "scientific_claim_ready",
+    "raw_payloads_included",
+    "research_recomputation_performed",
+    "contract_ref",
+    "source_fixture_ref",
+    "observer_frame",
+    "atlas_cells",
+    "layer_profiles",
+    "patterns",
+    "transitions",
+    "open_registry",
+    "source_bindings",
+    "limitations"
+  ],
+  "required_source_binding_fields": [
+    "source_binding_id",
+    "artifact_id",
+    "canonical_sha256",
+    "json_pointer",
+    "observer_frame_id",
+    "split_role",
+    "evidence_class",
+    "claim_classification",
+    "rendered_fields"
+  ],
+  "package_file_set": [
+    "atlas_tomology_read_model.json",
+    "index.html",
+    "manifest.json",
+    "validation.json"
+  ],
+  "prohibited_keys": [
+    "prompt",
+    "prompt_text",
+    "raw_payload",
+    "raw_payloads",
+    "activation",
+    "activations",
+    "hidden_state",
+    "hidden_states",
+    "logit",
+    "logits",
+    "embedding",
+    "embeddings",
+    "coordinates",
+    "tensor",
+    "tensors",
+    "model_output",
+    "top_tokens"
+  ],
+  "prohibited_claims": [
+    "true topology",
+    "discovered mechanism",
+    "causal transition",
+    "validated sno",
+    "production ready",
+    "steering safe"
+  ],
+  "limitations": [
+    "The Atlas renders aggregate declared fields only and does not invent coordinates.",
+    "Tomology states are compatibility and review annotations, not mechanisms or true topology.",
+    "Unknown, ambiguity, failed controls, missingness, and residuals must remain visible.",
+    "The product performs no research execution, metric recomputation, steering, retry, or claim promotion."
+  ]
+}

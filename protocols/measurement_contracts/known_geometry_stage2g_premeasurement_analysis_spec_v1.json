@@ -1,0 +1,329 @@
+{
+  "aggregate_output_contract": {
+    "aggregate_endpoint_summary_keys": [
+      "family_id",
+      "observer_frame_id",
+      "nuisance_cell_id",
+      "endpoint_id",
+      "cluster_count",
+      "point_estimate",
+      "interval_lower",
+      "interval_upper",
+      "decision"
+    ],
+    "artifact_location": "outside_git",
+    "exact_manifest_and_canonical_digest": "required",
+    "failure_package_uses_same_schema": true,
+    "primary_and_replication_documents": "separate",
+    "raw_per_case_prompt_activation_logit_or_hidden_state_fields": "forbidden",
+    "required_top_level_fields": [
+      "schema_version",
+      "evaluation_id",
+      "split_role",
+      "upstream_bindings",
+      "support_digest",
+      "aggregate_endpoint_summaries",
+      "gate_status",
+      "blockers",
+      "resource_summary",
+      "runtime_boundary"
+    ],
+    "schema_version": "sno.known_geometry_stage2g_aggregate_evaluation.v1"
+  },
+  "analysis_population": {
+    "cross_role_seed_or_case_overlap": "fail_closed",
+    "latent_cluster_unit": "family_id_plus_latent_fixture_instance_seed",
+    "matched_conditions_remain_with_cluster": true,
+    "out_of_library_excluded_before_metric_application": true,
+    "primary_and_replication_pooling": "forbidden",
+    "role_order": [
+      "METRIC_TRAINING",
+      "CALIBRATION",
+      "PRIMARY_EVALUATION",
+      "REPLICATION"
+    ],
+    "role_reuse": "forbidden"
+  },
+  "analysis_spec_id": "known_geometry_stage2g_premeasurement_analysis_spec_v1",
+  "calibration_lock_contract": {
+    "artifact_location": "outside_git",
+    "exact_file_set": [
+      "calibration_lock.json",
+      "report_package_manifest.json"
+    ],
+    "failure_preservation": "required",
+    "raw_or_per_case_payloads": "forbidden",
+    "required_aggregate_fields": [
+      "calibration_lock_id",
+      "metric_training_lock_binding",
+      "support_digest",
+      "selected_PS_v1_threshold",
+      "selected_topology_adapter_parameter",
+      "aggregate_cell_summaries",
+      "outcome_status",
+      "runtime_boundary"
+    ],
+    "schema_version": "sno.known_geometry_stage2g_calibration_lock.v1"
+  },
+  "claim_classification": "stage2g_analysis_spec_not_measurement_model_or_scientific_evidence",
+  "comparison_rules": {
+    "identity_coordinate_permutation": {
+      "PS_v1_PSE_v1_LGD_v1_rule": "exact_equality_after_ten_decimal_rounding",
+      "failure_policy": "fail_gate",
+      "topology_rule": "same_expected_class"
+    },
+    "no_geometry": {
+      "decision": "REJECT",
+      "required_rate": 1.0
+    },
+    "out_of_library": {
+      "decision": "ABSTAIN",
+      "decision_stage": "before_metric_application",
+      "required_rate": 1.0
+    },
+    "preserving_destructive_ordering": {
+      "LGD_v1_rule": "minimum_destructive_minus_maximum_preserving",
+      "PSE_v1_rule": "minimum_destructive_minus_maximum_preserving",
+      "PS_v1_rule": "minimum_preserving_minus_maximum_destructive",
+      "cluster_pairing": "same_family_latent_seed_and_nuisance_cell",
+      "required_interval_rule": "cluster_bootstrap_lower_bound_strictly_greater_than_zero"
+    },
+    "projection_stability": {
+      "LGD_v1_rule": "each_destructive_control_minus_projection",
+      "PSE_v1_rule": "each_destructive_control_minus_projection",
+      "PS_v1_rule": "projection_minus_each_destructive_control",
+      "cluster_pairing": "same_family_latent_seed_and_nuisance_cell",
+      "required_interval_rule": "cluster_bootstrap_lower_bound_strictly_greater_than_zero",
+      "topology_rule": "projection_classification_matches_family_class"
+    }
+  },
+  "endpoint_semantics": {
+    "LGD_v1": {
+      "direction": "lower_is_better",
+      "role": "local_geodesic_endpoint"
+    },
+    "PSE_v1": {
+      "direction": "lower_is_better",
+      "role": "companion_distance_error_endpoint"
+    },
+    "PS_v1": {
+      "direction": "higher_is_better",
+      "role": "primary_distance_preservation_endpoint"
+    },
+    "SO_v1": {
+      "gate_authority": false,
+      "requires_all_bound_components_valid": true,
+      "role": "audit_only"
+    },
+    "threshold_graph_signature_stage2g_v1": {
+      "direction": "exact_topology_class_match",
+      "role": "topology_endpoint"
+    }
+  },
+  "evidence_class": "PREMEASUREMENT_ANALYSIS_SPECIFICATION",
+  "expected_condition_decisions": {
+    "collapse_to_point": "REJECT",
+    "coordinate_permutation": "PRESERVE",
+    "degree_preserving_rewiring": "REJECT",
+    "edge_rewiring": "REJECT",
+    "identity": "PRESERVE",
+    "seeded_distance_permutation": "REJECT",
+    "seeded_gaussian_random_projection": "PRESERVE_WITH_ORDERING_GATE",
+    "stochastic_grid_out_of_recognition_library": "ABSTAIN_BEFORE_METRIC_APPLICATION"
+  },
+  "failure_and_abstention": {
+    "failed_held_out_package_preservation": "required",
+    "imputation": "forbidden",
+    "metric_support_failure": "record_failure_and_fail_gate",
+    "missing_point_complete_case_deletion": "forbidden",
+    "out_of_library_abstention_is_not_failure": true,
+    "retry_under_same_contract_and_support": "forbidden",
+    "topology_disconnection": "record_failure_and_fail_gate",
+    "unexpected_recognition_family_abstention": "fail_gate"
+  },
+  "limitations": [
+    "premeasurement contract only; no metric value or numeric lock was read or selected",
+    "the frozen aggregate schema enables UI implementation but contains no run data",
+    "passing this contract authorizes neither reserved support generation nor model inference"
+  ],
+  "multiplicity_policy": {
+    "all_preregistered_family_frame_endpoint_cells_required": true,
+    "alpha_reallocation_after_failure": "forbidden",
+    "cell_intervals": "diagnostic_with_declared_95_percent_level",
+    "formal_claim_unit": "conjunctive_whole_split_gate_only",
+    "individual_cell_confirmatory_claims": "forbidden",
+    "overall_pass": "logical_intersection_of_every_required_cell_and_firewall"
+  },
+  "metric_training_lock_contract": {
+    "artifact_location": "outside_git",
+    "exact_file_set": [
+      "metric_training_lock.json",
+      "report_package_manifest.json"
+    ],
+    "failure_preservation": "required",
+    "raw_or_per_case_payloads": "forbidden",
+    "required_aggregate_fields": [
+      "metric_training_lock_id",
+      "support_digest",
+      "selected_PS_v1_scale",
+      "selected_LGD_v1_local_radius",
+      "topology_adapter_candidate_values",
+      "topology_adapter_candidate_digest",
+      "outcome_status",
+      "runtime_boundary"
+    ],
+    "schema_version": "sno.known_geometry_stage2g_metric_training_lock.v1"
+  },
+  "next_gate": {
+    "artifact": "guarded_metric_training_and_calibration_runner_implementation",
+    "execution_requires_separate_explicit_authorization": true,
+    "held_out_access_remains_blocked": true,
+    "model_inference_remains_blocked": true
+  },
+  "parameter_estimation": {
+    "LGD_v1_local_radius": {
+      "eligible_frame_ids": [
+        "identity"
+      ],
+      "estimator": "type_7_quantile_of_strictly_positive_finite_intrinsic_pairwise_distances",
+      "held_out_feedback": "forbidden",
+      "minimum_local_pair_count_per_case": 1,
+      "quantile_probability": 0.25,
+      "scope": "one_global_radius_across_recognition_families_and_nuisance_cells",
+      "support_role": "METRIC_TRAINING",
+      "zero_empty_or_nonfinite_support": "fail_closed"
+    },
+    "PS_v1_scale": {
+      "eligible_frame_ids": [
+        "identity"
+      ],
+      "estimator": "formal_calibration_scale_v1_least_squares_through_origin",
+      "formal_metric_protocol_binding": "sno_formal_metrics_v1_reference_contract",
+      "held_out_feedback": "forbidden",
+      "scope": "one_global_scale_across_recognition_families_and_nuisance_cells",
+      "support_role": "METRIC_TRAINING",
+      "zero_or_nonfinite_support": "fail_closed"
+    },
+    "PS_v1_threshold": {
+      "binary_rule": "PRESERVE_if_PS_v1_greater_than_or_equal_to_lock_else_REJECT",
+      "candidate_rule": "sorted_unique_finite_PS_v1_values_and_adjacent_midpoints_union_closed_bounds_zero_and_one",
+      "eligible_decisions": [
+        "PRESERVE",
+        "REJECT"
+      ],
+      "held_out_feedback": "forbidden",
+      "objective_order": [
+        "maximize_minimum_family_balanced_accuracy",
+        "maximize_global_balanced_accuracy",
+        "maximize_minimum_two_sided_class_margin",
+        "choose_lowest_candidate"
+      ],
+      "out_of_library_excluded_before_metric_application": true,
+      "scope": "one_global_threshold_across_recognition_families_frames_and_nuisance_cells",
+      "support_role": "CALIBRATION"
+    },
+    "parameter_lock": {
+      "all_four_parameters_required_before_primary": true,
+      "calibration_lock_fields": [
+        "selected_PS_v1_threshold",
+        "selected_topology_adapter_parameter"
+      ],
+      "canonical_digest_required": true,
+      "metric_training_lock_fields": [
+        "selected_PS_v1_scale",
+        "selected_LGD_v1_local_radius",
+        "topology_adapter_candidate_values"
+      ],
+      "numeric_parameters_present_in_this_spec": false,
+      "post_lock_refit": "forbidden"
+    },
+    "topology_adapter_parameter": {
+      "adapter_input_rule": "present_point_observer_distances_only_graph_edges_are_audit_metadata",
+      "candidate_construction_role": "METRIC_TRAINING",
+      "candidate_construction_frame_ids": [
+        "identity"
+      ],
+      "candidate_rule": "sorted_unique_type_7_quantiles_of_positive_finite_identity_observer_distances_at_0_05_through_0_95",
+      "classification_rule": "connected_threshold_graph_signature_exactly_matches_path_cycle_or_nonpath_tree",
+      "held_out_feedback": "forbidden",
+      "objective_order": [
+        "maximize_minimum_topology_class_accuracy",
+        "maximize_macro_topology_class_accuracy",
+        "minimize_mean_edge_density",
+        "choose_lowest_candidate"
+      ],
+      "required_topology_classes": [
+        "path_graph",
+        "cycle_graph",
+        "tree_graph"
+      ],
+      "scope": "one_global_threshold_graph_parameter",
+      "selection_frame_ids": [
+        "identity",
+        "coordinate_permutation",
+        "seeded_gaussian_random_projection"
+      ],
+      "selection_role": "CALIBRATION"
+    }
+  },
+  "runtime_boundary": {
+    "calibration_payloads_read": false,
+    "contract_only": true,
+    "execution_authorized": false,
+    "metric_values_read": false,
+    "model_inference_used": false,
+    "numeric_parameters_selected": false,
+    "primary_payloads_read": false,
+    "replication_payloads_read": false,
+    "reserved_support_generated": false
+  },
+  "schema_version": "sno.known_geometry_stage2g_premeasurement_analysis_spec.v1",
+  "scientific_claim_ready": false,
+  "split_gate_logic": {
+    "any_missing_cell": "fail_closed",
+    "any_nonfinite_value": "fail_closed",
+    "any_parameter_refit": "invalidate_run",
+    "final_stage2g_gate": "primary_pass_and_replication_pass_without_pooling",
+    "primary_and_replication_reported_separately": true,
+    "primary_gate": "all_required_cells_and_firewalls_pass",
+    "replication_gate": "all_required_cells_and_firewalls_pass_independently",
+    "replication_may_begin_only_after_primary_pass": true,
+    "required_split_sequence": [
+      "PRIMARY_EVALUATION",
+      "REPLICATION"
+    ]
+  },
+  "ui_read_model_projection": {
+    "allowed_sources": [
+      "aggregate_output_contract",
+      "artifact_ids_and_digests",
+      "gate_status_and_blockers",
+      "run_state_and_machine_headroom_metadata"
+    ],
+    "failed_and_missing_gate_visibility": "required",
+    "raw_case_or_model_tensor_rendering": "forbidden",
+    "research_recomputation": "forbidden",
+    "schema_is_frozen_for_ui_implementation": true
+  },
+  "uncertainty": {
+    "cluster_unit": "latent_fixture_instance_seed",
+    "confidence_level": 0.95,
+    "matched_conditions_remain_with_cluster": true,
+    "method": "family_stratified_percentile_cluster_bootstrap",
+    "primary_and_replication_resampled_separately": true,
+    "primary_bootstrap_seed": 53031,
+    "quantile_definition": "Hyndman_Fan_type_7_linear_interpolation",
+    "replication_bootstrap_seed": 53033,
+    "resample_count": 10000
+  },
+  "upstream_bindings": {
+    "generator": {
+      "canonical_sha256": "0ac2f6aca4e838f70f3a598f6bed43d8ebe3b5b121f91af306db58924bfc5ea6",
+      "generator_spec_id": "known_geometry_stage2g_deterministic_generator_spec_v1"
+    },
+    "preregistration": {
+      "canonical_sha256": "5cbde3a1e731f7d66c01eae22a5b9610c554c66c19758a0fbb5d79f9b37f3826",
+      "preregistration_spec_id": "known_geometry_stage2g_model_entry_preregistration_v1"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "authority_state": "VIEW_ONLY",
+  "bundle_contract_ref": "protocols/product_contracts/neural_atlas_bundle_v1.json",
+  "claim_classification": "independent_reviewer_handoff_not_accessibility_release_production_or_scientific_evidence",
+  "evidence_class": "NEURAL_ATLAS_INDEPENDENT_ACCESSIBILITY_REVIEW_HANDOFF",
+  "hosted_release_preregistration_ref": "protocols/product_contracts/neural_atlas_hosted_release_preregistration_v1.json",
+  "hosted_release_review_ref": "protocols/product_contracts/neural_atlas_hosted_release_review_v1.json",
+  "package_file_set": [
+    "bundle_manifest.json",
+    "hosted_validation_receipt.json",
+    "independent_accessibility_review_receipt.json",
+    "independent_review_handoff.json",
+    "review_brief.md",
+    "review_workbook.html",
+    "validation.json"
+  ],
+  "production_promotion_authorized": false,
+  "raw_payloads_included": false,
+  "release_authorized": false,
+  "report_schema_version": "sno.neural_atlas_independent_accessibility_handoff.v1",
+  "required_reviewer_constraints": [
+    "reviewer_did_not_author_the_neural_atlas_bundle",
+    "reviewer_did_not_implement_the_hosted_release_package",
+    "reviewer_records_conflicts_and_tool_versions"
+  ],
+  "schema_version": "sno.neural_atlas_independent_accessibility_handoff_contract.v1",
+  "scientific_claim_ready": false,
+  "workbook": {
+    "allowed_result_statuses": [
+      "NOT_RUN",
+      "PASS",
+      "FAIL"
+    ],
+    "export_filename": "independent_accessibility_review_receipt.json",
+    "offline_capable": true,
+    "prefilled_pass_results_allowed": false
+  }
+}

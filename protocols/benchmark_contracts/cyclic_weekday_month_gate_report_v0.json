@@ -1,0 +1,79 @@
+{
+  "schema_version": "sno.gate_report.v0",
+  "gate_report_id": "gate_report_cyclic_weekday_month_contract_v0",
+  "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+  "evidence_class": "BENCHMARK_GATE_REPORT_CONTRACT",
+  "claim_classification": "gate_report_contract_only",
+  "overall_status": "NOT_RUN",
+  "human_review_required": true,
+  "gate_results": [
+    {
+      "gate_id": "G1_CONTRACT_INTEGRITY",
+      "gate_name": "Contract integrity",
+      "threshold": "all required manifests and report fields validate",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "Contract fixture declares the required gate surface but does not run a benchmark.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G2_SPLIT_ISOLATION",
+      "gate_name": "Split isolation",
+      "threshold": "no unit, cluster, template, or seed leakage across split roles",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "The validator checks declared unit and cluster separation; no model run has been evaluated.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G3_CONTROL_EXPECTATIONS",
+      "gate_name": "Control behavior",
+      "threshold": "positive controls pass and negative controls fail before benchmark claims",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "No positive or negative control benchmark outputs are included in this contract fixture.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G4_STATISTICAL_VALIDITY",
+      "gate_name": "Statistical validity",
+      "threshold": "cluster-aware inference, effect sizes, corrections, and replication are declared",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "The contract reserves the statistical gate; it does not provide observed statistics.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G5_TOPOLOGY_VALIDITY",
+      "gate_name": "Topology validity",
+      "threshold": "topology summary method and failure modes are reported before topology claims",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "No activation topology report is included in this contract fixture.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G6_REPORT_COMPLETENESS",
+      "gate_name": "Report completeness",
+      "threshold": "machine-readable report includes artifacts, limitations, controls, and failure taxonomy",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "The gate contract names required report completeness fields; no benchmark package is present.",
+      "blocks_claims": true
+    },
+    {
+      "gate_id": "G7_CLAIM_BOUNDARY",
+      "gate_name": "Claim boundary",
+      "threshold": "claim class is explicit and excludes SNO, H1/H2, topology, behavior-alignment, and steering claims unless supported",
+      "observed_value": "not_run",
+      "status": "NOT_RUN",
+      "justification": "The contract fixture is explicitly contract-only and cannot support scientific or steering claims.",
+      "blocks_claims": true
+    }
+  ],
+  "limitations": [
+    "gate report contract only; not benchmark evidence",
+    "declares required G1-G7 decision fields without running model inference",
+    "does not validate Projection Shadow, topology recovery, steering, H1, or H2 claims"
+  ]
+}

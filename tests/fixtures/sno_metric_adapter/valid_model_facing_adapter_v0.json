@@ -1,0 +1,104 @@
+{
+  "adapter_id": "sno_metric_adapter_fixture_v0",
+  "schema_version": "sno.metric_adapter_contract.v0",
+  "created_at": "2026-05-24T00:00:00Z",
+  "evidence_class": "MODEL_FACING_SNO_METRIC_ADAPTER_CONTRACT",
+  "claim_classification": "model_facing_metric_adapter_contract_only_not_sno_validity",
+  "source": {
+    "source_report_id": "fixture_metric_bundle_summary_v0",
+    "source_schema_version": "sno.metric_bundle_summary_fixture.v0",
+    "metric_bundle_artifact_ref": {
+      "manifest_id": "metric_bundle_manifest_fixture_v0",
+      "artifact_uri": "lab://neural-geometry-lab/artifacts/fixture/metric_bundle.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "storage_class": "metadata_only_fixture"
+    },
+    "model_ref": {
+      "model_key": "fixture-model",
+      "model_id": "fixture/model",
+      "model_revision": "fixture-revision"
+    }
+  },
+  "observer_frame": {
+    "system": "fixture_model",
+    "state": "final_token_hidden_state_summary",
+    "projection": "aggregate_distance_summary",
+    "metric": "cosine_distance_summary",
+    "density_measure": "cluster_unit_summary",
+    "intervention_family": "none"
+  },
+  "distance_summary": {
+    "projection_shadow_error": 0.2,
+    "scale_fit": 1.0,
+    "max_projection_relative_error": 0.4,
+    "distance_correlation": 0.8,
+    "local_geodesic_distortion": 0.25
+  },
+  "topology_summary": {
+    "preserved": true,
+    "adapter": "threshold_graph_signature_v0"
+  },
+  "canonical_metrics": {
+    "schema_version": "sno.canonical_metrics.v0",
+    "metric_namespace": "canonical_sno_metrics_v0",
+    "evidence_class": "MODEL_FACING_SNO_METRIC_ADAPTER_CONTRACT",
+    "claim_boundary": "model_facing_metric_adapter_contract_only_not_sno_validity",
+    "metrics": {
+      "PSE": {
+        "name": "Projection Shadow Error",
+        "value": 0.2,
+        "direction": "lower_is_better",
+        "unit": "scale_fitted_mean_relative_distance_error",
+        "scale_fit": 1.0,
+        "max_relative_error": 0.4
+      },
+      "PS": {
+        "name": "Projection Shadow score",
+        "value": 0.8333333333333334,
+        "direction": "higher_is_better",
+        "unit": "bounded_score",
+        "derived_from": "PSE",
+        "transform": "1 / (1 + PSE)"
+      },
+      "SO": {
+        "name": "Structural Observability",
+        "value": 0.9111111111111111,
+        "direction": "higher_is_better",
+        "unit": "bounded_synthetic_component_score",
+        "components": {
+          "projection_shadow_score": 0.8333333333333334,
+          "distance_correlation_score": 0.9,
+          "topology_preservation_score": 1.0
+        },
+        "aggregation": "unweighted_mean_of_available_synthetic_observer_components"
+      },
+      "LGD": {
+        "name": "Local Geodesic Distortion",
+        "value": 0.25,
+        "direction": "lower_is_better",
+        "unit": "scale_fitted_mean_relative_local_edge_error",
+        "local_radius": 1.0,
+        "local_pair_count": 1,
+        "max_relative_error": 0.25
+      },
+      "LGDisc": {
+        "name": "Local Guidance Discordance",
+        "value": 0.2,
+        "direction": "lower_is_better",
+        "unit": "bounded_local_discordance_score",
+        "derived_from": "LGD",
+        "transform": "LGD / (1 + LGD)"
+      }
+    }
+  },
+  "payload_policy": {
+    "raw_payloads_embedded": false,
+    "distance_matrices_embedded": false,
+    "activations_embedded": false,
+    "logits_embedded": false,
+    "artifact_refs_only": true
+  },
+  "limitations": [
+    "model-facing SNO metric adapter contract only; not SNO validity evidence"
+  ]
+}

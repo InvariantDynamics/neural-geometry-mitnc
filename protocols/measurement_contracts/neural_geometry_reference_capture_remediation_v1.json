@@ -1,0 +1,89 @@
+{
+  "candidate_recapture_authorized": false,
+  "capacity_jump_execution_authorized": false,
+  "causal_adjudication": {
+    "current_runtime": {
+      "macos": "26.5.2 (25F84)",
+      "numpy": "2.4.5",
+      "python": "3.12.13",
+      "torch": "2.12.0"
+    },
+    "defective_expression": "tensor.detach().to(device='cpu', dtype=torch.float32).numpy()",
+    "interpretation": "A deterministic non-model MPS tensor reproduced the prompt collapse under the exact fused indexed-view transfer and cast. Separating the CPU transfer from the float32 cast restored exact identity. This supports an operational materialization defect and does not adjudicate model or backend equivalence.",
+    "remediated_expression": "tensor.detach().cpu().to(dtype=torch.float32).numpy().copy()",
+    "scope": "observed_current_runtime_and_exact_capture_expression_only",
+    "status": "CONFIRMED_MPS_FUSED_VIEW_TRANSFER_AND_CAST_CORRUPTION",
+    "synthetic_control": {
+      "defective_path_exact_identity": false,
+      "defective_path_unique_prompt_count": 2,
+      "forward_pass_performed": false,
+      "model_or_tokenizer_loaded": false,
+      "serialized_round_trip_identity": true,
+      "shape": [
+        8,
+        3,
+        512
+      ],
+      "staged_cpu_then_float_exact_identity": true,
+      "staged_cpu_then_float_unique_prompt_count": 8,
+      "torch_stack_then_transfer_exact_identity": true
+    }
+  },
+  "claim_classification": "reference_materialization_defect_not_backend_equivalence_or_scientific_evidence",
+  "contract_id": "neural_geometry_reference_capture_remediation_v1",
+  "evidence_class": "PAYLOAD_FREE_OPERATIONAL_REMEDIATION",
+  "failed_run_binding": {
+    "automatic_retry_performed": false,
+    "execution_harness_sha256": "59599c9b6df77a07b6fc8684cfbd99052decaa65e3035e31401bb87e99ab7453",
+    "failed_capture_immutable": true,
+    "failure_review_sha256": "fb33e8c940103a5a510e5f5ba94973505de397bb36acd977bb8d3df4c5314f0e",
+    "reference_hidden_state_sha256": "76305e4956fc439d4513229bb9006631dd014cf65aeb1ca626b000415505b703",
+    "reference_manifest_sha256": "b653ab09da4cfcc5fd59560cb2fdce9125771721bd23e308295dac33829edec1",
+    "run_id": "pythia70m-adapter-stage-b-equivalence-20260806-v1",
+    "single_host_manifest_sha256": "02bbc43736c383cd46754d464c30b3a4c59c90e5d3e34009e693faf3a7f510ce"
+  },
+  "model_load_or_inference_authorized": false,
+  "preservation_and_next_gate": {
+    "candidate_recapture_required": false,
+    "failed_reference_capture_rewrite_forbidden": true,
+    "failed_stage_b_result_rewrite_forbidden": true,
+    "next_action_requires_separate_authorization": true,
+    "next_eligible_action": "separately_authorized_one_shot_pythia70m_reference_recapture_v2",
+    "successful_sanity_gate_authorizes_equivalence": false,
+    "successful_sanity_gate_authorizes_pythia12b": false
+  },
+  "pythia12b_load_authorized": false,
+  "reference_recapture_authorized": false,
+  "remediation": {
+    "forbid_fused_mps_view_device_and_dtype_conversion": true,
+    "magnitude_gate_basis": "A correctly materialized finite float16 source value cannot exceed the IEEE 754 binary16 maximum finite value.",
+    "require_owned_numpy_copy": true,
+    "require_prepublication_sanity_gate": true,
+    "required_materialization_helper": "neural_geometry.reference_capture_remediation.materialize_mps_float16_tensor",
+    "required_sanity_gates": {
+      "all_prompt_layers_identical_count": 0,
+      "finite_value_fraction": 1.0,
+      "maximum_absolute_value": 65504.0,
+      "serialized_round_trip_identity": true,
+      "shape": [
+        8,
+        3,
+        512
+      ],
+      "unique_prompt_count": 8,
+      "wrong_layer_mapping_rejected": true
+    },
+    "sanity_gates_are_equivalence_thresholds": false,
+    "sanity_gates_authorize_scientific_claims": false
+  },
+  "rpc_listener_or_remote_command_authorized": false,
+  "schema_version": "sno.neural_geometry_reference_capture_remediation.v1",
+  "scientific_claim_ready": false,
+  "status": "REFERENCE_CAPTURE_DEFECT_CONFIRMED_RECAPTURE_BLOCKED",
+  "validation_boundary": {
+    "contract_validation_loads_model_or_tokenizer": false,
+    "contract_validation_reads_experiment_payloads": false,
+    "contract_validation_uses_mps": false,
+    "passing_validation_authorizes_execution": false
+  }
+}

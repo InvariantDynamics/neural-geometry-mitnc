@@ -1,0 +1,76 @@
+{
+  "allowed_export_formats": [
+    "JSON",
+    "HTML",
+    "MARKDOWN"
+  ],
+  "allowed_filters": [
+    "ALL",
+    "FAIL",
+    "BLOCKED",
+    "PASS",
+    "ABSTAIN"
+  ],
+  "allowed_instruments": [
+    "OVERVIEW",
+    "ATLAS_FIELD"
+  ],
+  "allowed_sort_directions": [
+    "ASC"
+  ],
+  "allowed_sort_fields": [
+    "PROTOCOL_ORDER"
+  ],
+  "authority_state": "VIEW_ONLY",
+  "export_claim_classification": "view_state_not_measurement_model_or_scientific_evidence",
+  "export_evidence_class": "NEURAL_ATLAS_METADATA_ONLY_VIEW_STATE",
+  "export_schema_version": "sno.neural_atlas_view_state.v1",
+  "max_reviewer_annotation_length": 2000,
+  "raw_payloads_included": false,
+  "required_reviewer_annotation_fields": [
+    "annotation_id",
+    "body",
+    "created_at",
+    "classification"
+  ],
+  "required_source_binding_fields": [
+    "source_binding_id",
+    "view_id",
+    "mark_id",
+    "display_field",
+    "source_artifact_id",
+    "source_artifact_digest",
+    "source_schema_version",
+    "source_json_pointer",
+    "observer_frame_id",
+    "split_role",
+    "evidence_class",
+    "claim_classification"
+  ],
+  "required_top_level_fields": [
+    "schema_version",
+    "view_state_id",
+    "created_at",
+    "contract_ref",
+    "workspace_ref",
+    "selected_instrument",
+    "selected_mark",
+    "filters",
+    "sort",
+    "visibility_summary",
+    "visible_source_bindings",
+    "observer_frames",
+    "reviewer_annotations",
+    "export_formats",
+    "evidence_class",
+    "claim_classification",
+    "scientific_claim_ready",
+    "authority_state",
+    "raw_payloads_included",
+    "research_recomputation_performed",
+    "limitations"
+  ],
+  "reviewer_annotation_classification": "REVIEWER_ANNOTATION_NOT_SOURCE_EVIDENCE",
+  "schema_version": "sno.neural_atlas_view_state_contract.v1",
+  "scientific_claim_ready": false
+}

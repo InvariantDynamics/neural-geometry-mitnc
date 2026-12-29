@@ -1,0 +1,376 @@
+{
+  "admitted_design": {
+    "binary_rule": "PRESERVE_if_PS_v1_greater_than_or_equal_to_frozen_threshold_else_REJECT",
+    "companion_audit_metric_id": "PSE_v1",
+    "condition_or_family_specific_thresholds": "forbidden",
+    "diagnostic_ablation_promotion": "forbidden",
+    "equality_decision": "PRESERVE",
+    "numeric_round_digits": 12,
+    "observer_id": "observed_pairwise_distance",
+    "out_of_library_rule": "ABSTAIN_before_threshold_application",
+    "primary_metric_id": "PS_v1",
+    "rank_only_endpoint_status": "deferred_without_frozen_numeric_contract",
+    "scale_estimator": "sum(d_M*d_F)/sum(d_F^2)",
+    "scale_scope": "one_global_scale_across_pilot_families",
+    "threshold_rule": "midpoint_of_maximum_reject_PS_v1_and_minimum_preserve_PS_v1_when_strictly_separated",
+    "threshold_scope": "one_global_threshold_across_all_families_conditions_and_cells"
+  },
+  "artifact_policy": {
+    "committed_spec_contains_development_metric_values": false,
+    "digest_and_aggregate_packages_only": true,
+    "failure_preservation": "required",
+    "generated_payload_location": "outside_git"
+  },
+  "calibration_contract": {
+    "calibration_gate": {
+      "complete_declared_support": true,
+      "exact_expected_decisions_in_every_nuisance_cell": true,
+      "minimum_two_sided_class_margin_in_every_cell": "strictly_greater_than_zero",
+      "missing_or_nonfinite_policy": "fail_closed",
+      "out_of_library_abstention_rate": 1.0,
+      "strict_global_class_separation": true
+    },
+    "execution_authorization": {
+      "current_contract_authorizes_execution": false,
+      "future_runner_requires_exact_flag": "--authorize-v2-calibration-execution",
+      "primary_or_replication_access": "forbidden",
+      "retry_after_failure": "forbidden_without_new_preregistered_contract"
+    },
+    "lock_requirements": {
+      "exact_file_set": [
+        "calibration_lock.json",
+        "report_package_manifest.json"
+      ],
+      "failure_preservation": "required",
+      "location": "outside_git",
+      "must_freeze": [
+        "selected_PS_v1_scale",
+        "selected_PS_v1_threshold",
+        "calibration_scale_support_digest",
+        "calibration_threshold_support_digest",
+        "minimum_two_sided_class_margin"
+      ],
+      "per_case_metric_persistence": "forbidden",
+      "raw_payload_persistence": "forbidden"
+    },
+    "scale_fit": {
+      "cluster_index_range": {
+        "count": 16,
+        "first": 0,
+        "last": 15
+      },
+      "eligible_condition_ids": [
+        "cycle_identity",
+        "line_identity"
+      ],
+      "eligible_case_count": 384,
+      "expected_decision": "PRESERVE",
+      "generated_partition_case_count": 1152,
+      "pooling": "all_nuisance_cells_and_pilot_families"
+    },
+    "support": {
+      "cluster_count_per_family": 32,
+      "cluster_index_range": {
+        "count": 32,
+        "first": 0,
+        "last": 31
+      },
+      "condition_ids": [
+        "cycle_axis_collapse",
+        "cycle_identity",
+        "line_identity",
+        "line_point_collapse",
+        "no_geometry_control",
+        "stratified_out_of_recognition_library"
+      ],
+      "family_count": 4,
+      "internal_fit_partition": {
+        "scale_fit_cluster_index_range": {
+          "count": 16,
+          "first": 0,
+          "last": 15
+        },
+        "scale_threshold_case_overlap": "forbidden",
+        "scale_threshold_seed_overlap": "forbidden",
+        "threshold_fit_cluster_index_range": {
+          "count": 16,
+          "first": 16,
+          "last": 31
+        }
+      },
+      "matched_conditions_remain_with_latent_cluster": true,
+      "role": "CALIBRATION",
+      "seed_namespaces": {
+        "control_transform": {
+          "count": 32,
+          "first": 6301,
+          "last": 6332
+        },
+        "latent_generation": {
+          "count": 32,
+          "first": 6001,
+          "last": 6032
+        },
+        "missingness": {
+          "count": 32,
+          "first": 6201,
+          "last": 6232
+        },
+        "observation_noise": {
+          "count": 32,
+          "first": 6101,
+          "last": 6132
+        }
+      },
+      "workload": {
+        "case_count": 2304,
+        "case_count_per_cell": 192,
+        "missing_point_counts": [0, 2, 4],
+        "nuisance_cell_count": 12,
+        "observation_noise_amplitudes": [0.0, 0.0075, 0.015, 0.03],
+        "pair_observation_count": 212736,
+        "pair_observation_count_per_case_by_missing_point_count": {
+          "0": 120,
+          "2": 91,
+          "4": 66
+        }
+      }
+    },
+    "threshold_fit": {
+      "cluster_index_range": {
+        "count": 16,
+        "first": 16,
+        "last": 31
+      },
+      "eligible_expected_decisions": ["PRESERVE", "REJECT"],
+      "eligible_case_count": 960,
+      "generated_partition_case_count": 1152,
+      "out_of_library_excluded": true,
+      "pooling": "all_nuisance_cells_and_pilot_families",
+      "strict_global_class_separation_required": true
+    }
+  },
+  "claim_classification": "v2_preregistration_not_calibration_heldout_replication_or_model_evidence",
+  "development_evidence_binding": {
+    "check_support_digest": "aab9a4d1decbb247aec09c7d55b7b008d9d48dbfd549824066e41f3d2d47aee0",
+    "development_execution_id": "known_geometry_v2_development_execution_v1_f59c1512325df7ad92c4",
+    "development_manifest_file_sha256": "a6c5039c33c48c48470a49d9181907860ff8e394942e4cf8092f93c6b145fdb0",
+    "development_numeric_scale_or_threshold_copied_into_contract": false,
+    "development_plan_canonical_sha256": "0e623d418926f359368fb731bfd5671dcb20c939f9d4808f1776e339ff300a16",
+    "development_plan_id": "known_geometry_v2_development_sensitivity_execution_plan_v1_c2a55f49cb08d43e6502",
+    "development_summary_canonical_sha256": "262fffd0351a2cacbf97d4cbb1dcbd00e4e53a991dc9246b384522b2617e169e",
+    "development_summary_file_sha256": "b7de5e248ecc9d8bec8235183da9cbf0b1e29acd6c06d4fb3d83d2c0ddaab906",
+    "development_support_reuse_for_calibration": "forbidden",
+    "fit_support_digest": "06048f62ecc46a11df79eb4b6273d8e2e2588083cb0bb67a95b3444de88999fa",
+    "required_exact_control_decisions": true,
+    "required_minimum_two_sided_class_margin_relation": "strictly_greater_than_zero",
+    "required_outcome_status": "PASS_DEVELOPMENT_GATE"
+  },
+  "evidence_class": "PRECALIBRATION_HELDOUT_PREREGISTRATION_CONTRACT",
+  "leakage_firewall": {
+    "calibration_feedback_into_preregistered_rule": "forbidden",
+    "cross_split_seed_or_case_overlap": "fail_closed",
+    "development_support_reuse": "forbidden",
+    "primary_feedback_into_calibration_or_rule": "forbidden",
+    "replication_feedback_into_any_upstream_artifact": "forbidden",
+    "target_or_truth_reaches_observer_adapter": "fail_closed",
+    "v1_primary_metric_feedback": "forbidden",
+    "v1_primary_reexecution": "forbidden",
+    "v1_primary_role": "consumed_postmortem_evidence_only"
+  },
+  "limitations": [
+    "contract-only artifact; no reserved v2 fixture or metric value is read",
+    "the passing development package admits a procedure but no development numeric candidate",
+    "calibration, primary, and replication each require separate guarded implementations and explicit authorization",
+    "passing this contract is not calibration, held-out, replication, model, or scientific evidence"
+  ],
+  "model_inference_required": false,
+  "preregistration_spec_id": "known_geometry_v2_calibration_heldout_preregistration_v1",
+  "primary_evaluation_contract": {
+    "one_shot": true,
+    "pass_gate": {
+      "complete_declared_support": true,
+      "exact_expected_decisions_in_every_nuisance_cell": true,
+      "minimum_two_sided_class_margin_in_every_cell": "strictly_greater_than_zero",
+      "missing_or_nonfinite_policy": "fail_closed",
+      "out_of_library_abstention_rate": 1.0
+    },
+    "replication_access": "forbidden_unless_primary_passes",
+    "result_package": {
+      "exact_file_set": [
+        "primary_evaluation_summary.json",
+        "report_package_manifest.json"
+      ],
+      "failure_preservation": "required",
+      "location": "outside_git",
+      "per_case_metric_persistence": "forbidden",
+      "raw_payload_persistence": "forbidden"
+    },
+    "required_authorization_flag": "--authorize-v2-primary-evaluation",
+    "required_input": "valid_frozen_v2_calibration_lock",
+    "scale_or_threshold_refit": "forbidden",
+    "support": {
+      "cluster_count_per_family": 16,
+      "cluster_index_range": {"count": 16, "first": 0, "last": 15},
+      "condition_ids": [
+        "cycle_axis_collapse",
+        "cycle_identity",
+        "line_identity",
+        "line_point_collapse",
+        "no_geometry_control",
+        "stratified_out_of_recognition_library"
+      ],
+      "family_count": 4,
+      "matched_conditions_remain_with_latent_cluster": true,
+      "role": "PRIMARY_EVALUATION",
+      "seed_namespaces": {
+        "control_transform": {"count": 16, "first": 7301, "last": 7316},
+        "latent_generation": {"count": 16, "first": 7001, "last": 7016},
+        "missingness": {"count": 16, "first": 7201, "last": 7216},
+        "observation_noise": {"count": 16, "first": 7101, "last": 7116}
+      },
+      "workload": {
+        "case_count": 1152,
+        "case_count_per_cell": 96,
+        "missing_point_counts": [0, 2, 4],
+        "nuisance_cell_count": 12,
+        "observation_noise_amplitudes": [0.0, 0.0075, 0.015, 0.03],
+        "pair_observation_count": 106368,
+        "pair_observation_count_per_case_by_missing_point_count": {
+          "0": 120,
+          "2": 91,
+          "4": 66
+        }
+      }
+    },
+    "uncertainty": {
+      "bootstrap_seed": 92031,
+      "confidence_level": 0.95,
+      "method": "stratified_percentile_cluster_bootstrap",
+      "quantile_definition": "Hyndman_Fan_type_7_linear_interpolation",
+      "resample_count": 10000,
+      "resampling_unit": "latent_fixture_instance_seed",
+      "retain_matched_conditions_with_cluster": true,
+      "stratification_field": "family_id",
+      "tail_probabilities": [0.025, 0.975]
+    }
+  },
+  "raw_payloads_required": false,
+  "replication_contract": {
+    "failure_preservation": "required",
+    "one_shot": true,
+    "pass_gate": {
+      "complete_declared_support": true,
+      "exact_expected_decisions_in_every_nuisance_cell": true,
+      "minimum_two_sided_class_margin_in_every_cell": "strictly_greater_than_zero",
+      "missing_or_nonfinite_policy": "fail_closed",
+      "out_of_library_abstention_rate": 1.0
+    },
+    "primary_and_replication_pooling": "forbidden",
+    "required_authorization_flag": "--authorize-v2-replication",
+    "required_inputs": [
+      "same_valid_frozen_v2_calibration_lock",
+      "valid_passing_v2_primary_package"
+    ],
+    "result_package": {
+      "exact_file_set": [
+        "replication_summary.json",
+        "report_package_manifest.json"
+      ],
+      "failure_preservation": "required",
+      "location": "outside_git",
+      "per_case_metric_persistence": "forbidden",
+      "raw_payload_persistence": "forbidden"
+    },
+    "scale_or_threshold_refit": "forbidden",
+    "support": {
+      "cluster_count_per_family": 16,
+      "cluster_index_range": {"count": 16, "first": 0, "last": 15},
+      "condition_ids": [
+        "cycle_axis_collapse",
+        "cycle_identity",
+        "line_identity",
+        "line_point_collapse",
+        "no_geometry_control",
+        "stratified_out_of_recognition_library"
+      ],
+      "family_count": 4,
+      "matched_conditions_remain_with_latent_cluster": true,
+      "role": "REPLICATION",
+      "seed_namespaces": {
+        "control_transform": {"count": 16, "first": 8301, "last": 8316},
+        "latent_generation": {"count": 16, "first": 8001, "last": 8016},
+        "missingness": {"count": 16, "first": 8201, "last": 8216},
+        "observation_noise": {"count": 16, "first": 8101, "last": 8116}
+      },
+      "workload": {
+        "case_count": 1152,
+        "case_count_per_cell": 96,
+        "missing_point_counts": [0, 2, 4],
+        "nuisance_cell_count": 12,
+        "observation_noise_amplitudes": [0.0, 0.0075, 0.015, 0.03],
+        "pair_observation_count": 106368,
+        "pair_observation_count_per_case_by_missing_point_count": {
+          "0": 120,
+          "2": 91,
+          "4": 66
+        }
+      }
+    },
+    "uncertainty": {
+      "bootstrap_seed": 92033,
+      "confidence_level": 0.95,
+      "method": "stratified_percentile_cluster_bootstrap",
+      "quantile_definition": "Hyndman_Fan_type_7_linear_interpolation",
+      "resample_count": 10000,
+      "resampling_unit": "latent_fixture_instance_seed",
+      "retain_matched_conditions_with_cluster": true,
+      "stratification_field": "family_id",
+      "tail_probabilities": [0.025, 0.975]
+    }
+  },
+  "schema_version": "sno.known_geometry_v2_calibration_heldout_preregistration.v1",
+  "scientific_claim_ready": false,
+  "stage_scope": {
+    "calibration_payloads_read": false,
+    "contract_only": true,
+    "development_package_values_read_during_default_validation": false,
+    "numeric_scale_selected": false,
+    "numeric_threshold_selected": false,
+    "primary_payloads_read": false,
+    "replication_payloads_read": false,
+    "reserved_v2_payloads_read": false,
+    "stage_id": "stage2f3_known_geometry_v2_preregistration",
+    "v2_calibration_authorized": false,
+    "v2_primary_evaluation_authorized": false,
+    "v2_replication_authorized": false
+  },
+  "stop_conditions": [
+    "development_package_digest_or_pass_gate_mismatch",
+    "any_reserved_v2_payload_read_before_explicit_role_authorization",
+    "any_calibration_scale_threshold_support_overlap",
+    "no_strict_calibration_class_separation",
+    "any_condition_or_family_specific_threshold",
+    "any_primary_or_replication_feedback_into_selection",
+    "any_cross_split_seed_or_case_overlap",
+    "any_raw_payload_or_per_case_metric_persistence"
+  ],
+  "upstream_bindings": {
+    "formal_metric_protocol": {
+      "canonical_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+      "protocol_id": "sno_formal_metrics_v1_reference_contract"
+    },
+    "v1_analysis_spec": {
+      "analysis_spec_id": "known_geometry_analysis_spec_v1",
+      "canonical_sha256": "db12a10db156d3916a78889a9d6acc76a2491d99102b1b51e6011c3dbbc42772"
+    },
+    "v1_protocol": {
+      "canonical_sha256": "e1bcfbca779a8a6461f2b436e93691a8f9b050526e894b7da33047b3f73e1d70",
+      "protocol_id": "known_geometry_measurement_protocol_v1"
+    },
+    "v2_redesign_spec": {
+      "canonical_sha256": "382ce9e64efc4d4310324ad8611ecc68e44ab5e4bdd11689d5424fe10751c02b",
+      "redesign_spec_id": "known_geometry_v2_redesign_spec_v1"
+    }
+  }
+}

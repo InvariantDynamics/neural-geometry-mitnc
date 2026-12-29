@@ -1,0 +1,56 @@
+{
+  "claim": {
+    "claim_boundary": "Software contract reproducibility only: this kit does not establish SNO validity, model behavior, mechanism, behavior alignment, intervention validity, or safety, and contains no claim-bearing result.",
+    "claim_id": "sno_formal_metrics_v1_reference_contract",
+    "claim_statement": "The frozen formal-v1 definitions reproduce the reference fixture values PSE_v1=0.0, PS_v1=1.0, SO_v1=1.0, LGD_v1=0.0, LGDisc_v1=0.0 and the reference fixture passes the validator.",
+    "evidence_stage": "E1",
+    "external_replication_claimed": false,
+    "is_scientific_evidence": false
+  },
+  "commands": [
+    {
+      "command": "uv run pytest tests/test_formal_metrics.py -q",
+      "command_id": "formal_metrics_tests",
+      "expected_exit_code": 0,
+      "expected_qualitative_outcome": "All formal-v1 metric contract tests pass."
+    },
+    {
+      "command": "uv run ng-validate-formal-sno-metrics --protocol protocols/metric_contracts/sno_formal_metrics_v1.json --report tests/fixtures/formal_metrics/valid_reference_v1.json",
+      "command_id": "formal_metrics_reference_validation",
+      "expected_exit_code": 0,
+      "expected_qualitative_outcome": "The validator accepts the reference fixture with valid=true and no errors."
+    }
+  ],
+  "deprecation_policy": {
+    "immutability": "A built kit is immutable; any change requires a new kit_version.",
+    "supersession": "A successor kit names the superseded kit; superseded kits remain historical authoring inputs only and never become evidence.",
+    "versioning": "kit_version uses MAJOR.MINOR.PATCH; breaking manifest, claim, or command changes bump MAJOR."
+  },
+  "independence_rules": [
+    "The external author works only from the files and commands contained in this replication kit.",
+    "The external author must not import, read, or execute the producer's local implementation or test suite outside the kit.",
+    "The external author must not inspect producer repository state, worktrees, or uncommitted changes; only the kit contents and the named verifier baseline are in scope.",
+    "The external author must freeze their own commit, environment, and package digest before the producer discloses any implementation detail.",
+    "The external author must record all environment details, exact commands run, and communications with the producer.",
+    "The external author must report pass or failure verbatim; a failed command may not be retried or tuned."
+  ],
+  "kit_id": "sno_formal_metrics_v1_replication_kit",
+  "kit_version": "1.0.0",
+  "schema_version": "sno.replication_kit_spec.v1",
+  "source_files": [
+    {
+      "path": "protocols/metric_contracts/sno_formal_metrics_v1.json",
+      "role": "metric_contract"
+    },
+    {
+      "path": "tests/fixtures/formal_metrics/valid_reference_v1.json",
+      "role": "reference_fixture"
+    }
+  ],
+  "stop_conditions": [
+    "This kit does not claim E3 or E4 evidence; its evidence class is EXTERNAL_REPLICATION_AUTHORING_INPUTS and its claim classification is replication_kit_not_scientific_evidence.",
+    "An independent external author plus an independence review with a named reviewer and evidence URI are required before any E3 or E4 claim.",
+    "No retry, threshold tuning, or rerun of a failed command is permitted under this kit; preserve the first result verbatim.",
+    "The required disposition is abstain until external replication evidence exists and has been verified."
+  ]
+}

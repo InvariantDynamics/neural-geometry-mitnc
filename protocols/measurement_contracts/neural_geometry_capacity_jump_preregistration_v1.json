@@ -1,0 +1,193 @@
+{
+  "artifact_policy": {
+    "aggregate_and_digest_only_in_claim_review": true,
+    "failure_receipt_required": true,
+    "generated_location": "outside_git",
+    "per_case_payloads_in_report": false,
+    "raw_activations_in_report": false,
+    "raw_logits_in_report": false,
+    "raw_prompts_in_report": false,
+    "wandb_mode": "offline"
+  },
+  "claim_classification": "capacity_hypothesis_contract_not_model_execution_pocket_or_scientific_evidence",
+  "endpoint_contract": {
+    "analysis_spec_required_before_any_model_execution": true,
+    "binary_only_conclusion": "forbidden",
+    "causal_intervention_endpoint": "deferred_and_not_authorized",
+    "continuous_endpoint_ids": [
+      "distance_rank_margin_positive_minus_shuffled_control",
+      "projection_shadow_error_margin_shuffled_control_minus_positive",
+      "cross_template_persistence_margin_positive_minus_shuffled_control"
+    ],
+    "numeric_thresholds_selected_here": false,
+    "pocket_candidate_definition": "all continuous endpoint and persistence gates pass in one frozen model-layer-prompt-family cell under the preexecution analysis spec",
+    "primary_reporting": [
+      "absolute_pocket_candidate_count",
+      "pocket_candidate_density_per_standardized_search_cell",
+      "continuous_endpoint_strength_by_model_and_depth_fraction",
+      "cross_prompt_family_replication_count"
+    ]
+  },
+  "evidence_class": "PREEXECUTION_EXPLORATORY_CAPACITY_HYPOTHESIS_PREREGISTRATION",
+  "execution_boundary": {
+    "contract_only": true,
+    "metric_execution_authorized": false,
+    "model_cache_read": false,
+    "model_inference_authorized": false,
+    "model_load_authorized": false,
+    "next_authorized_artifact": "payload_free_capacity_jump_analysis_and_runner_contract",
+    "payload_generation_authorized": false,
+    "stage2g_role_reopened": false
+  },
+  "hypotheses": {
+    "capacity_conditioned_primary": "Pythia 12B has larger continuous positive-versus-control geometry margins or higher opportunity-normalized pocket-candidate density than Pythia 410M",
+    "metric_artifact_alternative": "continuous endpoints vary smoothly while only a later binary label jumps",
+    "null_or_theory_risk": "12B does not improve continuous margins or density, increasing suspicion on the elicitation, observer, measurement, or pocket theory",
+    "opportunity_surface_alternative": "absolute candidate count increases while candidate density and strength remain stable, indicating more search surface rather than a substrate threshold",
+    "resolution_alternative": "continuous margins improve without a preregistered pocket classification, indicating observer resolution or superposition limits"
+  },
+  "interpretation_contract": {
+    "absolute_count_up_density_and_strength_flat": "opportunity_surface_supported",
+    "binary_jump_with_smooth_continuous_endpoints": "metric_artifact_supported",
+    "causal_or_mechanistic_claim": "not_permitted",
+    "continuous_change_without_frozen_binary_gate": "resolution_limit_supported",
+    "density_or_strength_up_with_replication": "capacity_conditioned_substrate_supported",
+    "no_12b_improvement": "elicitation_observer_measurement_or_theory_at_risk",
+    "single_family_or_single_layer_only": "nonreplicating_local_candidate_only"
+  },
+  "limitations": [
+    "a controlled two-endpoint scale contrast cannot localize a smooth scaling transition",
+    "matched Pythia family membership reduces but does not eliminate size-dependent confounding",
+    "passing this validator does not authorize model loading or establish a pocket",
+    "any later execution remains exploratory and separate from claim-bearing Stage 2G evidence"
+  ],
+  "lineage_boundary": {
+    "relationship_to_stage2g": "separate exploratory capacity hypothesis; not a Stage 2G retry, successor, support replacement, or claim-bearing continuation",
+    "stage2g_support_read_or_reused": false,
+    "stage2g_v3_failure_review": {
+      "disposition_preserved": "NO_RETRY",
+      "document_sha256": "5ccaadee6a2f7834fa78d3d7cfa5b2c9bb2d40d10695135599957639d84ab31c",
+      "path": "docs/reviews/stage2g-v3-development-failure-review-2026-08-04.md"
+    }
+  },
+  "model_registry_binding": {
+    "canonical_sha256": "d9bd80ebc2b38b23bdcab6f6e69eeb4b1f9b58a9ecfd7094b37729cb12d00595",
+    "intermediate_models_1b_through_6_9b_in_primary_contrast": false,
+    "models": [
+      {
+        "checkpoint_maturity": "final_deduplicated_pythia_checkpoint",
+        "depth_fractions": [
+          0.5,
+          1.0
+        ],
+        "family": "gpt_neox",
+        "hidden_state_tensor_count": 25,
+        "layer_indices": [
+          12,
+          24
+        ],
+        "model_id": "EleutherAI/pythia-410m-deduped",
+        "model_key": "pythia410m",
+        "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e"
+      },
+      {
+        "checkpoint_maturity": "final_deduplicated_pythia_checkpoint",
+        "depth_fractions": [
+          0.5,
+          1.0
+        ],
+        "family": "gpt_neox",
+        "hidden_state_tensor_count": 37,
+        "layer_indices": [
+          18,
+          36
+        ],
+        "model_id": "EleutherAI/pythia-12b-deduped",
+        "model_key": "pythia12b",
+        "revision": "39c1bd94f9dbe4ebd1d191f364cb33a2e5c47707"
+      }
+    ],
+    "path": "protocols/models/small_causal_lms_v0.json",
+    "same_family_required": true,
+    "same_training_data_order_family_property_required": true
+  },
+  "multiplicity_and_uncertainty": {
+    "effect_sizes_and_intervals_reported_even_when_gate_fails": true,
+    "exact_cell_statistic_frozen_in_required_analysis_spec": true,
+    "family": "all_frozen_model_layer_prompt_family_cells",
+    "familywise_alpha": 0.05,
+    "matched_unit": "positive_shuffled_control_prompt_template_pair",
+    "method": "paired_sign_flip_max_statistic_familywise_error_control",
+    "post_execution_multiplicity_change": "forbidden",
+    "random_seed": 62041,
+    "resample_count": 10000
+  },
+  "observer_frame_contract": {
+    "adaptive_layer_search": "forbidden",
+    "depth_fractions": [
+      0.5,
+      1.0
+    ],
+    "depth_normalization": "matched_fraction_of_hidden_state_depth",
+    "model_layer_mapping_frozen_in_registry_binding": true,
+    "representation": "residual_stream_hidden_state",
+    "token_position": "final_token"
+  },
+  "preregistration_id": "neural_geometry_capacity_jump_410m_12b_v1",
+  "prompt_and_control_contract": {
+    "adaptive_prompt_search": "forbidden",
+    "pair_count": 5,
+    "pairs": [
+      {
+        "control_prompt_set_id": "letters_multitemplate_shuffled_labels_v0",
+        "positive_prompt_set_id": "letters_multitemplate_v0"
+      },
+      {
+        "control_prompt_set_id": "clock_hours_shuffled_labels_v0",
+        "positive_prompt_set_id": "clock_hours_v0"
+      },
+      {
+        "control_prompt_set_id": "compass_octants_shuffled_labels_v0",
+        "positive_prompt_set_id": "compass_octants_v0"
+      },
+      {
+        "control_prompt_set_id": "chromatic_notes_shuffled_labels_v0",
+        "positive_prompt_set_id": "chromatic_notes_v0"
+      },
+      {
+        "control_prompt_set_id": "mod10_residues_shuffled_labels_v0",
+        "positive_prompt_set_id": "mod10_residues_v0"
+      }
+    ],
+    "positive_and_control_processed_as_matched_pair": true,
+    "prompt_text_embedded_in_preregistration": false,
+    "same_prompt_ids_templates_and_order_across_models": true
+  },
+  "research_question": "does a discontinuous increase from Pythia 410M to Pythia 12B reveal stronger or denser reproducible geometric pocket candidates under a fixed opportunity-normalized search",
+  "resource_stop_contract": {
+    "410m_and_12b_concurrent_residency": "forbidden",
+    "automatic_retry_after_resource_stop": "forbidden",
+    "model_release_required_between_models": true,
+    "one_model_resident_at_a_time": true,
+    "positive_swap_delta_action": "abort_and_preserve_failure_receipt",
+    "post_release_available_memory_minimum_fraction_of_preload": 0.9,
+    "preload_available_memory_minimum": "1.35_times_declared_model_weight_bytes_plus_8_GiB",
+    "remaining_model_process_after_release": "fail_closed",
+    "runtime_available_memory_floor_gib": 8,
+    "runtime_memory_floor_breach_action": "abort_and_preserve_failure_receipt",
+    "swap_delta_from_preload_baseline_bytes_maximum": 0
+  },
+  "schema_version": "sno.neural_geometry_capacity_jump_preregistration.v1",
+  "scientific_claim_ready": false,
+  "search_budget_contract": {
+    "condition_count_per_pair": 2,
+    "depth_fraction_count_per_model": 2,
+    "fixed_before_execution": true,
+    "identical_cells_per_model": 20,
+    "model_count": 2,
+    "opportunity_normalization_unit": "model_layer_prompt_family_cell",
+    "prompt_control_pair_count": 5,
+    "standardized_model_layer_family_condition_cells": 40,
+    "unplanned_scan_or_best_layer_selection": "forbidden"
+  }
+}

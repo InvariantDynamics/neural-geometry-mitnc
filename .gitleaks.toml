@@ -1,0 +1,14 @@
+title = "Neural Geometry gitleaks configuration"
+
+[extend]
+useDefault = true
+
+# False positives: private tuple aliases in Inkling module-tap capture v3/v4
+# (`_expected_visit_key_set = tap_v2._expected_visit_key_set`,
+#  `_TAP_KEYS = tap_v2._TAP_KEYS`).
+[allowlist]
+description = "False positives: private tuple aliases in Inkling module-tap capture v3/v4"
+regexes = [
+  'tap_v2\._expected_visit_key_set',
+  'tap_v2\._TAP_KEYS',
+]

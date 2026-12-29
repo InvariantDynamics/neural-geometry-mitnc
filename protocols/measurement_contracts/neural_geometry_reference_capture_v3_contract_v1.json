@@ -1,0 +1,229 @@
+{
+  "candidate_recapture_authorized": false,
+  "capacity_jump_execution_authorized": false,
+  "capture_candidate": {
+    "attention_implementation": "sdpa",
+    "candidate_id": "pythia70m_reference_capture_v3_mps_float16_sdpa",
+    "device": "mps",
+    "eval_mode": true,
+    "expected_shape": [8, 3, 512],
+    "layer_indices": [0, 3, 6],
+    "maximum_forward_pass_count": 8,
+    "maximum_model_load_count": 1,
+    "microbatch_size": 1,
+    "model_id": "EleutherAI/pythia-70m-deduped",
+    "model_revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c",
+    "raw_prompt_text_persisted": false,
+    "runtime_versions": {
+      "numpy": "2.4.5",
+      "python": "3.12.13",
+      "torch": "2.12.0",
+      "transformers": "5.8.1"
+    },
+    "sampling": false,
+    "sentinel_ids": [
+      "ascii_pangram",
+      "ordered_letters",
+      "ordered_digits",
+      "punctuation",
+      "calendar_sentence",
+      "two_lines",
+      "leading_space",
+      "tab_separated"
+    ],
+    "sentinel_prompt_canonical_sha256": "67d22658bf8d814fe5bc3006763337fe857d4c888e01d683bd1779031b04ae00",
+    "source_dtype": "float16",
+    "source_weight_sha256": "3da388330e4549156d76b58d6d268c63cd005e9336b4f4d2d378421e7b7a33fd",
+    "tensor_semantics": [
+      "transformers.hidden_states[0][batch_0,final_nonpadding_token,:]",
+      "transformers.hidden_states[3][batch_0,final_nonpadding_token,:]",
+      "transformers.hidden_states[6][batch_0,final_nonpadding_token,:]"
+    ],
+    "use_cache": false
+  },
+  "claim_classification": "payload_free_contract_not_runner_capture_backend_equivalence_or_scientific_evidence",
+  "contract_id": "neural_geometry_reference_capture_v3_contract_v1",
+  "controls": {
+    "negative": [
+      "synthetic_source_nan_injection",
+      "synthetic_prompt_row_clone",
+      "synthetic_selected_layer_clone",
+      "synthetic_source_float16_witness_bit_flip",
+      "synthetic_capture_float32_round_trip_corruption"
+    ],
+    "positive": [
+      "capture_self_identity",
+      "source_float16_serialized_round_trip_identity",
+      "capture_float32_serialized_round_trip_identity",
+      "float16_to_float32_to_float16_bitwise_identity"
+    ],
+    "scientific_prompt_or_model_result_used_for_control_design": false
+  },
+  "evidence_class": "PREEXECUTION_REFERENCE_CAPTURE_V3_CONTRACT",
+  "failure_package_contract": {
+    "atomic_publication_required": true,
+    "exact_files": [
+      "reference_capture_v3_attempt.json",
+      "reference_capture_v3_failure.json",
+      "manifest.json"
+    ],
+    "failure_stage_and_error_metadata_required": true,
+    "location": "outside_git",
+    "partial_tensor_files_forbidden": true,
+    "same_contract_retry_authorized": false
+  },
+  "frozen_outcome_order": [
+    "FAIL_REFERENCE_CAPTURE_V3_OPERATIONAL",
+    "FAIL_REFERENCE_CAPTURE_V3_TOKENIZATION_CONTRACT",
+    "FAIL_REFERENCE_CAPTURE_V3_SOURCE_NUMERICS",
+    "FAIL_REFERENCE_CAPTURE_V3_MATERIALIZATION_IDENTITY",
+    "FAIL_REFERENCE_CAPTURE_V3_STRUCTURE_SANITY",
+    "FAIL_REFERENCE_CAPTURE_V3_CONTROL_SENSITIVITY",
+    "PASS_REFERENCE_CAPTURE_V3_SANITY"
+  ],
+  "model_load_or_inference_authorized": false,
+  "ordered_prepublication_gates": [
+    {
+      "gate_id": "G0_AUTHORITY_AND_ASSET_BINDING",
+      "requirements": [
+        "explicit one-shot flag precedes path resolution, cache inspection, output creation, or model-library import",
+        "output directory is absent and outside Git",
+        "model revision, required files, source-weight digest, and runtime versions match exactly"
+      ]
+    },
+    {
+      "gate_id": "G1_ATTEMPT_AND_TOKENIZATION_CONTRACT",
+      "requirements": [
+        "attempt receipt is written before tokenizer or model load",
+        "all eight public sentinels are processed in frozen order",
+        "every token row is nonempty and row offsets and lengths exactly cover the int32 token file",
+        "raw prompt text is not persisted"
+      ]
+    },
+    {
+      "gate_id": "G2_SOURCE_FLOAT16_NUMERICS",
+      "requirements": [
+        "each selected final-token vector has exactly 512 float16 elements before dtype conversion",
+        "source-device finiteness count equals element count with zero NaN and infinity",
+        "source maximum absolute value does not exceed 65504",
+        "any failure aborts before float32 capture publication"
+      ]
+    },
+    {
+      "gate_id": "G3_MATERIALIZATION_IDENTITY",
+      "requirements": [
+        "copy selected source values to an owned contiguous CPU float16 witness without dtype conversion",
+        "serialize source_hidden_states.f16le and verify exact byte round trip",
+        "convert the CPU float16 witness to little-endian float32",
+        "cast the float32 capture back to float16 and require bitwise identity with the CPU witness",
+        "serialize hidden_states.f32le and verify exact byte round trip"
+      ]
+    },
+    {
+      "gate_id": "G4_STRUCTURE_AND_CONTROL_SANITY",
+      "requirements": [
+        "capture shape is exactly [8,3,512]",
+        "all eight prompt rows are unique",
+        "selected layers are not identical within every prompt",
+        "capture self-identity and both serialized round trips pass exactly",
+        "synthetic NaN, prompt-clone, layer-clone, float16-witness-bit-flip, and float32-round-trip corruptions are rejected"
+      ]
+    },
+    {
+      "gate_id": "G5_ATOMIC_PACKAGE_AND_STOP",
+      "requirements": [
+        "success and failure packages have exact file sets, SHA-256 hashes, byte sizes, and authority fields",
+        "partial tensors are never published as a success package",
+        "the one-shot result is preserved without retry",
+        "every outcome stops for a separately versioned result review"
+      ]
+    }
+  ],
+  "plan_document_required_markers": [
+    "REFERENCE_CAPTURE_V3_CONTRACT_READY_RUNNER_NOT_IMPLEMENTED_EXECUTION_BLOCKED",
+    "89150b7bbff810a732c42062f2fc2654d8f257e96ffaaa73d26a8f257edd62a0",
+    "MPS_FLOAT16_SDPA",
+    "SOURCE_F16_WITNESS_REQUIRED",
+    "RUNNER_NOT_IMPLEMENTED",
+    "REFERENCE_CAPTURE_V3_EXECUTION_NOT_AUTHORIZED",
+    "payload_free_guarded_reference_capture_v3_runner_implementation"
+  ],
+  "predecessor_bindings": {
+    "canary_failure_review": {
+      "canonical_sha256": "89150b7bbff810a732c42062f2fc2654d8f257e96ffaaa73d26a8f257edd62a0",
+      "path": "protocols/measurement_contracts/neural_geometry_pythia70m_finiteness_canary_failure_review_v1.json",
+      "required_outcome": "CANARY_EAGER_PATH_DIFFERENTIAL_OBSERVED",
+      "required_status": "FINITENESS_CANARY_RESULT_PRESERVED_EAGER_MPS_FLOAT16_PATH_LOCALIZED"
+    },
+    "v2_runner_contract": {
+      "canonical_sha256": "b2a1662e376d0b142c99a178b94cfad3350a853f99f74065a71e1379cffe15c6",
+      "failed_execution_immutable": true,
+      "path": "protocols/measurement_contracts/neural_geometry_reference_capture_v2_runner_v1.json",
+      "reuse_policy": "shape_tokenization_and_package_semantics_only"
+    }
+  },
+  "preservation_and_next_gate": {
+    "canary_result_immutable": true,
+    "every_execution_outcome_requires_result_review": true,
+    "execution_status": "REFERENCE_CAPTURE_V3_EXECUTION_NOT_AUTHORIZED",
+    "next_eligible_action": "payload_free_guarded_reference_capture_v3_runner_implementation",
+    "passing_capture_authorizes_pythia12b": false,
+    "passing_capture_authorizes_stage_b_equivalence": false,
+    "runner_implementation_requires_separate_scope": true,
+    "runner_status": "RUNNER_NOT_IMPLEMENTED",
+    "runner_validation_will_not_authorize_execution": true,
+    "v1_reference_and_failure_immutable": true,
+    "v2_failure_immutable": true
+  },
+  "pythia12b_load_authorized": false,
+  "reference_capture_v3_execution_authorized": false,
+  "reference_capture_v3_runner_implementation_authorized": false,
+  "rpc_listener_or_remote_command_authorized": false,
+  "schema_version": "sno.neural_geometry_reference_capture_v3_contract.v1",
+  "scientific_claim_ready": false,
+  "stage_b_equivalence_authorized": false,
+  "status": "REFERENCE_CAPTURE_V3_CONTRACT_READY_RUNNER_NOT_IMPLEMENTED_EXECUTION_BLOCKED",
+  "success_package_contract": {
+    "atomic_publication_required": true,
+    "exact_files": [
+      "reference_capture_v3_attempt.json",
+      "adapter_capture_manifest.json",
+      "token_ids.i32le",
+      "source_hidden_states.f16le",
+      "hidden_states.f32le",
+      "reference_capture_v3_receipt.json",
+      "manifest.json"
+    ],
+    "location": "outside_git",
+    "source_witness": {
+      "dtype": "ieee754_float16_little_endian",
+      "path": "source_hidden_states.f16le",
+      "purpose": "SOURCE_F16_WITNESS_REQUIRED",
+      "shape": [8, 3, 512]
+    },
+    "stage_b_candidate": {
+      "axis_order": ["prompt", "layer", "hidden_dimension"],
+      "dtype": "ieee754_float32_little_endian",
+      "path": "hidden_states.f32le",
+      "shape": [8, 3, 512]
+    },
+    "token_file": {
+      "dtype": "signed_int32_little_endian",
+      "path": "token_ids.i32le",
+      "row_offsets_and_lengths_required": true
+    }
+  },
+  "validation_boundary": {
+    "canary_package_read": false,
+    "contract_only": true,
+    "forward_pass_performed": false,
+    "model_cache_read": false,
+    "model_library_imported": false,
+    "model_or_tokenizer_loaded": false,
+    "mps_accessed": false,
+    "output_package_written": false,
+    "passing_validation_authorizes_execution": false,
+    "passing_validation_authorizes_runner_implementation": false,
+    "predecessor_contracts_read": true
+  }
+}

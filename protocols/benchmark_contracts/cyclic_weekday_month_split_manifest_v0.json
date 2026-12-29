@@ -1,0 +1,59 @@
+{
+  "schema_version": "sno.split_assignment_manifest.v0",
+  "split_manifest_id": "split_cyclic_weekday_month_v0",
+  "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+  "evidence_class": "BENCHMARK_CONTRACT",
+  "claim_classification": "contract_only_not_benchmark_evidence",
+  "split_policy": "concept_exemplar_template_seed",
+  "assignments": [
+    {
+      "assignment_id": "split_metric_training_v0",
+      "split_role": "METRIC_TRAINING",
+      "concept_family": "cyclic_calendar",
+      "prompt_set_id": "cyclic_calendar_metric_training_v0",
+      "cluster_manifest_id": "cluster_manifest_metric_training_v0",
+      "unit_ids": ["weekday_monday_template_a_seed_11", "month_january_template_a_seed_11"],
+      "template_ids": ["template_a"],
+      "seeds": [11],
+      "allowed_use": "fit_metric_or_projection_parameters_only"
+    },
+    {
+      "assignment_id": "split_calibration_v0",
+      "split_role": "CALIBRATION",
+      "concept_family": "cyclic_calendar",
+      "prompt_set_id": "cyclic_calendar_calibration_v0",
+      "cluster_manifest_id": "cluster_manifest_calibration_v0",
+      "unit_ids": ["weekday_tuesday_template_b_seed_17", "month_february_template_b_seed_17"],
+      "template_ids": ["template_b"],
+      "seeds": [17],
+      "allowed_use": "calibrate_thresholds_and_gate_cutoffs_only"
+    },
+    {
+      "assignment_id": "split_primary_evaluation_v0",
+      "split_role": "PRIMARY_EVALUATION",
+      "concept_family": "cyclic_calendar",
+      "prompt_set_id": "cyclic_calendar_primary_evaluation_v0",
+      "cluster_manifest_id": "cluster_manifest_primary_evaluation_v0",
+      "unit_ids": ["weekday_wednesday_template_c_seed_23", "month_march_template_c_seed_23"],
+      "template_ids": ["template_c"],
+      "seeds": [23],
+      "allowed_use": "primary_confirmatory_gate_evaluation_only"
+    },
+    {
+      "assignment_id": "split_replication_v0",
+      "split_role": "REPLICATION",
+      "concept_family": "cyclic_calendar",
+      "prompt_set_id": "cyclic_calendar_replication_v0",
+      "cluster_manifest_id": "cluster_manifest_replication_v0",
+      "unit_ids": ["weekday_thursday_template_d_seed_31", "month_april_template_d_seed_31"],
+      "template_ids": ["template_d"],
+      "seeds": [31],
+      "allowed_use": "held_out_replication_only"
+    }
+  ],
+  "limitations": [
+    "contract fixture only; not benchmark evidence",
+    "declares split-role separation without running model inference",
+    "does not validate Projection Shadow, topology recovery, steering, H1, or H2 claims"
+  ]
+}

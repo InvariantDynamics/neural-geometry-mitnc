@@ -1,0 +1,267 @@
+{
+  "artifact_policy": {
+    "committed_spec_contains_v2_results": false,
+    "failure_preservation": "required",
+    "generated_payload_location": "outside_git",
+    "persisted_development_package": "digest_and_summary_only",
+    "raw_coordinates_or_observed_frames_persisted": false
+  },
+  "claim_classification": "v2_redesign_contract_not_development_calibration_or_held_out_evidence",
+  "decision_gate": {
+    "advance_to_v2_preregistration_only_if": [
+      "all_development_nuisance_cells_satisfy_exact_control_decisions",
+      "minimum_two_sided_class_margin_is_strictly_positive_in_every_cell",
+      "global_threshold_candidate_selected_without_v1_primary_feedback",
+      "rank_only_endpoint_remains_unexecuted_without_its_own_frozen_numeric_contract"
+    ],
+    "development_execution_not_authorized_by_this_contract": true,
+    "failed_gate_action": "stop_global_threshold_v2_path_and_preserve_outputs",
+    "next_authorized_artifact": "outside_git_v2_development_sensitivity_execution_plan",
+    "stop_conditions": [
+      "no_strict_class_separation_in_any_development_nuisance_cell",
+      "global_threshold_requires_condition_or_family_label_at_decision_time",
+      "target_or_truth_reaches_observer_adapter",
+      "any_v1_or_reserved_v2_seed_namespace_overlap",
+      "any_v1_primary_metric_value_used_for_candidate_selection"
+    ]
+  },
+  "development_support_plan": {
+    "condition_ids": [
+      "cycle_axis_collapse",
+      "cycle_identity",
+      "line_identity",
+      "line_point_collapse",
+      "no_geometry_control",
+      "stratified_out_of_recognition_library"
+    ],
+    "families": [
+      "no_geometry",
+      "stochastic_cycle",
+      "stochastic_line",
+      "stochastic_stratified"
+    ],
+    "latent_cluster_count_per_family": 16,
+    "matched_conditions_remain_with_latent_cluster": true,
+    "payload_generation_in_this_stage": false,
+    "role": "V2_REDESIGN_DEVELOPMENT",
+    "seed_namespaces": {
+      "control_transform": {
+        "count": 16,
+        "first": 5301,
+        "last": 5316
+      },
+      "latent_generation": {
+        "count": 16,
+        "first": 5001,
+        "last": 5016
+      },
+      "missingness": {
+        "count": 16,
+        "first": 5201,
+        "last": 5216
+      },
+      "observation_noise": {
+        "count": 16,
+        "first": 5101,
+        "last": 5116
+      }
+    },
+    "v1_seed_reuse": "forbidden"
+  },
+  "evidence_class": "POST_FAILURE_REDESIGN_CONTRACT",
+  "evidence_use_policy": {
+    "complete_case_deletion": "forbidden",
+    "threshold_or_scale_tuning_from_v1_primary": "forbidden",
+    "v1_calibration_metric_value_use_for_v2_selection": "diagnostic_replay_only",
+    "v1_primary_metric_value_use_for_v2_selection": "forbidden",
+    "v1_primary_reexecution": "forbidden",
+    "v1_primary_role": "consumed_postmortem_evidence_only",
+    "v1_replication_execution": "forbidden_after_failed_primary_gate"
+  },
+  "limitations": [
+    "contract-only post-failure redesign; no development, calibration, primary, or replication payload is generated",
+    "the v1 primary failure is bound for postmortem lineage and is forbidden selection input",
+    "the sensitivity grid and max-margin rule are design candidates, not validated estimators",
+    "passing this contract does not authorize v2 development execution, calibration, held-out evaluation, model inference, or scientific claims"
+  ],
+  "model_inference_required": false,
+  "raw_payloads_required": false,
+  "redesign_hypotheses": [
+    {
+      "hypothesis_id": "H2F0_1_zero_margin_threshold_rule",
+      "statement": "the v1 observed-score candidate set plus equality-preserves semantics mechanically placed the passing threshold on the minimum calibration preserving score with zero positive margin",
+      "status": "confirmed_contract_mechanism"
+    },
+    {
+      "hypothesis_id": "H2F0_2_line_family_nuisance_sensitivity",
+      "statement": "fixed additive observation noise and missingness may produce larger PS_v1 variation for shorter stochastic-line distances",
+      "status": "plausible_not_confirmed"
+    }
+  ],
+  "redesign_spec_id": "known_geometry_v2_redesign_spec_v1",
+  "research_question": "can one global PS_v1 threshold retain a strictly positive two-sided decision margin across stochastic-line and stochastic-cycle development clusters under the declared nuisance grid",
+  "reserved_v2_split_namespaces": {
+    "CALIBRATION": {
+      "control_transform": {
+        "count": 32,
+        "first": 6301,
+        "last": 6332
+      },
+      "latent_generation": {
+        "count": 32,
+        "first": 6001,
+        "last": 6032
+      },
+      "missingness": {
+        "count": 32,
+        "first": 6201,
+        "last": 6232
+      },
+      "observation_noise": {
+        "count": 32,
+        "first": 6101,
+        "last": 6132
+      }
+    },
+    "PRIMARY_EVALUATION": {
+      "control_transform": {
+        "count": 16,
+        "first": 7301,
+        "last": 7316
+      },
+      "latent_generation": {
+        "count": 16,
+        "first": 7001,
+        "last": 7016
+      },
+      "missingness": {
+        "count": 16,
+        "first": 7201,
+        "last": 7216
+      },
+      "observation_noise": {
+        "count": 16,
+        "first": 7101,
+        "last": 7116
+      }
+    },
+    "REPLICATION": {
+      "control_transform": {
+        "count": 16,
+        "first": 8301,
+        "last": 8316
+      },
+      "latent_generation": {
+        "count": 16,
+        "first": 8001,
+        "last": 8016
+      },
+      "missingness": {
+        "count": 16,
+        "first": 8201,
+        "last": 8216
+      },
+      "observation_noise": {
+        "count": 16,
+        "first": 8101,
+        "last": 8116
+      }
+    },
+    "payload_generation_authorized": false,
+    "reservation_only": true
+  },
+  "schema_version": "sno.known_geometry_v2_redesign_spec.v1",
+  "scientific_claim_ready": false,
+  "sensitivity_design": {
+    "condition_specific_thresholds": "forbidden",
+    "minimum_two_sided_class_margin": "min(minimum_preserve_PS_v1_minus_threshold,threshold_minus_maximum_reject_PS_v1)",
+    "missing_point_counts": [
+      0,
+      2,
+      4
+    ],
+    "observation_noise_amplitudes": [
+      0.0,
+      0.0075,
+      0.015,
+      0.03
+    ],
+    "primary_endpoint": "minimum_two_sided_class_margin",
+    "scale_scope_candidates": [
+      {
+        "eligibility": "v2_candidate",
+        "scale_scope_id": "one_global_scale_across_pilot_families"
+      },
+      {
+        "eligibility": "diagnostic_ablation_only",
+        "scale_scope_id": "one_scale_per_family"
+      }
+    ],
+    "secondary_endpoints": [
+      "preserve_recall",
+      "reject_recall",
+      "balanced_accuracy",
+      "out_of_library_abstention_rate",
+      "family_specific_minimum_margin"
+    ],
+    "selection_support": "V2_REDESIGN_DEVELOPMENT_only",
+    "threshold_rule_candidates": [
+      {
+        "eligibility": "diagnostic_replay_only",
+        "rule": "v1_sorted_unique_scores_union_bounds",
+        "threshold_rule_id": "observed_score_candidate_v1_replay"
+      },
+      {
+        "eligibility": "v2_candidate",
+        "rule": "midpoint_of_maximum_reject_PS_v1_and_minimum_preserve_PS_v1 when_strictly_separated",
+        "threshold_rule_id": "max_margin_midpoint_v2_candidate"
+      }
+    ],
+    "v1_primary_feedback": "forbidden"
+  },
+  "stage_scope": {
+    "contract_only": true,
+    "development_payloads_read": false,
+    "numeric_scale_selected": false,
+    "numeric_threshold_selected": false,
+    "stage_id": "stage2f0_known_geometry_v2_redesign_contract",
+    "v1_calibration_payloads_read": false,
+    "v1_primary_payloads_read": false,
+    "v1_replication_payloads_read": false,
+    "v2_calibration_authorized": false,
+    "v2_primary_evaluation_authorized": false,
+    "v2_replication_authorized": false
+  },
+  "v1_failure_binding": {
+    "failed_PS_v1": 0.948257770161,
+    "failed_actual_decision": "REJECT",
+    "failed_condition_id": "line_identity",
+    "failed_expected_decision": "PRESERVE",
+    "failed_latent_index": 0,
+    "frozen_PS_v1_threshold": 0.956320231636,
+    "matched_decision_count": 11,
+    "outcome_status": "FAIL_CONTROLS",
+    "replication_executed": false,
+    "scale_or_threshold_refit": false,
+    "threshold_excess_over_failed_preserving_score": 0.008062461475,
+    "total_decision_count": 12
+  },
+  "v1_source_bindings": {
+    "analysis_spec": {
+      "analysis_spec_id": "known_geometry_analysis_spec_v1",
+      "canonical_sha256": "db12a10db156d3916a78889a9d6acc76a2491d99102b1b51e6011c3dbbc42772"
+    },
+    "calibration_lock": {
+      "calibration_lock_id": "known_geometry_calibration_lock_v1_21ef4ded8f86b3231e2f",
+      "canonical_sha256": "e102fc874e34e9a521eec7abb2ddf5b58e34d3cceb4c036e203da8e5dd4ff9ff"
+    },
+    "primary_evaluation": {
+      "canonical_sha256": "eb9e4c9ee4bdb5430523495e6b7ec492bb5b8642a507b813da0c7685059e5867",
+      "primary_evaluation_id": "known_geometry_primary_evaluation_v1_ab82d17891ec4a22adae"
+    },
+    "protocol": {
+      "canonical_sha256": "e1bcfbca779a8a6461f2b436e93691a8f9b050526e894b7da33047b3f73e1d70",
+      "protocol_id": "known_geometry_measurement_protocol_v1"
+    }
+  }
+}

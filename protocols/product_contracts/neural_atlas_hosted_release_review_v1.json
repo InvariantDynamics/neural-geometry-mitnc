@@ -1,0 +1,31 @@
+{
+  "authority_state": "VIEW_ONLY",
+  "bundle_contract_ref": "protocols/product_contracts/neural_atlas_bundle_v1.json",
+  "claim_classification": "hosted_and_independent_review_gate_evaluation_not_release_production_or_scientific_evidence",
+  "evidence_class": "NEURAL_ATLAS_HOSTED_RELEASE_GATE_REVIEW",
+  "hosted_release_preregistration_ref": "protocols/product_contracts/neural_atlas_hosted_release_preregistration_v1.json",
+  "package_file_set": [
+    "hosted_release_review.json",
+    "hosted_release_review.md",
+    "hosted_validation_receipt.json",
+    "independent_accessibility_review_receipt.json",
+    "validation.json"
+  ],
+  "production_promotion_authorized": false,
+  "raw_payloads_included": false,
+  "release_authorized": false,
+  "report_schema_version": "sno.neural_atlas_hosted_release_review.v1",
+  "required_gates": [
+    "hosted_environment_validation",
+    "independent_assistive_technology_review",
+    "release_authority"
+  ],
+  "schema_version": "sno.neural_atlas_hosted_release_review_contract.v1",
+  "scientific_claim_ready": false,
+  "status_policy": {
+    "accepted_receipt_status": "PASS",
+    "incomplete_receipt_status": "BLOCKED",
+    "invalid_receipt_status": "FAIL",
+    "rejected_receipt_status": "FAIL"
+  }
+}

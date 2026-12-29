@@ -1,0 +1,152 @@
+{
+  "claim_classification": "stage2g_v3_generator_software_not_measurement_model_topology_OOD_or_scientific_evidence",
+  "evidence_class": "PAYLOAD_FREE_STAGE2G_V3_GENERATOR_SOFTWARE_VALIDATION",
+  "fixture_contract": {
+    "frame_transform_ids": [
+      "identity",
+      "coordinate_permutation",
+      "seeded_gaussian_random_projection",
+      "edge_rewiring",
+      "degree_preserving_rewiring",
+      "collapse_to_point"
+    ],
+    "matched_conditions_remain_with_latent_cluster": true,
+    "missing_point_counts": [
+      0,
+      2,
+      4
+    ],
+    "observation_noise_amplitudes": [
+      0.0,
+      0.0075,
+      0.015,
+      0.03
+    ],
+    "out_of_library_family_id": "stochastic_grid_out_of_recognition_library",
+    "point_count": 16,
+    "recognition_family_ids": [
+      "stochastic_line",
+      "stochastic_cycle",
+      "stochastic_tree"
+    ]
+  },
+  "generator_implementation_id": "known_geometry_stage2g_v3_deterministic_generator_v1",
+  "generator_spec_id": "known_geometry_stage2g_v3_deterministic_generator_spec_v1",
+  "inheritance_contract": {
+    "geometry_semantics_changed": false,
+    "inherited_mechanics": [
+      "family_fixture_geometry",
+      "source_embedding_and_noise",
+      "frame_transforms_and_controls",
+      "distance_and_graph_geodesic_channels",
+      "missingness_masking",
+      "observer_firewall"
+    ],
+    "observer_semantics_changed": false,
+    "v3_changes": [
+      "successor_role_and_seed_reservations",
+      "v3_bundle_and_observer_schema_versions"
+    ]
+  },
+  "limitations": [
+    "sentinel-only deterministic software validation; no reserved support was generated",
+    "v2 fixture inheritance avoids geometry drift but does not establish topology or OOD validity",
+    "no development calibration held-out replication model or scientific result exists"
+  ],
+  "next_gate": {
+    "development_execution_authorized": false,
+    "execution_requires_separate_contract_and_explicit_authorization": true,
+    "held_out_access_authorized": false,
+    "model_inference_authorized": false,
+    "next_authorized_artifact": "payload_free_stage2g_v3_premeasurement_analysis_specification"
+  },
+  "observer_representation_contract": {
+    "allowed_observer_fields": [
+      "schema_version",
+      "point_count",
+      "present_mask",
+      "distance_channel",
+      "topology_channel"
+    ],
+    "family_truth_or_audit_edges_available_to_observer": false,
+    "forbidden_observer_fields": [
+      "audit_target",
+      "control_id",
+      "expected_decision",
+      "expected_topology_class",
+      "family_id",
+      "latent_coordinates",
+      "latent_graph_edges",
+      "observer_graph_edges",
+      "reference_graph_edges",
+      "seeds",
+      "split_role",
+      "truth"
+    ],
+    "observer_frame_schema_version": "sno.known_geometry_stage2g_v3_observer_frame.v1"
+  },
+  "reserved_workload_contract": {
+    "cluster_count_per_family": 16,
+    "no_geometry_case_count_per_role": 576,
+    "nuisance_cell_count": 12,
+    "observer_frame_case_count_per_role": 3456,
+    "out_of_library_case_count_per_role": 192,
+    "role_ids": [
+      "V3_SUCCESSOR_DEVELOPMENT",
+      "V3_METRIC_TRAINING",
+      "V3_CALIBRATION",
+      "V3_PRIMARY_EVALUATION",
+      "V3_REPLICATION"
+    ],
+    "seed_metadata_source": "bound_v3_successor_reservations_only",
+    "total_case_count_per_role": 4224,
+    "total_reserved_case_count": 21120
+  },
+  "runtime_boundary": {
+    "contract_only": true,
+    "future_reserved_generation_requires_separate_guarded_runner": true,
+    "held_out_support_read": false,
+    "metric_values_read": false,
+    "model_inference_used": false,
+    "numeric_parameters_selected": false,
+    "raw_or_per_case_payloads_persisted": false,
+    "reserved_bundle_builder_invoked": false,
+    "reserved_generation_entrypoint_exposed": false,
+    "reserved_seed_values_consumed": false,
+    "reserved_support_generated": false
+  },
+  "schema_version": "sno.known_geometry_stage2g_v3_generator_spec.v1",
+  "scientific_claim_ready": false,
+  "sentinel_software_validation": {
+    "deterministic_failure_count": 0,
+    "missingness_semantic_failure_count": 0,
+    "observer_firewall_failure_count": 0,
+    "raw_sentinel_payloads_persisted": false,
+    "reserved_bundle_builder_invoked": false,
+    "reserved_seed_values_consumed": false,
+    "sentinel_case_count": 264,
+    "sentinel_seed_values": {
+      "latent_generation": 995001,
+      "missingness": 995201,
+      "observation_noise": 995101,
+      "observer_frame_transform": 995301,
+      "topology_control": 995401
+    },
+    "v3_reserved_seed_intersection_count": 0
+  },
+  "upstream_bindings": {
+    "inherited_v2_generator": {
+      "implementation_id": "known_geometry_stage2g_v2_deterministic_generator_v1",
+      "spec_canonical_sha256": "59a45439c80074f49c95f09d988b76a46b12e90040a9044ebf22b0e4cc855dbb",
+      "spec_id": "known_geometry_stage2g_v2_deterministic_generator_spec_v1"
+    },
+    "successor_contract": {
+      "canonical_sha256": "0397b49a2956c74d1e8dc6d4a218772556f5ec6108bff17f5217219dd52482ee",
+      "id": "known_geometry_stage2g_v3_successor_contract_v1"
+    },
+    "v2_redesign": {
+      "canonical_sha256": "70a2e6a193c2d34091c192456eb7ac48de656dbd9b0e241f88f051921e467351",
+      "id": "known_geometry_stage2g_v2_redesign_spec_v1"
+    }
+  }
+}

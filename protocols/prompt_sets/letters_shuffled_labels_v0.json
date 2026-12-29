@@ -1,0 +1,100 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "letters_shuffled_labels_v0",
+  "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+  "concept_family": "letter_interval_order_shuffled_control",
+  "ground_truth_topology": "I_SHUFFLED_CONTROL",
+  "input_distribution": "fixed_public_letter_sequence_prompts_shuffled_line_indices",
+  "default_token_position": "final_token",
+  "control_of": "letters_v0",
+  "control_type": "shuffled_line_index_assignment",
+  "structure": {
+    "type": "line",
+    "line_size": 12,
+    "index_field": "line_index",
+    "label_field": "label",
+    "distance": "line_shortest_path"
+  },
+  "description": "Negative-control prompt set using the letter prompt family with intentionally shuffled line-index assignments. Not a benchmark distribution.",
+  "prompts": [
+    {
+      "prompt_id": "letter_control_001_a_position",
+      "label": "A",
+      "line_index": 0,
+      "text": "The alphabet segment is A B C D E F G H I J K L. A is at position"
+    },
+    {
+      "prompt_id": "letter_control_002_b_position",
+      "label": "B",
+      "line_index": 5,
+      "text": "The alphabet segment is A B C D E F G H I J K L. B is at position"
+    },
+    {
+      "prompt_id": "letter_control_003_c_position",
+      "label": "C",
+      "line_index": 2,
+      "text": "The alphabet segment is A B C D E F G H I J K L. C is at position"
+    },
+    {
+      "prompt_id": "letter_control_004_d_position",
+      "label": "D",
+      "line_index": 9,
+      "text": "The alphabet segment is A B C D E F G H I J K L. D is at position"
+    },
+    {
+      "prompt_id": "letter_control_005_e_position",
+      "label": "E",
+      "line_index": 4,
+      "text": "The alphabet segment is A B C D E F G H I J K L. E is at position"
+    },
+    {
+      "prompt_id": "letter_control_006_f_position",
+      "label": "F",
+      "line_index": 11,
+      "text": "The alphabet segment is A B C D E F G H I J K L. F is at position"
+    },
+    {
+      "prompt_id": "letter_control_007_g_position",
+      "label": "G",
+      "line_index": 1,
+      "text": "The alphabet segment is A B C D E F G H I J K L. G is at position"
+    },
+    {
+      "prompt_id": "letter_control_008_h_position",
+      "label": "H",
+      "line_index": 8,
+      "text": "The alphabet segment is A B C D E F G H I J K L. H is at position"
+    },
+    {
+      "prompt_id": "letter_control_009_i_position",
+      "label": "I",
+      "line_index": 3,
+      "text": "The alphabet segment is A B C D E F G H I J K L. I is at position"
+    },
+    {
+      "prompt_id": "letter_control_010_j_position",
+      "label": "J",
+      "line_index": 10,
+      "text": "The alphabet segment is A B C D E F G H I J K L. J is at position"
+    },
+    {
+      "prompt_id": "letter_control_011_k_position",
+      "label": "K",
+      "line_index": 6,
+      "text": "The alphabet segment is A B C D E F G H I J K L. K is at position"
+    },
+    {
+      "prompt_id": "letter_control_012_l_position",
+      "label": "L",
+      "line_index": 7,
+      "text": "The alphabet segment is A B C D E F G H I J K L. L is at position"
+    }
+  ],
+  "limitations": [
+    "public synthetic fixture for pipeline smoke tests only",
+    "intentionally wrong line-index assignments for negative-control testing",
+    "not balanced for statistical inference",
+    "not a validated concept benchmark",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

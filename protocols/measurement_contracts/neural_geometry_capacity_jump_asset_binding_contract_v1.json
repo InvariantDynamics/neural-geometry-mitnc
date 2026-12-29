@@ -1,0 +1,216 @@
+{
+  "asset_roster_contract": {
+    "model_asset_sha256_values_frozen_in_contract": false,
+    "model_id_revision_or_role_substitution": "forbidden",
+    "model_order": [
+      "pythia410m",
+      "pythia12b"
+    ],
+    "models": {
+      "pythia12b": {
+        "cache_repo_directory": "models--EleutherAI--pythia-12b-deduped",
+        "files": [
+          {
+            "path": "config.json",
+            "role": "model_configuration"
+          },
+          {
+            "path": "pytorch_model.bin.index.json",
+            "role": "selected_model_weight_index"
+          },
+          {
+            "expected_size_bytes": 9811493183,
+            "path": "pytorch_model-00001-of-00003.bin",
+            "role": "selected_model_weight_payload_1_of_3"
+          },
+          {
+            "expected_size_bytes": 9925895489,
+            "path": "pytorch_model-00002-of-00003.bin",
+            "role": "selected_model_weight_payload_2_of_3"
+          },
+          {
+            "expected_size_bytes": 4105939923,
+            "path": "pytorch_model-00003-of-00003.bin",
+            "role": "selected_model_weight_payload_3_of_3"
+          },
+          {
+            "path": "special_tokens_map.json",
+            "role": "tokenizer_special_tokens"
+          },
+          {
+            "path": "tokenizer.json",
+            "role": "tokenizer_definition"
+          },
+          {
+            "path": "tokenizer_config.json",
+            "role": "tokenizer_configuration"
+          }
+        ],
+        "model_id": "EleutherAI/pythia-12b-deduped",
+        "revision": "39c1bd94f9dbe4ebd1d191f364cb33a2e5c47707"
+      },
+      "pythia410m": {
+        "cache_repo_directory": "models--EleutherAI--pythia-410m-deduped",
+        "files": [
+          {
+            "path": "config.json",
+            "role": "model_configuration"
+          },
+          {
+            "expected_size_bytes": 911373632,
+            "path": "model.safetensors",
+            "role": "selected_model_weight_payload_1_of_1"
+          },
+          {
+            "path": "special_tokens_map.json",
+            "role": "tokenizer_special_tokens"
+          },
+          {
+            "path": "tokenizer.json",
+            "role": "tokenizer_definition"
+          },
+          {
+            "path": "tokenizer_config.json",
+            "role": "tokenizer_configuration"
+          }
+        ],
+        "model_id": "EleutherAI/pythia-410m-deduped",
+        "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e"
+      }
+    },
+    "null_or_placeholder_model_asset_hashes_permitted": false,
+    "roster_semantics": "exact_selected_runtime_asset_roster_not_complete_repository_snapshot",
+    "unlisted_snapshot_entries_read_or_attested": false
+  },
+  "byte_attestation_schema": {
+    "asset_hash_value_committed_here": false,
+    "asset_hash_value_source": "future_outside_git_attestation_only",
+    "file_row_required_fields": [
+      "path",
+      "role",
+      "storage",
+      "blob_id",
+      "blob_id_kind",
+      "size_bytes",
+      "sha256",
+      "stable_identity",
+      "stable_identity_while_hashed",
+      "symlink_identity",
+      "symlink_target_text",
+      "symlink_identity_while_hashed",
+      "symlink_target_beneath_model_blobs_directory",
+      "lfs_content_address_matches_stream_sha256"
+    ],
+    "hash_algorithm": "sha256",
+    "model_row_required_fields": [
+      "model_key",
+      "model_id",
+      "revision",
+      "files",
+      "exact_file_count",
+      "roster_sha256"
+    ],
+    "schema_version": "sno.neural_geometry_capacity_jump_synthetic_asset_attestation.v1",
+    "stable_identity_fields": [
+      "device",
+      "inode",
+      "size_bytes",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "stream_chunk_bytes": 1048576,
+    "synthetic_only": true
+  },
+  "claim_classification": "asset_identity_contract_not_cache_read_model_load_inference_or_scientific_evidence",
+  "contract_id": "neural_geometry_capacity_jump_asset_binding_contract_v1",
+  "evidence_class": "PAYLOAD_FREE_PREEXECUTION_MODEL_ASSET_BINDING_CONTRACT",
+  "execution_boundary": {
+    "capacity_one_shot_authorized": false,
+    "contract_authority": false,
+    "contract_only": true,
+    "hardware_memory_read_authorized": false,
+    "metric_execution_authorized": false,
+    "model_inference_authorized": false,
+    "model_load_authorized": false,
+    "network_access_authorized": false,
+    "next_authorized_artifact": "payload_free_governance_wiring_and_synthetic_conformance_only",
+    "payload_generation_authorized": false,
+    "real_model_cache_read_authorized": false,
+    "real_snapshot_byte_attestation_authorized": false,
+    "stage2g_role_reopened": false,
+    "synthetic_fake_snapshot_conformance_authorized": true,
+    "tokenizer_instantiation_authorized": false,
+    "weight_deserialization_authorized": false
+  },
+  "filesystem_integrity_contract": {
+    "blob_id_is_classified": true,
+    "blobs_root_must_be_real_directory": true,
+    "cross_model_blob_root_binding": "forbidden",
+    "file_identity_checked_before_and_after_streaming_hash": true,
+    "git_object_id_is_not_treated_as_content_hash": true,
+    "lfs_blob_id_must_equal_streamed_content_sha256": true,
+    "path_traversal_or_absolute_roster_path": "forbidden",
+    "resolved_target_must_be_beneath_same_model_blobs_root": true,
+    "resolved_target_must_be_regular_file": true,
+    "roster_entry_must_be_symlink": true,
+    "snapshot_root_must_be_real_directory": true,
+    "symlink_identity_and_target_checked_before_and_after_hash": true
+  },
+  "limitations": [
+    "this contract commits no model-asset byte hashes",
+    "synthetic hashes attest only synthetic fake-snapshot bytes outside Git",
+    "passing synthetic conformance does not attest either real model snapshot",
+    "real cache reads require a separate authority-bearing artifact",
+    "asset identity does not establish loadability, inference validity, a pocket, or a capacity-conditioned effect"
+  ],
+  "package_contract": {
+    "attestation_path": "capacity_jump_asset_attestation.json",
+    "exact_file_set": [
+      "capacity_jump_asset_attestation.json",
+      "capacity_jump_asset_attestation_manifest.json"
+    ],
+    "location": "outside_git",
+    "manifest_binds_attestation_sha256_and_size": true,
+    "manifest_path": "capacity_jump_asset_attestation_manifest.json",
+    "manifest_schema_version": "sno.neural_geometry_capacity_jump_synthetic_asset_attestation_manifest.v1",
+    "manifest_written_last": true,
+    "package_symlinks": "forbidden",
+    "prompt_activation_logit_or_metric_payloads_permitted": false,
+    "raw_model_bytes_copied_into_package": false
+  },
+  "schema_version": "sno.neural_geometry_capacity_jump_asset_binding_contract.v1",
+  "scientific_claim_ready": false,
+  "synthetic_conformance_contract": {
+    "fake_snapshot_bytes_only": true,
+    "fixture_marker_content": "SYNTHETIC_CAPACITY_JUMP_ASSET_FIXTURE_V1",
+    "fixture_marker_filename": ".synthetic-capacity-jump-asset-fixture-v1",
+    "fixture_provenance_control": "caller_marker_and_exact_synthetic_layout",
+    "real_cache_exclusion_cryptographically_verifiable": false,
+    "synthetic_attestation_package_build_permitted": true,
+    "synthetic_package_validation_permitted": true,
+    "synthetic_receipt_must_not_claim_real_cache_exclusion": true,
+    "synthetic_receipt_is_asset_or_scientific_evidence": false
+  },
+  "upstream_bindings": {
+    "analysis_runner_contract": {
+      "artifact_id": "neural_geometry_capacity_jump_analysis_runner_contract_v1",
+      "canonical_sha256": "cc2778a61d88bd582c44501d23c45c32d49a347f4ca8cf5913f5e4f531d12d28",
+      "path": "protocols/measurement_contracts/neural_geometry_capacity_jump_analysis_runner_contract_v1.json"
+    },
+    "cell_universe_amendment": {
+      "artifact_id": "neural_geometry_capacity_jump_cell_universe_amendment_v1",
+      "canonical_sha256": "ce267a645fbcfb63da4c4f051240f61d6d8b5ea24678ee5b52a0408e94666c92",
+      "path": "protocols/measurement_contracts/neural_geometry_capacity_jump_cell_universe_amendment_v1.json"
+    },
+    "preregistration": {
+      "artifact_id": "neural_geometry_capacity_jump_410m_12b_v1",
+      "canonical_sha256": "f43ba033668c16c504469ba91993b83333b28349321b50819a7d296bad672931",
+      "path": "protocols/measurement_contracts/neural_geometry_capacity_jump_preregistration_v1.json"
+    },
+    "resource_readiness_amendment": {
+      "artifact_id": "neural_geometry_capacity_jump_resource_readiness_amendment_v1",
+      "canonical_sha256": "525999ee509a0a69a7390b22c51d45ea4d892cf84b40e387552ac5ab791b81ba",
+      "path": "protocols/measurement_contracts/neural_geometry_capacity_jump_resource_readiness_amendment_v1.json"
+    }
+  }
+}

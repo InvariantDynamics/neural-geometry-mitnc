@@ -1,0 +1,132 @@
+{
+  "schema_version": "sno.neural_atlas_view_state.v1",
+  "created_at": "2026-08-04T23:30:00Z",
+  "workspace_ref": {
+    "workspace_id": "neural_atlas_stage2g_v3_failure_review_v1",
+    "workspace_manifest_schema_version": "sno.neural_atlas_workspace_manifest.v1",
+    "workspace_manifest_contract_path": "protocols/product_contracts/neural_atlas_workspace_manifest_v1.json",
+    "workspace_manifest_contract_digest": "31e544a0ef208849374f0329e3ad48577e133cc64a4b4785c3a4a60ed8de79c2",
+    "read_model_digest": "c26b8a1bfe755e8c7c8d9ef991ab058be73ea35878ad952472c73f5a72d017ec"
+  },
+  "selected_instrument": "OVERVIEW",
+  "selected_mark": {
+    "source_binding": {
+      "source_binding_id": "binding_v3_lgd_ordering",
+      "view_id": "overview",
+      "mark_id": "gate_cell_v3_lgd_ordering",
+      "display_field": "LGD_v1",
+      "source_artifact_id": "stage2g_v3_failure_review_payload_v1",
+      "source_artifact_digest": "7513ea87907410cfd83103f656cb512c4f946bd151800ff7dbb2a14eb9654fd2",
+      "source_schema_version": "sno.known_geometry_stage2g_v3_failure_review.v1",
+      "source_json_pointer": "/LGD_failure_adjudication/recorded_check_margin",
+      "observer_frame_id": "stage2g_v3_development_check_aggregate_frame_v1",
+      "split_role": "DEVELOPMENT",
+      "evidence_class": "STAGE2G_V3_AGGREGATE_ONLY_DEVELOPMENT_FAILURE_REVIEW",
+      "claim_classification": "development_failure_review_not_calibration_heldout_model_or_scientific_evidence"
+    },
+    "display_label": "LGD v1 matched ordering margin",
+    "rendered_value": "Reported minimum check margin -0.084105444818; high-noise collapse-control inversion confirmed."
+  },
+  "filters": {
+    "gate_outcome": "PASS"
+  },
+  "sort": {
+    "field": "PROTOCOL_ORDER",
+    "direction": "ASC"
+  },
+  "visibility_summary": {
+    "total_gate_count": 8,
+    "visible_gate_count": 3,
+    "hidden_gate_count": 5,
+    "visible_gate_ids": [
+      "v3_runner_completion",
+      "v3_ps_ordering",
+      "v3_pse_ordering"
+    ],
+    "hidden_failure_count": 2,
+    "hidden_missing_count": 0
+  },
+  "visible_source_bindings": [
+    {
+      "source_binding_id": "binding_v3_runner_completion",
+      "view_id": "overview",
+      "mark_id": "gate_cell_v3_runner_completion",
+      "display_field": "operational_completion",
+      "source_artifact_id": "stage2g_v3_failure_review_payload_v1",
+      "source_artifact_digest": "7513ea87907410cfd83103f656cb512c4f946bd151800ff7dbb2a14eb9654fd2",
+      "source_schema_version": "sno.known_geometry_stage2g_v3_failure_review.v1",
+      "source_json_pointer": "/operational_adjudication/v3_runner_completed_check_aggregation",
+      "observer_frame_id": "stage2g_v3_development_check_aggregate_frame_v1",
+      "split_role": "DEVELOPMENT",
+      "evidence_class": "STAGE2G_V3_AGGREGATE_ONLY_DEVELOPMENT_FAILURE_REVIEW",
+      "claim_classification": "development_failure_review_not_calibration_heldout_model_or_scientific_evidence"
+    },
+    {
+      "source_binding_id": "binding_v3_ps_ordering",
+      "view_id": "overview",
+      "mark_id": "gate_cell_v3_ps_ordering",
+      "display_field": "PS_v1",
+      "source_artifact_id": "stage2g_v3_failure_review_payload_v1",
+      "source_artifact_digest": "7513ea87907410cfd83103f656cb512c4f946bd151800ff7dbb2a14eb9654fd2",
+      "source_schema_version": "sno.known_geometry_stage2g_v3_failure_review.v1",
+      "source_json_pointer": "/observed_failure/check_minimum_matched_PS_v1_margin",
+      "observer_frame_id": "stage2g_v3_development_check_aggregate_frame_v1",
+      "split_role": "DEVELOPMENT",
+      "evidence_class": "STAGE2G_V3_AGGREGATE_ONLY_DEVELOPMENT_FAILURE_REVIEW",
+      "claim_classification": "development_failure_review_not_calibration_heldout_model_or_scientific_evidence"
+    },
+    {
+      "source_binding_id": "binding_v3_pse_ordering",
+      "view_id": "overview",
+      "mark_id": "gate_cell_v3_pse_ordering",
+      "display_field": "PSE_v1",
+      "source_artifact_id": "stage2g_v3_failure_review_payload_v1",
+      "source_artifact_digest": "7513ea87907410cfd83103f656cb512c4f946bd151800ff7dbb2a14eb9654fd2",
+      "source_schema_version": "sno.known_geometry_stage2g_v3_failure_review.v1",
+      "source_json_pointer": "/observed_failure/check_minimum_matched_PSE_v1_margin",
+      "observer_frame_id": "stage2g_v3_development_check_aggregate_frame_v1",
+      "split_role": "DEVELOPMENT",
+      "evidence_class": "STAGE2G_V3_AGGREGATE_ONLY_DEVELOPMENT_FAILURE_REVIEW",
+      "claim_classification": "development_failure_review_not_calibration_heldout_model_or_scientific_evidence"
+    }
+  ],
+  "observer_frames": [
+    {
+      "canonical_sha256": "631ce1cc4b3352412e9a24ba4741ca4d7389635fe67fce5a8bd1f3749b80280e",
+      "distribution": "V3_SUCCESSOR_DEVELOPMENT_CHECK",
+      "intervention_family": "analysis_only_no_intervention",
+      "layer_or_state": "synthetic_chart_aggregate",
+      "metric": "PS_v1_PSE_v1_LGD_v1_topology_OOD",
+      "observer_frame_id": "stage2g_v3_development_check_aggregate_frame_v1",
+      "projection": "declared_preserving_and_destructive_frame_set",
+      "sampling_or_density": "matched_family_cluster_noise_missingness_strata",
+      "system": "synthetic_known_geometry_stage2g_v3",
+      "token_or_time": "not_applicable"
+    }
+  ],
+  "reviewer_annotations": [
+    {
+      "annotation_id": "reviewer_annotation_c4ee0a4a05c42371b53e",
+      "body": "Independent review note; not source evidence.",
+      "created_at": "2026-08-04T23:30:00Z",
+      "classification": "REVIEWER_ANNOTATION_NOT_SOURCE_EVIDENCE"
+    }
+  ],
+  "export_formats": [
+    "JSON",
+    "HTML",
+    "MARKDOWN"
+  ],
+  "evidence_class": "NEURAL_ATLAS_METADATA_ONLY_VIEW_STATE",
+  "claim_classification": "view_state_not_measurement_model_or_scientific_evidence",
+  "scientific_claim_ready": false,
+  "authority_state": "VIEW_ONLY",
+  "raw_payloads_included": false,
+  "research_recomputation_performed": false,
+  "limitations": [
+    "This export records a metadata-only reviewer view, not raw source payloads.",
+    "Reviewer annotations are commentary and are not source evidence.",
+    "This export does not establish a measurement, model result, or scientific claim."
+  ],
+  "view_state_id": "neural_atlas_view_state_1fc0b7f84e8e83065a61d67c"
+}

@@ -1,0 +1,38 @@
+{
+  "assignment_schema_version": "sno.neural_atlas_independent_review_assignment.v1",
+  "authority_state": "VIEW_ONLY",
+  "claim_classification": "reviewer_assignment_and_bounded_access_preflight_not_access_grant_accessibility_release_production_or_scientific_evidence",
+  "evidence_class": "NEURAL_ATLAS_INDEPENDENT_REVIEW_ACCESS_PREFLIGHT",
+  "handoff_contract_ref": "protocols/product_contracts/neural_atlas_independent_accessibility_handoff_v1.json",
+  "max_access_duration_hours": 72,
+  "package_file_set": [
+    "independent_review_handoff.json",
+    "reviewer_assignment.json",
+    "bounded_access_preflight.json",
+    "operator_runbook.md",
+    "validation.json"
+  ],
+  "production_access_allowed": false,
+  "production_promotion_authorized": false,
+  "release_authorized": false,
+  "report_schema_version": "sno.neural_atlas_independent_review_access_preflight.v1",
+  "required_access_acknowledgements": [
+    "least_privilege_exact_preview_scope",
+    "credential_nonsharing",
+    "automatic_or_manual_revocation_at_expiry",
+    "no_production_access"
+  ],
+  "required_http_methods": [
+    "GET",
+    "HEAD"
+  ],
+  "required_independence_prechecks": [
+    "reviewer_did_not_author_the_neural_atlas_bundle",
+    "reviewer_did_not_implement_the_hosted_release_package",
+    "reviewer_conflicts_disclosed"
+  ],
+  "review_access_granted": false,
+  "schema_version": "sno.neural_atlas_independent_review_access_contract.v1",
+  "scientific_claim_ready": false,
+  "wildcard_scope_allowed": false
+}

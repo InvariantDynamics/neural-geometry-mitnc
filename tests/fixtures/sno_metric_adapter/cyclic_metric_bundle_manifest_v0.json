@@ -1,0 +1,31 @@
+{
+  "schema_version": "sno.metric_bundle_manifest.v0",
+  "manifest_id": "metric_bundle_manifest_fixture_v0",
+  "benchmark_id": "cyclic_fixture_v0",
+  "evidence_class": "BENCHMARK_METRIC_BUNDLE_MANIFEST_CONTRACT",
+  "claim_classification": "metric_bundle_manifest_contract_only_not_benchmark_evidence",
+  "model_ref": {
+    "model_key": "fixture-model",
+    "model_id": "fixture/model",
+    "model_revision": "fixture-revision"
+  },
+  "frame_policy": {
+    "layer_indices": [1, 2],
+    "token_position": "final_token",
+    "distance_metrics": ["cosine_distance", "euclidean_distance"],
+    "aggregation": "mean_final_token_state"
+  },
+  "metric_families": [
+    "projection_shadow",
+    "structural_observability",
+    "local_geometry_distortion",
+    "observer_metric_error"
+  ],
+  "artifact_uri": "lab://neural-geometry-lab/artifacts/fixture/metric_bundle_summary.json",
+  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "storage_class": "metadata_only_fixture",
+  "limitations": [
+    "metadata-only fixture manifest; not benchmark evidence",
+    "declares external artifact identity without storing raw metric arrays, prompts, activations, logits, or model outputs"
+  ]
+}

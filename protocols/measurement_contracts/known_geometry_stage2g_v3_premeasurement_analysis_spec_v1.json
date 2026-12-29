@@ -1,0 +1,277 @@
+{
+  "OOD_contract": {
+    "all_observer_feature_ids": [
+      "distance_q10",
+      "distance_q25",
+      "distance_q50",
+      "distance_q75",
+      "distance_q90",
+      "graph_edge_density",
+      "graph_max_degree_fraction",
+      "present_fraction",
+      "triangle_slack_q10",
+      "triangle_slack_q25",
+      "triangle_slack_q50",
+      "triangle_slack_q75",
+      "triangle_slack_q90"
+    ],
+    "audit_edges_available_to_decision": false,
+    "broader_open_set_claim": "forbidden",
+    "calibration_role": "V3_CALIBRATION",
+    "claim_scope": "declared_grid_out_of_library_only",
+    "common_feature_space_required_across_candidates": true,
+    "eligible_feature_ids": [
+      "distance_q10",
+      "distance_q25",
+      "distance_q75",
+      "distance_q90",
+      "present_fraction",
+      "triangle_slack_q25",
+      "triangle_slack_q50",
+      "triangle_slack_q75",
+      "triangle_slack_q90"
+    ],
+    "excluded_feature_ids": [
+      "distance_q50",
+      "graph_edge_density",
+      "graph_max_degree_fraction",
+      "triangle_slack_q10"
+    ],
+    "family_id_available_to_decision": false,
+    "features_are_observer_computable": true,
+    "fit_role": "V3_METRIC_TRAINING",
+    "method_id": "observer_feature_split_conformal_v2_frozen_common_features",
+    "topology_and_edge_endpoints_unchanged": true
+  },
+  "aggregate_output_contract": {
+    "aggregate_counts_extrema_and_rates_only": true,
+    "failure_package_uses_same_schema": true,
+    "primary_and_replication_documents": "separate",
+    "raw_or_per_case_records": "forbidden",
+    "required_strata": [
+      "family_id",
+      "frame_transform_id",
+      "observation_noise_amplitude",
+      "missing_point_count"
+    ],
+    "research_recomputation_in_UI": "forbidden"
+  },
+  "analysis_population": {
+    "candidate_selection_role": "V3_SUCCESSOR_DEVELOPMENT",
+    "conformal_calibration_role": "V3_CALIBRATION",
+    "cross_role_pooling": "forbidden",
+    "family_id_is_stratification_metadata_not_observer_input": true,
+    "held_out_roles": [
+      "V3_PRIMARY_EVALUATION",
+      "V3_REPLICATION"
+    ],
+    "numeric_fit_role": "V3_METRIC_TRAINING",
+    "role_order": [
+      "V3_SUCCESSOR_DEVELOPMENT",
+      "V3_METRIC_TRAINING",
+      "V3_CALIBRATION",
+      "V3_PRIMARY_EVALUATION",
+      "V3_REPLICATION"
+    ],
+    "role_reuse": "forbidden"
+  },
+  "analysis_spec_id": "known_geometry_stage2g_v3_premeasurement_analysis_spec_v1",
+  "calibration_contract": {
+    "OOD_alpha": 0.05,
+    "OOD_method": "observer_feature_split_conformal_v2_frozen_common_features",
+    "OOD_nonconformity": "minimum_robust_normalized_distance_to_recognition_support_over_frozen_eligible_features",
+    "OOD_quantile_rule": "ceil_n_plus_1_times_one_minus_alpha_capped_at_n",
+    "all_gate_conditions_required": true,
+    "family_id_router": "negative_baseline_without_OOD_gate_authority",
+    "numeric_cutoff_selected_in_this_spec": false,
+    "retry_or_refit": "forbidden",
+    "support_role": "V3_CALIBRATION"
+  },
+  "claim_classification": "stage2g_v3_analysis_software_not_development_calibration_heldout_model_OOD_or_scientific_evidence",
+  "development_candidate_contract": {
+    "all_gate_conditions_required": true,
+    "held_out_feedback": "forbidden",
+    "no_passing_candidate": "stop_and_preserve_failure",
+    "numeric_candidate_selected_in_this_spec": false,
+    "objective_order": [
+      "maximize_minimum_matched_distance_ordering_margin",
+      "maximize_minimum_zero_missing_topology_class_accuracy",
+      "maximize_minimum_zero_missing_edge_fidelity",
+      "maximize_declared_grid_OOD_coverage_at_frozen_error_control",
+      "choose_lowest_topology_tolerance_multiplier"
+    ],
+    "support_role": "V3_SUCCESSOR_DEVELOPMENT",
+    "topology_adapter_id": "scale_invariant_metric_decomposition_v1",
+    "topology_tolerance_multiplier_candidates": [
+      0.0,
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.04
+    ],
+    "v1_or_v2_metric_parameter_feedback": "forbidden"
+  },
+  "evidence_class": "PREMEASUREMENT_STAGE2G_V3_ANALYSIS_SPECIFICATION",
+  "failure_policy": {
+    "failed_outputs_preserved": true,
+    "failed_role_retry": "forbidden",
+    "gate_weakening_after_failure": "forbidden",
+    "no_pooling_across_roles": true,
+    "outside_git_artifact_packages": true,
+    "primary_requires_passing_metric_training_and_calibration_locks": true,
+    "replication_requires_independent_passing_primary": true
+  },
+  "inherited_endpoint_contract": {
+    "audit_edges_used_after_reconstruction_for_scoring_only": true,
+    "distance_decision_rule_id": "matched_within_cluster_ordering_margin_v1",
+    "distance_metric_ids": [
+      "PS_v1",
+      "PSE_v1",
+      "LGD_v1"
+    ],
+    "positive_missing_topology_decision": "ABSTAIN_TOPOLOGY_PARTIAL_OBSERVATION",
+    "topology_adapter_rule": "scale_normalized_metric_decomposition",
+    "topology_classes": [
+      "path_graph",
+      "cycle_graph",
+      "nonpath_tree"
+    ],
+    "v2_endpoint_semantics_changed": false
+  },
+  "limitations": [
+    "premeasurement software contract only; no reserved support or metric value was read",
+    "nonreserved full-grid checks establish deterministic software semantics but not OOD validity",
+    "passing validation authorizes no development held-out replication or model execution"
+  ],
+  "metric_training_contract": {
+    "LGD_v1_radius_estimator": "type_7_quantile_of_positive_identity_reference_distances",
+    "LGD_v1_radius_quantile_probability": 0.25,
+    "OOD_feature_normalization": "featurewise_median_and_positive_MAD",
+    "OOD_numeric_epsilon_or_floor": "forbidden",
+    "OOD_post_support_feature_exclusion": "forbidden",
+    "OOD_zero_MAD_action": "fail_closed",
+    "PS_v1_scale_estimator": "formal_calibration_scale_v1_least_squares_through_origin",
+    "global_PS_v1_threshold_fit": "forbidden",
+    "numeric_values_present_in_this_spec": false,
+    "post_fit_refit": "forbidden",
+    "support_role": "V3_METRIC_TRAINING"
+  },
+  "next_gate": {
+    "development_execution_requires_separate_explicit_authorization": true,
+    "held_out_access_remains_blocked": true,
+    "model_inference_remains_blocked": true,
+    "next_authorized_artifact": "payload_free_stage2g_v3_development_plan_and_guarded_runner"
+  },
+  "runtime_boundary": {
+    "calibration_executed": false,
+    "contract_only": true,
+    "development_executed": false,
+    "execution_authorized": false,
+    "metric_values_read": false,
+    "model_inference_used": false,
+    "numeric_parameters_selected": false,
+    "primary_executed": false,
+    "replication_executed": false,
+    "reserved_support_generated": false,
+    "reserved_support_read": false
+  },
+  "schema_version": "sno.known_geometry_stage2g_v3_premeasurement_analysis_spec.v1",
+  "scientific_claim_ready": false,
+  "sentinel_software_validation": {
+    "all_candidates_fit_and_score": true,
+    "calibration_cutoff_selected": false,
+    "candidate_count": 6,
+    "candidate_receipts": [
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.0
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.005
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.01
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.02
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.03
+      },
+      {
+        "eligible_feature_count": 9,
+        "maximum_out_of_library_nonconformity": 104.32852395206,
+        "minimum_eligible_feature_MAD": 0.004794548093,
+        "minimum_out_of_library_nonconformity": 31.461561457564,
+        "out_of_library_scoring_completed": true,
+        "reference_fit_completed": true,
+        "topology_tolerance_multiplier": 0.04
+      }
+    ],
+    "clean_topology_class_check_count": 3,
+    "clean_topology_class_failure_count": 0,
+    "eligible_feature_ids": [
+      "distance_q10",
+      "distance_q25",
+      "distance_q75",
+      "distance_q90",
+      "present_fraction",
+      "triangle_slack_q25",
+      "triangle_slack_q50",
+      "triangle_slack_q75",
+      "triangle_slack_q90"
+    ],
+    "model_inference_used": false,
+    "out_of_library_count_per_candidate": 12,
+    "partial_topology_abstention_check_count": 3,
+    "partial_topology_abstention_failure_count": 0,
+    "raw_or_per_case_payloads_persisted": false,
+    "reference_support_count_per_candidate": 252,
+    "reserved_support_generated": false,
+    "reserved_support_read": false
+  },
+  "upstream_bindings": {
+    "inherited_v2_analysis": {
+      "canonical_sha256": "d0c103d235d28f68013e221c24e202da83301e13474f3c7355459915a5e5ee70",
+      "id": "known_geometry_stage2g_v2_premeasurement_analysis_spec_v1"
+    },
+    "successor_contract": {
+      "canonical_sha256": "0397b49a2956c74d1e8dc6d4a218772556f5ec6108bff17f5217219dd52482ee",
+      "id": "known_geometry_stage2g_v3_successor_contract_v1"
+    },
+    "v3_generator": {
+      "canonical_sha256": "7f1c939f2cd9308f35c0086740027cd0dc10d743a8614ac147bd454e7e15492e",
+      "id": "known_geometry_stage2g_v3_deterministic_generator_spec_v1"
+    }
+  }
+}

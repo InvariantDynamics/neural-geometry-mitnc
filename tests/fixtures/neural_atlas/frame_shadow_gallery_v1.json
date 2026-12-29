@@ -1,0 +1,291 @@
+{
+  "comparisons": [
+    {
+      "compatibility": "COMPATIBLE",
+      "comparison_id": "identity_vs_collapse",
+      "frame_a_id": "frame_identity_preserving",
+      "frame_b_id": "frame_rank_collapse",
+      "incompatibility_reasons": []
+    },
+    {
+      "compatibility": "INCOMPATIBLE_UNITS",
+      "comparison_id": "identity_vs_angular_control",
+      "frame_a_id": "frame_identity_preserving",
+      "frame_b_id": "frame_angular_control",
+      "incompatibility_reasons": [
+        "Metric units differ: normalized_unitless versus radians. Numeric deltas are disabled."
+      ]
+    },
+    {
+      "compatibility": "INCOMPATIBLE_UNITS",
+      "comparison_id": "collapse_vs_angular_control",
+      "frame_a_id": "frame_rank_collapse",
+      "frame_b_id": "frame_angular_control",
+      "incompatibility_reasons": [
+        "Metric units differ: normalized_unitless versus radians. Numeric deltas are disabled."
+      ]
+    }
+  ],
+  "created_at": "2026-08-07T17:15:00Z",
+  "default_comparison_id": "identity_vs_collapse",
+  "evidence_class": "NEURAL_ATLAS_FRAME_SHADOW_UI_FIXTURE",
+  "fixture_id": "neural_atlas_frame_shadow_gallery_fixture_v1",
+  "frames": [
+    {
+      "label": "Identity preserving frame",
+      "metric_set": "PS_v1_PSE_v1_LGD_v1_topology_coverage_stability",
+      "observer_frame_id": "frame_identity_preserving",
+      "projection": "identity_projection",
+      "role": "PRESERVING",
+      "unit_contract": "normalized_unitless"
+    },
+    {
+      "label": "Rank-collapse projection",
+      "metric_set": "PS_v1_PSE_v1_LGD_v1_topology_coverage_stability",
+      "observer_frame_id": "frame_rank_collapse",
+      "projection": "deterministic_rank_collapse_projection",
+      "role": "DESTRUCTIVE",
+      "unit_contract": "normalized_unitless"
+    },
+    {
+      "label": "Angular control frame",
+      "metric_set": "angular_distance_coverage_stability",
+      "observer_frame_id": "frame_angular_control",
+      "projection": "angular_control_projection",
+      "role": "CONTROL",
+      "unit_contract": "radians"
+    }
+  ],
+  "limitations": [
+    "Deterministic interface fixture only; values are not research measurements.",
+    "Numeric deltas remain disabled even for compatible frames.",
+    "Local-order and topology decisions are rendered in separate lanes.",
+    "Primary and replication evidence are not present or pooled."
+  ],
+  "metric_rows": [
+    {
+      "endpoint_family": "DISTANCE",
+      "endpoint_id": "PS_v1",
+      "family_id": "synthetic_cycle",
+      "frames": {
+        "frame_angular_control": {
+          "axis_max": 3.1416,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_VALID",
+          "gate_outcome": "PASS",
+          "interval_level": 0.95,
+          "interval_lower": 0.68,
+          "interval_upper": 0.84,
+          "unit": "radians",
+          "value": 0.76
+        },
+        "frame_identity_preserving": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_VALID",
+          "gate_outcome": "PASS",
+          "interval_level": 0.95,
+          "interval_lower": 0.88,
+          "interval_upper": 0.96,
+          "unit": "normalized_unitless",
+          "value": 0.92
+        },
+        "frame_rank_collapse": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_FAILED",
+          "gate_outcome": "FAIL",
+          "interval_level": 0.95,
+          "interval_lower": 0.34,
+          "interval_upper": 0.49,
+          "unit": "normalized_unitless",
+          "value": 0.41
+        }
+      }
+    },
+    {
+      "endpoint_family": "DISTANCE",
+      "endpoint_id": "PSE_v1",
+      "family_id": "synthetic_cycle",
+      "frames": {
+        "frame_angular_control": {
+          "axis_max": 3.1416,
+          "axis_min": 0.0,
+          "cell_state": "NOT_APPLICABLE",
+          "gate_outcome": "NOT_RUN",
+          "interval_level": null,
+          "interval_lower": null,
+          "interval_upper": null,
+          "unit": "radians",
+          "value": null
+        },
+        "frame_identity_preserving": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_VALID",
+          "gate_outcome": "PASS",
+          "interval_level": 0.95,
+          "interval_lower": 0.04,
+          "interval_upper": 0.12,
+          "unit": "normalized_unitless",
+          "value": 0.08
+        },
+        "frame_rank_collapse": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_FAILED",
+          "gate_outcome": "FAIL",
+          "interval_level": 0.95,
+          "interval_lower": 0.51,
+          "interval_upper": 0.67,
+          "unit": "normalized_unitless",
+          "value": 0.59
+        }
+      }
+    },
+    {
+      "endpoint_family": "LOCAL_ORDER",
+      "endpoint_id": "LGD_v1",
+      "family_id": "synthetic_cycle",
+      "frames": {
+        "frame_angular_control": {
+          "axis_max": 3.1416,
+          "axis_min": 0.0,
+          "cell_state": "ABSTAIN",
+          "gate_outcome": "ABSTAIN",
+          "interval_level": null,
+          "interval_lower": null,
+          "interval_upper": null,
+          "unit": "radians",
+          "value": null
+        },
+        "frame_identity_preserving": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_VALID",
+          "gate_outcome": "PASS",
+          "interval_level": 0.95,
+          "interval_lower": 0.02,
+          "interval_upper": 0.09,
+          "unit": "normalized_unitless",
+          "value": 0.05
+        },
+        "frame_rank_collapse": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_FAILED",
+          "gate_outcome": "FAIL",
+          "interval_level": 0.95,
+          "interval_lower": 0.58,
+          "interval_upper": 0.73,
+          "unit": "normalized_unitless",
+          "value": 0.66
+        }
+      }
+    },
+    {
+      "endpoint_family": "COVERAGE",
+      "endpoint_id": "coverage",
+      "family_id": "synthetic_cycle",
+      "frames": {
+        "frame_angular_control": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MISSING",
+          "gate_outcome": "MISSING",
+          "interval_level": null,
+          "interval_lower": null,
+          "interval_upper": null,
+          "unit": "fraction",
+          "value": null
+        },
+        "frame_identity_preserving": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_VALID",
+          "gate_outcome": "PASS",
+          "interval_level": 0.95,
+          "interval_lower": 0.96,
+          "interval_upper": 1.0,
+          "unit": "fraction",
+          "value": 0.98
+        },
+        "frame_rank_collapse": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_VALID",
+          "gate_outcome": "PASS",
+          "interval_level": 0.95,
+          "interval_lower": 0.96,
+          "interval_upper": 1.0,
+          "unit": "fraction",
+          "value": 0.98
+        }
+      }
+    },
+    {
+      "endpoint_family": "STABILITY",
+      "endpoint_id": "stability",
+      "family_id": "synthetic_cycle",
+      "frames": {
+        "frame_angular_control": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "BLOCKED",
+          "gate_outcome": "BLOCKED",
+          "interval_level": null,
+          "interval_lower": null,
+          "interval_upper": null,
+          "unit": "fraction",
+          "value": null
+        },
+        "frame_identity_preserving": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_VALID",
+          "gate_outcome": "PASS",
+          "interval_level": 0.95,
+          "interval_lower": 0.9,
+          "interval_upper": 0.97,
+          "unit": "fraction",
+          "value": 0.94
+        },
+        "frame_rank_collapse": {
+          "axis_max": 1.0,
+          "axis_min": 0.0,
+          "cell_state": "MEASURED_FAILED",
+          "gate_outcome": "FAIL",
+          "interval_level": 0.95,
+          "interval_lower": 0.38,
+          "interval_upper": 0.55,
+          "unit": "fraction",
+          "value": 0.46
+        }
+      }
+    }
+  ],
+  "schema_version": "sno.neural_atlas_frame_shadow_gallery_fixture.v1",
+  "subject_id": "synthetic_frame_shadow_ui_subject_v1",
+  "topology_rows": [
+    {
+      "family_id": "synthetic_cycle",
+      "frames": {
+        "frame_angular_control": {
+          "cell_state": "NOT_APPLICABLE",
+          "decision": "NOT_APPLICABLE",
+          "gate_outcome": "NOT_RUN"
+        },
+        "frame_identity_preserving": {
+          "cell_state": "MEASURED_VALID",
+          "decision": "TOPOLOGY_PRESERVED",
+          "gate_outcome": "PASS"
+        },
+        "frame_rank_collapse": {
+          "cell_state": "MEASURED_FAILED",
+          "decision": "TOPOLOGY_REJECTED",
+          "gate_outcome": "FAIL"
+        }
+      }
+    }
+  ]
+}

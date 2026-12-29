@@ -1,0 +1,109 @@
+{
+  "animation_policy": {
+    "cosmetic_only": true,
+    "encodes_measurement": false,
+    "prefers_reduced_motion_required": true
+  },
+  "allowed_cell_states": [
+    "MEASURED_VALID",
+    "MEASURED_FAILED",
+    "ABSTAIN",
+    "MISSING",
+    "INVALID",
+    "NOT_APPLICABLE",
+    "BLOCKED"
+  ],
+  "connector_policy": {
+    "cross_frame_delta_claimed": false,
+    "meaning": "ENDPOINT_IDENTITY_ONLY",
+    "winner_or_ranking_claimed": false
+  },
+  "coordinate_policy": {
+    "cross_frame_distance_claimed": false,
+    "nonmeasured_value_imputed": false,
+    "persisted_as_research_evidence": false,
+    "plane_a_x_range": [
+      125,
+      475
+    ],
+    "plane_b_x_range": [
+      725,
+      1075
+    ],
+    "shared_axis_assumed": false,
+    "source": "cell_value_normalized_within_declared_cell_axis",
+    "y_start": 155,
+    "y_step": 82
+  },
+  "limitations": [
+    "Each measured mark is positioned only within its own declared cell axis.",
+    "Cross-plane connectors identify the same endpoint and do not encode a numeric delta.",
+    "Nonmeasured cells remain explicit and receive no imputed numeric position.",
+    "Presentation coordinates and cosmetic motion are not latent geometry or scientific evidence."
+  ],
+  "raw_payloads_rendered": false,
+  "required_connector_fields": [
+    "connector_id",
+    "endpoint_id",
+    "mark_a_id",
+    "mark_b_id",
+    "meaning",
+    "numeric_delta_computed"
+  ],
+  "required_mark_fields": [
+    "mark_id",
+    "cell_id",
+    "source_binding_id",
+    "observer_frame_id",
+    "endpoint_id",
+    "endpoint_family",
+    "cell_state",
+    "gate_outcome",
+    "x",
+    "y",
+    "numeric_position_rendered"
+  ],
+  "required_plane_fields": [
+    "plane_id",
+    "side",
+    "observer_frame_id",
+    "label",
+    "role",
+    "unit_contract",
+    "frame_canonical_sha256"
+  ],
+  "required_scene_fields": [
+    "schema_version",
+    "scene_id",
+    "workspace_id",
+    "comparison_id",
+    "compatibility",
+    "source_read_model_canonical_sha256",
+    "contract_canonical_sha256",
+    "frame_planes",
+    "marks",
+    "connectors",
+    "visual_role",
+    "evidence_class",
+    "claim_classification",
+    "raw_payloads_rendered",
+    "research_recomputation_performed",
+    "scientific_claim_ready",
+    "ui_authority",
+    "limitations"
+  ],
+  "research_recomputation_performed": false,
+  "scene_claim_classification": "frame_parallax_scene_not_measurement_model_or_scientific_evidence",
+  "scene_evidence_class": "NEURAL_ATLAS_METADATA_ONLY_FRAME_PARALLAX_SCENE",
+  "scene_schema_version": "sno.neural_atlas_frame_parallax_scene.v1",
+  "schema_version": "sno.neural_atlas_frame_parallax_contract.v1",
+  "scientific_claim_ready": false,
+  "ui_authority": {
+    "metric_recomputation_authorized": false,
+    "model_execution_authorized": false,
+    "numeric_delta_authorized": false,
+    "research_execution_authorized": false,
+    "winner_selection_authorized": false
+  },
+  "visual_role": "OBSERVER_RELATIVE_PRESENTATION"
+}

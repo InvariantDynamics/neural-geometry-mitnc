@@ -1,0 +1,165 @@
+{
+  "schema_version": "sno.model_registry.v0",
+  "registry_id": "small_causal_lms_v0",
+  "evidence_class": "local_smoke_validation_contract",
+  "models": [
+    {
+      "model_key": "gpt2",
+      "model_id": "openai-community/gpt2",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "family": "gpt2",
+      "hidden_state_tensor_count": 13,
+      "default_layer_indices": [0, 6, 12],
+      "role": "small_public_smoke_baseline",
+      "execution_tier": "small_smoke"
+    },
+    {
+      "model_key": "distilgpt2",
+      "model_id": "distilbert/distilgpt2",
+      "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+      "family": "gpt2",
+      "hidden_state_tensor_count": 7,
+      "default_layer_indices": [0, 3, 6],
+      "role": "small_public_smoke_baseline",
+      "execution_tier": "small_smoke"
+    },
+    {
+      "model_key": "pythia70m",
+      "model_id": "EleutherAI/pythia-70m-deduped",
+      "revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c",
+      "family": "gpt_neox",
+      "hidden_state_tensor_count": 7,
+      "default_layer_indices": [0, 3, 6],
+      "role": "small_public_architecture_portability_baseline",
+      "execution_tier": "architecture_portability_smoke"
+    },
+    {
+      "model_key": "pythia160m",
+      "model_id": "EleutherAI/pythia-160m-deduped",
+      "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+      "family": "gpt_neox",
+      "hidden_state_tensor_count": 13,
+      "default_layer_indices": [6, 12],
+      "role": "small_public_architecture_portability_baseline",
+      "execution_tier": "architecture_portability_smoke"
+    },
+    {
+      "model_key": "pythia410m",
+      "model_id": "EleutherAI/pythia-410m-deduped",
+      "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+      "family": "gpt_neox",
+      "hidden_state_tensor_count": 25,
+      "default_layer_indices": [12, 24],
+      "role": "small_public_architecture_portability_baseline",
+      "execution_tier": "architecture_portability_smoke"
+    },
+    {
+      "model_key": "pythia1b",
+      "model_id": "EleutherAI/pythia-1b-deduped",
+      "revision": "7199d8fc61a6d565cd1f3c62bf11525b563e13b2",
+      "family": "gpt_neox",
+      "hidden_state_tensor_count": 17,
+      "default_layer_indices": [8, 16],
+      "role": "pythia_family_scale_candidate",
+      "execution_tier": "pythia_scale_candidate",
+      "runtime_notes": [
+        "Scale-up candidate; run only after model-ladder preflight confirms local cache and outside-Git output paths.",
+        "Default layer policy uses midpoint and final hidden-state tensors for continuity with Pythia 410M."
+      ]
+    },
+    {
+      "model_key": "pythia1_4b",
+      "model_id": "EleutherAI/pythia-1.4b-deduped",
+      "revision": "554d9c1bae3877f740aece41feb90f912cf9fedc",
+      "family": "gpt_neox",
+      "hidden_state_tensor_count": 25,
+      "default_layer_indices": [12, 24],
+      "role": "pythia_family_scale_candidate",
+      "execution_tier": "pythia_scale_candidate",
+      "runtime_notes": [
+        "Scale-up candidate; run only after model-ladder preflight confirms local cache and outside-Git output paths.",
+        "Same hidden-state tensor count and default layer policy as Pythia 410M."
+      ]
+    },
+    {
+      "model_key": "pythia2_8b",
+      "model_id": "EleutherAI/pythia-2.8b-deduped",
+      "revision": "7d977fed8c4ce9649816af8cd5fe36a639cbe5b2",
+      "family": "gpt_neox",
+      "hidden_state_tensor_count": 33,
+      "default_layer_indices": [16, 32],
+      "role": "pythia_family_scale_candidate",
+      "execution_tier": "pythia_scale_candidate",
+      "runtime_notes": [
+        "Scale-up candidate; run only after model-ladder preflight confirms local cache and outside-Git output paths.",
+        "Default layer policy uses midpoint and final hidden-state tensors."
+      ]
+    },
+    {
+      "model_key": "pythia6_9b",
+      "model_id": "EleutherAI/pythia-6.9b-deduped",
+      "revision": "372b1c08d9b5b0fc18ce86bbf294930e26e66ed5",
+      "family": "gpt_neox",
+      "hidden_state_tensor_count": 33,
+      "default_layer_indices": [16, 32],
+      "role": "pythia_family_scale_candidate",
+      "execution_tier": "pythia_scale_candidate",
+      "runtime_notes": [
+        "Large local scale-up candidate; prefer worker preflight before payload execution.",
+        "Default layer policy uses midpoint and final hidden-state tensors."
+      ]
+    },
+    {
+      "model_key": "pythia12b",
+      "model_id": "EleutherAI/pythia-12b-deduped",
+      "revision": "39c1bd94f9dbe4ebd1d191f364cb33a2e5c47707",
+      "family": "gpt_neox",
+      "hidden_state_tensor_count": 37,
+      "default_layer_indices": [18, 36],
+      "role": "pythia_family_scale_candidate",
+      "execution_tier": "pythia_scale_candidate",
+      "runtime_notes": [
+        "Large local scale-up candidate; prefer worker preflight before payload execution.",
+        "Default layer policy uses midpoint and final hidden-state tensors."
+      ]
+    },
+    {
+      "model_key": "tinyllama_1_1b_chat_v1",
+      "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+      "family": "llama_causal_lm",
+      "hidden_state_tensor_count": 23,
+      "default_layer_indices": [0, 5, 11, 16, 22],
+      "role": "public_llama_runner_plumbing_smoke",
+      "access": "public",
+      "interface": "causal_lm",
+      "runner": "auto_model_for_causal_lm",
+      "execution_tier": "architecture_portability_smoke",
+      "requires_auth": false,
+      "runtime_notes": [
+        "Public Llama-architecture plumbing candidate pinned from local L0 preflight metadata.",
+        "Use for runner compatibility only; do not treat as a scientific anchor for Meta Llama-family claims.",
+        "Default layers are dense observer-frame anchors derived from the local config hidden-state count."
+      ]
+    },
+    {
+      "model_key": "llama4_scout_17b_16e_instruct",
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "revision": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+      "family": "llama4_moe_multimodal",
+      "hidden_state_tensor_count": 49,
+      "default_layer_indices": [24, 48],
+      "role": "llama_family_plan_only_candidate",
+      "access": "gated_manual",
+      "interface": "image_text_to_text",
+      "runner": "llama4_conditional_generation_plan_only",
+      "execution_tier": "llama_family_plan_only",
+      "requires_auth": true,
+      "runtime_notes": [
+        "Plan-only entry; Hugging Face reports manual gated access and image-text-to-text interface.",
+        "Current cyclic payload runner uses AutoModelForCausalLM and must not be used for this Llama 4 Scout entry.",
+        "Default layer count follows public Transformers Llama4 text-config defaults and requires local config verification after access is granted."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "allowed_classifications": [
+    "archived",
+    "reference_only",
+    "supported"
+  ],
+  "claim_classification": "surface_support_not_scientific_validity",
+  "evidence_class": "EXECUTABLE_SURFACE_GOVERNANCE_CONTRACT",
+  "file_surfaces": [
+    {
+      "claim_boundary": "Legacy contract prototype retained for comparison; supported contracts live under src/neural_geometry.",
+      "classification": "reference_only",
+      "invocation": "python artifact_contracts.py",
+      "invocation_authorized": false,
+      "path": "artifact_contracts.py",
+      "rationale": "The software build plan classifies this root module as a reviewed prototype, not supported package code.",
+      "surface_id": "root_artifact_contracts_reference",
+      "validation_commands": [
+        "python3 -m py_compile artifact_contracts.py"
+      ]
+    },
+    {
+      "claim_boundary": "Draft MLX extraction is not a validated benchmark or H1/H2 evidence path.",
+      "classification": "reference_only",
+      "invocation": "python mlx_extractor_mistral.py",
+      "invocation_authorized": false,
+      "path": "mlx_extractor_mistral.py",
+      "rationale": "The module declares itself exploratory and is absent from package entry points.",
+      "surface_id": "root_mlx_extractor_reference",
+      "validation_commands": [
+        "python3 -m py_compile mlx_extractor_mistral.py"
+      ]
+    },
+    {
+      "claim_boundary": "Supported local path setup only; it does not provide credentials or evidence.",
+      "classification": "supported",
+      "invocation": "source scripts/env-neural-geometry.sh",
+      "invocation_authorized": true,
+      "path": "scripts/env-neural-geometry.sh",
+      "rationale": "Canonical local lab environment path setup.",
+      "surface_id": "local_lab_environment",
+      "validation_commands": [
+        "bash -n scripts/env-neural-geometry.sh"
+      ]
+    },
+    {
+      "claim_boundary": "Exploratory metadata-only geometry diagnostics; does not establish falsification, mechanism, scaling, allometry, or any scientific or product claim.",
+      "classification": "supported",
+      "invocation": "uv run python scripts/run_real_model_geometry_diagnostics.py --output <outside-git-dir>",
+      "invocation_authorized": true,
+      "path": "scripts/run_real_model_geometry_diagnostics.py",
+      "rationale": "Documented deterministic offline diagnostics runner for cached Pythia snapshots; refuses to write inside Git and tests its pure summary path.",
+      "surface_id": "real_model_geometry_diagnostics_runner",
+      "validation_commands": [
+        "uv run pytest tests/test_real_model_geometry_diagnostics.py -q"
+      ]
+    },
+    {
+      "claim_boundary": "Supported validation orchestration; passing stages does not upgrade scientific claims.",
+      "classification": "supported",
+      "invocation": "uv run python scripts/validate_stage.py <stage>",
+      "invocation_authorized": true,
+      "path": "scripts/validate_stage.py",
+      "rationale": "Canonical staged wrapper around docs/validation.md.",
+      "surface_id": "validation_stage_runner",
+      "validation_commands": [
+        "uv run pytest tests/test_validate_stage.py -q"
+      ]
+    },
+    {
+      "claim_boundary": "Payload-free contract validation only; it does not load a model or authorize execution.",
+      "classification": "supported",
+      "invocation": "uv run python -m neural_geometry.inkling2_experiment_contract --contract protocols/measurement_contracts/neural_geometry_inkling2_mini_experiment_set_v1.json",
+      "invocation_authorized": true,
+      "path": "src/neural_geometry/inkling2_experiment_contract.py",
+      "rationale": "Validates the frozen Inkling-2-Mini experiment-set contract without importing MLX/oMLX or reading weights.",
+      "surface_id": "inkling2_experiment_contract_validator",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_observer.py tests/test_inkling2_experiment_contract.py -q"
+      ]
+    },
+    {
+      "claim_boundary": "Guarded one-shot Inkling-2-Mini observer/analysis runner; routine validation uses a fake runtime and authorizes no scientific claim.",
+      "classification": "supported",
+      "invocation": "uv run python -m neural_geometry.inkling2_experiment_runner --repo-root . --protocol protocols/measurement_contracts/neural_geometry_inkling2_mini_execution_protocol_v2.json --model-dir <outside-git-model-dir> --output-dir <outside-git-dir> --attempt-receipt <outside-git-attempt.json> --failure-receipt <outside-git-failure.json> --authorize-inkling2-experiment-one-shot-v2",
+      "invocation_authorized": true,
+      "path": "src/neural_geometry/inkling2_experiment_runner.py",
+      "rationale": "Model-capable Inkling-2-Mini G4/G5 runner with authorization-first guard, outside-Git atomic package, deterministic replay validator, and fake-runtime tests; has no pyproject entry point.",
+      "surface_id": "inkling2_experiment_runner",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_experiment_runner.py -q"
+      ]
+    },
+    {
+      "claim_boundary": "Orphan diagnostic module; not an installed command until intentionally promoted and documented.",
+      "classification": "reference_only",
+      "invocation": "python -m neural_geometry.tomographic_feature_ablation_observer",
+      "invocation_authorized": false,
+      "path": "src/neural_geometry/tomographic_feature_ablation_observer.py",
+      "rationale": "The module has main and validate_main functions but no pyproject entry point or canonical command contract.",
+      "surface_id": "tomographic_feature_ablation_orphan_reference",
+      "validation_commands": [
+        "uv run python -m py_compile src/neural_geometry/tomographic_feature_ablation_observer.py"
+      ]
+    }
+  ],
+  "limitations": [
+    "Supported means installed or documented with an explicit validation contract; it does not imply scientific validity.",
+    "Reference-only and archived surfaces are not authorized invocation paths.",
+    "Discovery is based on Git-tracked files so ignored workstation exports cannot alter governance validation.",
+    "New tracked executable surfaces fail validation until explicitly classified."
+  ],
+  "package_entry_points": {
+    "canonical_command_contract": "docs/validation.md",
+    "claim_boundary": "Package entry points are supported software interfaces; individual outputs retain their own evidence and claim classifications.",
+    "classification": "supported",
+    "documented_command_count": 304,
+    "expected_count": 304,
+    "mapping_sha256": "c393b31f73393fd5b28e2a1d121692041842fb9b97b3bf1cdd2a4e307ec3b4e9",
+    "source": "pyproject.toml"
+  },
+  "schema_version": "sno.executable_surface_registry.v1",
+  "updated_on": "2026-12-27"
+}

@@ -1,0 +1,85 @@
+{
+  "adapter_capture_executed": false,
+  "automatic_retry_authorized": false,
+  "binary": {
+    "architecture": "arm64",
+    "format": "Mach-O 64-bit executable",
+    "name": "ng-llama-tomography-adapter",
+    "outside_project_git": true,
+    "sha256": "25329e4fee4a98fcc869ece77f8c0b872c835b6764abb0e27baaa42913b7849f",
+    "size_bytes": 10158952
+  },
+  "bindings": {
+    "adapter_contract_canonical_sha256": "665a5f80655501238b3256b1e5d3d1506428139778cadcc062c285437a453e36",
+    "llama_cpp_commit": "6ea215d171fd31df943bf1ac8227129f2b963160",
+    "native_source_sha256": {
+      "native/llama_cpp_tomography_adapter/CMakeLists.txt": "1efe4a0bd75048d93d30b45ecdd584a09c0a5dd60120af4d13229fb275323185",
+      "native/llama_cpp_tomography_adapter/main.cpp": "6bb5d5334a78c8efc5e5af9b70e8912b2cf8ab0b579d4d1c4cd2325a8e0e7f51"
+    }
+  },
+  "build_configuration": {
+    "BUILD_SHARED_LIBS": false,
+    "CMAKE_BUILD_TYPE": "Release",
+    "GGML_METAL": true,
+    "GGML_METAL_EMBED_LIBRARY": true,
+    "GGML_RPC": true,
+    "GGML_RPC_RDMA": false,
+    "LLAMA_BUILD_APP": false,
+    "LLAMA_BUILD_COMMON": true,
+    "LLAMA_BUILD_EXAMPLES": false,
+    "LLAMA_BUILD_MTMD": false,
+    "LLAMA_BUILD_SERVER": false,
+    "LLAMA_BUILD_TESTS": false,
+    "LLAMA_BUILD_TOOLS": false,
+    "LLAMA_BUILD_UI": false,
+    "LLAMA_CURL": false,
+    "LLAMA_LLGUIDANCE": false
+  },
+  "build_target": "ng-llama-tomography-adapter",
+  "claim_classification": "native_compile_and_guard_probe_not_model_rpc_capture_equivalence_or_scientific_evidence",
+  "compile_only_authorized": true,
+  "environment": {
+    "cmake": "4.4.2",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "host_architecture": "arm64",
+    "operating_system": "macOS 26.5.2"
+  },
+  "equivalence_execution_authorized": false,
+  "evidence_class": "PINNED_NATIVE_COMPILE_ONLY_VALIDATION",
+  "experiment_payload_accessed": false,
+  "first_build_observation": {
+    "classification": "EXPECTED_IMPLEMENTATION_DEFECT_FOUND_AND_CORRECTED",
+    "error": "ld: library 'common' not found",
+    "resolution": "link the pinned llama.cpp target named llama-common",
+    "source_file_changed": "native/llama_cpp_tomography_adapter/CMakeLists.txt"
+  },
+  "guard_probe": {
+    "adapter_capture_authorized": false,
+    "expected_exit_status": 1,
+    "expected_stderr": "ng-llama-tomography-adapter: adapter capture blocked; pass --authorize-adapter-capture only under separate authority",
+    "guard_preceded_common_argument_parsing": true,
+    "model_or_fixture_path_read": false,
+    "observed_exit_status": 1,
+    "passed": true,
+    "rpc_backend_registered_or_contacted": false
+  },
+  "model_download_conversion_load_or_inference": false,
+  "observed_on": "2026-08-06",
+  "pythia12b_load_authorized": false,
+  "receipt_id": "neural_geometry_llama_cpp_tomography_adapter_build_validation_v1",
+  "remote_command_or_rpc_listener_started": false,
+  "schema_version": "sno.neural_geometry_llama_cpp_tomography_adapter_build_validation.v1",
+  "scientific_claim_ready": false,
+  "source_checkout": {
+    "clean": true,
+    "detached_head": true,
+    "depth_one_fetch": true,
+    "outside_project_git": true
+  },
+  "status": "PASS_COMPILE_ONLY_EXECUTION_BLOCKED",
+  "warnings": [
+    "ccache_not_installed",
+    "OpenMP_not_found",
+    "ARM_mcpu_native_selected"
+  ]
+}

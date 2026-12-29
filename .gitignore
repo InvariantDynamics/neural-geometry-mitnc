@@ -1,0 +1,52 @@
+.playwright-mcp/
+.DS_Store
+
+# Python/runtime byproducts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+.env.*
+!.env.example
+
+# Local ML platform credentials and run telemetry
+.cache/
+.huggingface/
+.hf/
+wandb/
+.wandb/
+mlruns/
+outputs/
+
+# Generated Neural Geometry artifacts
+data/raw_activations/
+data/generated/
+data/manifests/*.json
+!data/manifests/.gitkeep
+results/
+artifacts/
+reports/generated/
+*.npy
+*.npz
+
+# Large model artifacts and local caches
+models/
+!protocols/models/
+!protocols/models/*.json
+hf-cache/
+mlx-cache/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local third-party source/build trees
+llama.cpp/
+
+# Local draft/export artifacts. Convert intentional sources to Markdown before committing.
+*.docx
+*.pdf
+*.zip

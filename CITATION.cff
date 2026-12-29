@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or research report, please cite it as below."
+title: "Neural Geometry: Structural Neural Observability"
+type: software
+authors:
+  - family-names: "Nickens"
+    given-names: "Zachary C."
+    affiliation: "Invariant Dynamics Holdings LLC"
+version: "0.1.0"
+date-released: "2026-12-28"
+license: "LicenseRef-MITNC-1.1"
+keywords:
+  - "structural neural observability"
+  - "observer frames"
+  - "neural geometry"
+  - "projection shadow"
+  - "preregistration"
+  - "fail-closed evaluation"
+  - "persistent homology"
+preferred-citation:
+  type: article
+  title: "Structural Neural Observability: Observer Frames, Frozen Metrics, and a Fail-Closed Evidence Platform (v4.0)"
+  authors:
+    - family-names: "Nickens"
+      given-names: "Zachary C."
+      affiliation: "Invariant Dynamics Holdings LLC"
+  year: 2026
+  month: 12

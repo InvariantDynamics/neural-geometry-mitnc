@@ -1,0 +1,52 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "mod10_addition_v0",
+  "evidence_class": "EXPLORATORY_FIXTURE",
+  "concept_family": "mod10_addition_result_cyclic_order",
+  "ground_truth_topology": "S1",
+  "input_distribution": "fixed_public_mod10_addition_result_prompts",
+  "default_token_position": "final_token",
+  "operation": {
+    "type": "modular_addition",
+    "modulus": 10,
+    "operand_fields": ["left_operand", "right_operand"],
+    "expected_index_field": "expected_result_index",
+    "expected_label_field": "expected_label",
+    "native_period": 10,
+    "candidate_fourier_periods": [2, 5, 10],
+    "manifold_role": "computational_diagnostic",
+    "interpretation": "diagnostic fixture for testing whether result-index hidden states align with modulo-ten arithmetic structure; not causal evidence of a Goodfire-style addition module"
+  },
+  "structure": {
+    "type": "cycle",
+    "cycle_size": 10,
+    "index_field": "cycle_index",
+    "label_field": "label",
+    "distance": "cyclic_shortest_path",
+    "aggregation": {
+      "method": "mean_final_token_state",
+      "group_field": "label",
+      "unit_order": "structure_index"
+    }
+  },
+  "description": "Operation-based modulo-ten addition prompt set for exploratory computational-manifold diagnostics. Prompt states are grouped by arithmetic result before distance scoring. Not evidence of causal arithmetic computation.",
+  "prompts": [
+    {"prompt_id": "mod10_addition_result_0", "template_id": "sum_modulo_ten", "label": "0", "cycle_index": 0, "left_operand": 3, "right_operand": 7, "expected_result_index": 0, "expected_label": "0", "text": "The sum of 3 and 7 modulo ten is"},
+    {"prompt_id": "mod10_addition_result_1", "template_id": "sum_modulo_ten", "label": "1", "cycle_index": 1, "left_operand": 8, "right_operand": 3, "expected_result_index": 1, "expected_label": "1", "text": "The sum of 8 and 3 modulo ten is"},
+    {"prompt_id": "mod10_addition_result_2", "template_id": "sum_modulo_ten", "label": "2", "cycle_index": 2, "left_operand": 9, "right_operand": 3, "expected_result_index": 2, "expected_label": "2", "text": "The sum of 9 and 3 modulo ten is"},
+    {"prompt_id": "mod10_addition_result_3", "template_id": "sum_modulo_ten", "label": "3", "cycle_index": 3, "left_operand": 7, "right_operand": 6, "expected_result_index": 3, "expected_label": "3", "text": "The sum of 7 and 6 modulo ten is"},
+    {"prompt_id": "mod10_addition_result_4", "template_id": "sum_modulo_ten", "label": "4", "cycle_index": 4, "left_operand": 9, "right_operand": 5, "expected_result_index": 4, "expected_label": "4", "text": "The sum of 9 and 5 modulo ten is"},
+    {"prompt_id": "mod10_addition_result_5", "template_id": "sum_modulo_ten", "label": "5", "cycle_index": 5, "left_operand": 8, "right_operand": 7, "expected_result_index": 5, "expected_label": "5", "text": "The sum of 8 and 7 modulo ten is"},
+    {"prompt_id": "mod10_addition_result_6", "template_id": "sum_modulo_ten", "label": "6", "cycle_index": 6, "left_operand": 9, "right_operand": 7, "expected_result_index": 6, "expected_label": "6", "text": "The sum of 9 and 7 modulo ten is"},
+    {"prompt_id": "mod10_addition_result_7", "template_id": "sum_modulo_ten", "label": "7", "cycle_index": 7, "left_operand": 8, "right_operand": 9, "expected_result_index": 7, "expected_label": "7", "text": "The sum of 8 and 9 modulo ten is"},
+    {"prompt_id": "mod10_addition_result_8", "template_id": "sum_modulo_ten", "label": "8", "cycle_index": 8, "left_operand": 9, "right_operand": 9, "expected_result_index": 8, "expected_label": "8", "text": "The sum of 9 and 9 modulo ten is"},
+    {"prompt_id": "mod10_addition_result_9", "template_id": "sum_modulo_ten", "label": "9", "cycle_index": 9, "left_operand": 4, "right_operand": 5, "expected_result_index": 9, "expected_label": "9", "text": "The sum of 4 and 5 modulo ten is"}
+  ],
+  "limitations": [
+    "public exploratory fixture for pipeline smoke tests only",
+    "operation metadata supports behavior diagnostics and candidate Fourier-period reporting but does not establish causal computation",
+    "modulo-ten arithmetic is confounded with base-10 periodicity and must not be treated as evidence for concept-vs-computation manifold separation by itself",
+    "does not replicate Goodfire/Feucht et al. layer-18 Llama 3.1 8B causal patching, DAS, neuron ablation, or steering evidence",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

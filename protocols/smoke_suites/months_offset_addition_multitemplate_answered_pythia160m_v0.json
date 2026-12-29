@@ -1,0 +1,29 @@
+{
+  "schema_version": "sno.smoke_suite_spec.v0",
+  "suite_id": "months_offset_addition_multitemplate_answered_pythia160m_v0_local",
+  "evidence_class": "EXPLORATORY_SMOKE_SUITE_SPEC",
+  "description": "Local exploratory smoke suite for answer-visible grouped multi-template month-offset result identity geometry against shuffled-label controls on Pythia 160M.",
+  "report_kind": "structure_recovery_report",
+  "expected": "positive_passes_control_fails",
+  "pairs": [
+    {
+      "pair_id": "pythia160m_months_offset_addition_multitemplate_answered_v0",
+      "model_key": "pythia160m",
+      "model_id": "EleutherAI/pythia-160m-deduped",
+      "expected_layer_indices": [
+        6,
+        12
+      ],
+      "positive_prompt_set_id": "months_offset_addition_multitemplate_answered_v0",
+      "control_prompt_set_id": "months_offset_addition_multitemplate_answered_shuffled_labels_v0"
+    }
+  ],
+  "limitations": [
+    "exploratory answer-visible smoke suite specification only; not a validated benchmark",
+    "passing positives would indicate answer-label identity geometry, not hidden answer computation",
+    "selects existing local structure recovery reports from NG_RUN_ROOT",
+    "requires matching layer_indices in selected smoke run manifests and reports",
+    "does not recompute model activations",
+    "does not validate Projection Shadow, topology recovery, steering, H1, or H2 claims"
+  ]
+}

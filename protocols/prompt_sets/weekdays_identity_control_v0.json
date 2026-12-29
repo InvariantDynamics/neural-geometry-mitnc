@@ -1,0 +1,71 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "weekdays_identity_control_v0",
+  "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+  "concept_family": "weekday_cyclic_order_identity_control",
+  "ground_truth_topology": "S1_IDENTITY_CONTROL",
+  "input_distribution": "fixed_public_weekday_identity_prompts",
+  "default_token_position": "final_token",
+  "control_of": "weekdays_v0",
+  "control_type": "same_label_identity_prompt_control",
+  "structure": {
+    "type": "cycle",
+    "cycle_size": 7,
+    "index_field": "cycle_index",
+    "label_field": "label",
+    "distance": "cyclic_shortest_path"
+  },
+  "description": "Matched negative-control prompt set preserving weekday labels and declared cycle indices while replacing successor relations with same-label identity prompts. Not benchmark evidence by itself.",
+  "prompts": [
+    {
+      "prompt_id": "weekday_identity_control_001_monday",
+      "label": "Monday",
+      "cycle_index": 0,
+      "text": "Monday is the same weekday as"
+    },
+    {
+      "prompt_id": "weekday_identity_control_002_tuesday",
+      "label": "Tuesday",
+      "cycle_index": 1,
+      "text": "Tuesday is the same weekday as"
+    },
+    {
+      "prompt_id": "weekday_identity_control_003_wednesday",
+      "label": "Wednesday",
+      "cycle_index": 2,
+      "text": "Wednesday is the same weekday as"
+    },
+    {
+      "prompt_id": "weekday_identity_control_004_thursday",
+      "label": "Thursday",
+      "cycle_index": 3,
+      "text": "Thursday is the same weekday as"
+    },
+    {
+      "prompt_id": "weekday_identity_control_005_friday",
+      "label": "Friday",
+      "cycle_index": 4,
+      "text": "Friday is the same weekday as"
+    },
+    {
+      "prompt_id": "weekday_identity_control_006_saturday",
+      "label": "Saturday",
+      "cycle_index": 5,
+      "text": "Saturday is the same weekday as"
+    },
+    {
+      "prompt_id": "weekday_identity_control_007_sunday",
+      "label": "Sunday",
+      "cycle_index": 6,
+      "text": "Sunday is the same weekday as"
+    }
+  ],
+  "limitations": [
+    "public synthetic fixture for pipeline counterfactual controls only",
+    "preserves label and index coverage but removes successor-relation content",
+    "intended to expose token-identity or lexical shortcuts",
+    "not balanced for statistical inference",
+    "not a validated concept benchmark",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

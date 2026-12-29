@@ -1,0 +1,110 @@
+{
+  "amendment_id": "neural_geometry_capacity_jump_cell_universe_amendment_v1",
+  "amendment_scope": {
+    "changes_gate_thresholds_or_inference_method": false,
+    "changes_models_revisions_prompts_controls_layers_or_endpoints": false,
+    "changes_only_inconsistent_cell_counts_and_opportunity_interpretation": true,
+    "changes_resource_or_runner_contract": false,
+    "experiment_payload_or_capacity_result_used": false,
+    "post_execution_selection_used": false,
+    "reason": "the preregistration conflated paired positive/control condition assignments with inferential model-layer-prompt-family cells"
+  },
+  "cell_universe_contract": {
+    "condition_assignments": [
+      "positive",
+      "shuffled_control"
+    ],
+    "condition_assignments_are_separate_inferential_cells": false,
+    "condition_assignments_per_inferential_cell": 2,
+    "condition_assignments_per_model": 20,
+    "condition_assignments_total": 40,
+    "inferential_cell_id": "model_key_depth_fraction_prompt_family",
+    "inferential_cells_per_model": 10,
+    "inferential_cells_total": 20,
+    "inferential_dimensions": {
+      "depth_fraction_count_per_model": 2,
+      "model_count": 2,
+      "prompt_family_count": 5
+    },
+    "positive_and_control_are_one_matched_inferential_cell": true
+  },
+  "claim_classification": "cell_universe_correction_not_model_execution_pocket_or_scientific_evidence",
+  "density_and_multiplicity_contract": {
+    "candidate_density_denominator_per_model": 10,
+    "candidate_density_formula": "passing_inferential_cells_divided_by_10",
+    "condition_assignments_enter_as_matched_pairs_not_separate_hypotheses": true,
+    "max_stat_family": "all_20_model_layer_prompt_family_inferential_cells",
+    "max_stat_family_size": 20,
+    "models_pooled_for_density": false
+  },
+  "evidence_class": "PREEXECUTION_CELL_UNIVERSE_CONTRACT_CORRECTION",
+  "execution_boundary": {
+    "capacity_one_shot_authorized": false,
+    "contract_only": true,
+    "existing_runner_authority_modified": false,
+    "hardware_memory_read": false,
+    "metric_execution_authorized": false,
+    "model_cache_read": false,
+    "model_inference_authorized": false,
+    "model_load_authorized": false,
+    "next_authorized_artifact": "payload_free_cell_universe_validation_and_governance_wiring",
+    "payload_generation_authorized": false,
+    "stage2g_role_reopened": false
+  },
+  "limitations": [
+    "this amendment corrects bookkeeping and interpretation only",
+    "it does not establish a pocket or a capacity-conditioned effect",
+    "it cannot identify an opportunity-surface mechanism under the frozen observer",
+    "it does not authorize model, cache, hardware, payload, metric, or one-shot access"
+  ],
+  "opportunity_surface_contract": {
+    "absolute_count_and_density_can_diverge_within_model": false,
+    "absolute_count_is_density_times_fixed_denominator": true,
+    "identifiability": "not_separately_identifiable",
+    "opportunity_surface_supported_conclusion_permitted": false,
+    "reason": "both models have the same fixed 10-cell inferential denominator and the observer uses whole residual vectors"
+  },
+  "schema_version": "sno.neural_geometry_capacity_jump_cell_universe_amendment.v1",
+  "scientific_claim_ready": false,
+  "supersession": {
+    "all_other_upstream_fields_remain_frozen": true,
+    "retained_clarifications_not_supersessions": {
+      "analysis_contract.analysis_contract.capacity_interpretation.opportunity_surface_identifiability": "not_separately_identifiable_from_candidate_count_because_both_models_have_the_same_10_cell_denominator_and_the_observer_uses_whole_residual_vectors",
+      "analysis_contract.analysis_contract.cell_aggregation.cell_count": 20,
+      "analysis_contract.analysis_contract.inference.family": "all_20_model_layer_prompt_family_cells",
+      "analysis_contract.analysis_contract.model_level_reporting.candidate_density": "candidate_count_divided_by_10",
+      "preregistration.search_budget_contract.condition_count_per_pair": 2,
+      "preregistration.search_budget_contract.standardized_model_layer_family_condition_cells": 40
+    },
+    "superseded_upstream_fields": [
+      {
+        "path": "preregistration.search_budget_contract.identical_cells_per_model",
+        "replacement_interpretation": "inferential_cells_per_model",
+        "replacement_value": 10,
+        "upstream_value": 20
+      },
+      {
+        "path": "preregistration.hypotheses.opportunity_surface_alternative",
+        "replacement_value": "not_separately_identifiable",
+        "upstream_value": "absolute candidate count increases while candidate density and strength remain stable, indicating more search surface rather than a substrate threshold"
+      },
+      {
+        "path": "preregistration.interpretation_contract.absolute_count_up_density_and_strength_flat",
+        "replacement_value": "not_separately_identifiable",
+        "upstream_value": "opportunity_surface_supported"
+      }
+    ]
+  },
+  "upstream_bindings": {
+    "analysis_runner_contract": {
+      "canonical_sha256": "cc2778a61d88bd582c44501d23c45c32d49a347f4ca8cf5913f5e4f531d12d28",
+      "contract_id": "neural_geometry_capacity_jump_analysis_runner_contract_v1",
+      "path": "protocols/measurement_contracts/neural_geometry_capacity_jump_analysis_runner_contract_v1.json"
+    },
+    "preregistration": {
+      "canonical_sha256": "f43ba033668c16c504469ba91993b83333b28349321b50819a7d296bad672931",
+      "path": "protocols/measurement_contracts/neural_geometry_capacity_jump_preregistration_v1.json",
+      "preregistration_id": "neural_geometry_capacity_jump_410m_12b_v1"
+    }
+  }
+}

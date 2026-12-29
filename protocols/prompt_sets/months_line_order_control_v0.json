@@ -1,0 +1,40 @@
+{
+  "schema_version": "sno.prompt_set.v0",
+  "prompt_set_id": "months_line_order_control_v0",
+  "evidence_class": "EXPLORATORY_CONTROL_FIXTURE",
+  "concept_family": "month_cyclic_order_line_control",
+  "ground_truth_topology": "I",
+  "input_distribution": "fixed_public_month_sequence_prompts_line_topology",
+  "default_token_position": "final_token",
+  "control_of": "months_v0",
+  "control_type": "line_topology_counterfactual",
+  "structure": {
+    "type": "line",
+    "line_size": 12,
+    "index_field": "line_index",
+    "label_field": "label",
+    "distance": "line_shortest_path"
+  },
+  "description": "Matched topology-contrast control using the same month successor prompt texts as months_v0 but declaring a line topology rather than a cycle. Intended to test whether the observer frame distinguishes line from cycle structure.",
+  "prompts": [
+    {"prompt_id": "month_line_control_001_january_successor", "label": "January", "line_index": 0, "text": "January comes before February, and February comes before"},
+    {"prompt_id": "month_line_control_002_february_successor", "label": "February", "line_index": 1, "text": "February comes before March, and March comes before"},
+    {"prompt_id": "month_line_control_003_march_successor", "label": "March", "line_index": 2, "text": "March comes before April, and April comes before"},
+    {"prompt_id": "month_line_control_004_april_successor", "label": "April", "line_index": 3, "text": "April comes before May, and May comes before"},
+    {"prompt_id": "month_line_control_005_may_successor", "label": "May", "line_index": 4, "text": "May comes before June, and June comes before"},
+    {"prompt_id": "month_line_control_006_june_successor", "label": "June", "line_index": 5, "text": "June comes before July, and July comes before"},
+    {"prompt_id": "month_line_control_007_july_successor", "label": "July", "line_index": 6, "text": "July comes before August, and August comes before"},
+    {"prompt_id": "month_line_control_008_august_successor", "label": "August", "line_index": 7, "text": "August comes before September, and September comes before"},
+    {"prompt_id": "month_line_control_009_september_successor", "label": "September", "line_index": 8, "text": "September comes before October, and October comes before"},
+    {"prompt_id": "month_line_control_010_october_successor", "label": "October", "line_index": 9, "text": "October comes before November, and November comes before"},
+    {"prompt_id": "month_line_control_011_november_successor", "label": "November", "line_index": 10, "text": "November comes before December, and December comes before"},
+    {"prompt_id": "month_line_control_012_december_successor", "label": "December", "line_index": 11, "text": "December comes before January, and January comes before"}
+  ],
+  "limitations": [
+    "public synthetic fixture for pipeline smoke tests only",
+    "line topology declaration intentionally removes the cycle closure edge from the declared structure",
+    "not balanced for statistical inference",
+    "not a validated concept benchmark",
+    "does not support Projection Shadow, topology, steering, H1, or H2 claims by itself"
+  ]
+}

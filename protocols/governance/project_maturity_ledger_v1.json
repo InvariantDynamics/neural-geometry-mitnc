@@ -1,0 +1,2360 @@
+{
+  "allowed_states": [
+    "deprecated",
+    "executed",
+    "failed",
+    "gated",
+    "historical",
+    "implemented",
+    "planned",
+    "validated"
+  ],
+  "claim_classification": "maturity_ledger_not_scientific_evidence",
+  "claim_policy": {
+    "default_blocked_claims": [
+      "behavior_alignment",
+      "h1_h2",
+      "medical_or_biological_validity",
+      "production_readiness",
+      "sno_metric_validity",
+      "steering_safety",
+      "surrogate_latent_truth",
+      "topology_recovery"
+    ],
+    "state_does_not_imply_scientific_validity": true
+  },
+  "coverage": {
+    "exhaustive_artifacts": false,
+    "exhaustive_entry_points": false,
+    "exhaustive_scientific_claims": false,
+    "mode": "major_surface_snapshot"
+  },
+  "entries": [
+    {
+      "artifact_refs": [
+        "pyproject.toml",
+        "src/neural_geometry",
+        "tests"
+      ],
+      "blockers": [],
+      "claim_boundary": "Supported packaging and tests establish a research software contract, not SNO or model-level validity.",
+      "entry_id": "supported_python_research_harness",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Supported Python research harness",
+      "validation_commands": [
+        "uv run pytest -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/metric_semantics.py",
+        "docs/formal-framework.md",
+        "protocols/metric_contracts/sno_formal_metrics_v1.json"
+      ],
+      "blockers": [
+        "Scientific metric validation, uncertainty calibration, and model-facing reference evidence remain Stage 2 work."
+      ],
+      "claim_boundary": "The crosswalk freezes compatibility semantics and explicitly does not validate the formal metrics.",
+      "entry_id": "metric_semantics_crosswalk_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Metric semantics crosswalk v1",
+      "validation_commands": [
+        "uv run pytest tests/test_metric_semantics.py -q",
+        "uv run ng-validate-sno-metric-crosswalk --crosswalk /tmp/ng-stage0a-metric-semantics/crosswalk.json"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/formal_metrics.py",
+        "protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "tests/fixtures/formal_metrics/valid_reference_v1.json",
+        "tests/test_formal_metrics.py"
+      ],
+      "blockers": [
+        "Software semantics and deterministic reference behavior do not establish scientific validity or claim thresholds."
+      ],
+      "claim_boundary": "Formal v1 implementation establishes fail-closed software semantics only; it does not promote v0 values or validate SNO measurements.",
+      "entry_id": "formal_sno_metrics_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Formal SNO metric software contract v1",
+      "validation_commands": [
+        "uv run pytest tests/test_formal_metrics.py -q",
+        "uv run ng-validate-formal-sno-metrics --protocol protocols/metric_contracts/sno_formal_metrics_v1.json --report tests/fixtures/formal_metrics/valid_reference_v1.json"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/synthetic_fixtures.py",
+        "src/neural_geometry/metric_reports.py",
+        "src/neural_geometry/topology_reports.py"
+      ],
+      "blockers": [
+        "Noise, density, missingness, and out-of-library validation remain Stage 2 work."
+      ],
+      "claim_boundary": "Passing gates establish deterministic synthetic sanity behavior only.",
+      "entry_id": "synthetic_geometry_control_suite_v0",
+      "kind": "experiment",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated"
+      ],
+      "title": "Synthetic geometry positive and destructive-control suite",
+      "validation_commands": [
+        "uv run python scripts/validate_stage.py synthetic"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/cyclic_benchmark.py",
+        "src/neural_geometry/cyclic_benchmark_runner.py",
+        "src/neural_geometry/cyclic_benchmark_gates.py"
+      ],
+      "blockers": [
+        "End-to-end split binding and atomic execution remain incomplete."
+      ],
+      "claim_boundary": "Validated runtime and gate contracts do not imply that a benchmark payload passed scientific gates.",
+      "entry_id": "cyclic_benchmark_execution_harness_v0",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Cyclic benchmark execution and gate harness",
+      "validation_commands": [
+        "uv run pytest tests/test_cyclic_benchmark.py tests/test_cyclic_benchmark_runner.py tests/test_cyclic_benchmark_gates.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/project-assessment-and-next-stage-validation-trajectory-2026-07-13.md",
+        "protocols/governance/pythia_cyclic_legacy_disposition_v1.json"
+      ],
+      "blockers": [
+        "All eight runs are exploratory-only quarantines and remain ineligible for retrospective gating, family aggregation, or scientific claims."
+      ],
+      "claim_boundary": "Payload existence is historical exploratory evidence, not confirmatory SNO evidence.",
+      "entry_id": "pythia_cyclic_payload_family_legacy",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "executed",
+        "historical"
+      ],
+      "title": "Legacy eight-model Pythia cyclic payload family",
+      "validation_commands": []
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/project-assessment-and-next-stage-validation-trajectory-2026-07-13.md"
+      ],
+      "blockers": [
+        "G3 control expectations and G5 topology validity failed."
+      ],
+      "claim_boundary": "The failed report is useful negative evidence and remains claim-blocking.",
+      "entry_id": "pythia6_9b_cyclic_gate_report_legacy",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "executed",
+        "gated",
+        "failed",
+        "historical"
+      ],
+      "title": "Legacy Pythia 6.9B cyclic G1-G7 gate report",
+      "validation_commands": []
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/artifact_lineage.py",
+        "tests/test_artifact_lineage.py"
+      ],
+      "blockers": [
+        "The current audit classifies zero payloads as eligible for retrospective gating; exact quarantine closes entry without admitting evidence.",
+        "Any future admission requires a stronger protocol-plan digest, clean-tree or source-tree identity, typed runtime and hardware provenance, and enforced disposition supersession."
+      ],
+      "claim_boundary": "Audit validity means internal metadata consistency, not scientific admissibility.",
+      "entry_id": "stage0a_lineage_audit_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed"
+      ],
+      "title": "Stage 0A metadata-only lineage audit",
+      "validation_commands": [
+        "uv run pytest tests/test_artifact_lineage.py -q",
+        "uv run ng-validate-lab-lineage-audit --audit /tmp/ng-stage0-lineage-audit/lineage_audit.json"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/lineage_disposition.py",
+        "protocols/governance/pythia_cyclic_legacy_disposition_v1.json",
+        "tests/test_lineage_disposition.py"
+      ],
+      "blockers": [
+        "No legacy payload is admitted for retrospective gating because confirmatory provenance cannot be reconstructed.",
+        "The v1 registry is an exact current quarantine; future reentry also requires predecessor and historical gate-report hash binding."
+      ],
+      "claim_boundary": "Exact quarantine resolves Stage 1 entry identity only; it does not make a payload scientifically admissible.",
+      "entry_id": "legacy_pythia_lineage_disposition_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed"
+      ],
+      "title": "Exact legacy Pythia lineage disposition",
+      "validation_commands": [
+        "uv run pytest tests/test_lineage_disposition.py -q",
+        "uv run ng-validate-lab-lineage-disposition --audit /tmp/ng-stage0-lineage-audit/lineage_audit.json --disposition protocols/governance/pythia_cyclic_legacy_disposition_v1.json"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/oster_active_tomography.py",
+        "tests/test_oster_active_tomography.py"
+      ],
+      "blockers": [
+        "The current random-policy comparison is not independent and confidence is not calibrated."
+      ],
+      "claim_boundary": "The one-step benchmark is synthetic diagnostic plumbing, not a validated acquisition policy.",
+      "entry_id": "oster_synthetic_active_acquisition_v0",
+      "kind": "experiment",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed"
+      ],
+      "title": "OSTER one-step synthetic active acquisition",
+      "validation_commands": [
+        "uv run pytest tests/test_oster_active_tomography.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/lab_index.py",
+        "tests/test_lab_index.py",
+        "docs/plans/local-lab-dashboard-plan.md",
+        "docs/plans/stage2g-model-entry-and-visualization-readiness-contract-2026-08-02.md"
+      ],
+      "blockers": [
+        "The dashboard remains metadata-only and must not imply latent-map truth.",
+        "Stage 2G and Stage 3A aggregate read models must freeze before the dashboard indexes new model-entry evidence."
+      ],
+      "claim_boundary": "Rendering and validation establish internal observability tooling only.",
+      "entry_id": "metadata_only_lab_dashboard_v0",
+      "kind": "product",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Metadata-only local lab dashboard",
+      "validation_commands": [
+        "uv run pytest tests/test_lab_index.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/local-lab-dashboard-plan.md",
+        "docs/plans/stage2g-model-entry-and-visualization-readiness-contract-2026-08-02.md"
+      ],
+      "blockers": [
+        "The Stage 2G observer-frame/topology report schema and Stage 3A run-state schema are not frozen.",
+        "Implementation must remain read-only, aggregate-only, and unable to recompute metrics or hide failed gates."
+      ],
+      "claim_boundary": "Wireframes and read-model design may proceed now; a visualization increment is internal observability tooling, not measurement, model, or scientific evidence.",
+      "entry_id": "model_entry_evidence_explorer_increment_v1",
+      "kind": "product",
+      "scientific_claim_ready": false,
+      "states": [
+        "planned"
+      ],
+      "title": "Model-entry evidence explorer increment",
+      "validation_commands": []
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/project-assessment-and-next-stage-validation-trajectory-2026-07-13.md",
+        "src/neural_geometry/lineage_disposition.py",
+        "src/neural_geometry/lab_index.py",
+        "protocols/governance/pythia_cyclic_legacy_disposition_v1.json",
+        "protocols/governance/pythia_cyclic_family_disposition_matrix_v1.json",
+        "tests/test_lineage_disposition.py",
+        "tests/test_lab_index.py",
+        ".github/workflows/ci.yml"
+      ],
+      "blockers": [
+        "Any future scientific re-entry requires a superseding exact disposition with confirmatory provenance; the eight legacy payloads remain excluded."
+      ],
+      "claim_boundary": "Exact gating or exclusion closes subject-set accounting; exclusion never authorizes a family conclusion. Remote acceptance passed on commit 111bcd6fa29afacee262c7c16660f946c1c614ee in GitHub Actions run 29432773456.",
+      "entry_id": "retrospective_evidence_closure",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated"
+      ],
+      "title": "Stage 1 retrospective evidence closure",
+      "validation_commands": [
+        "uv run pytest tests/test_artifact_lineage.py tests/test_lineage_disposition.py tests/test_lab_index.py tests/test_runtime_boundary.py tests/test_project_governance.py -q",
+        "source scripts/env-neural-geometry.sh",
+        ": \"${NG_LAB_ROOT:?source scripts/env-neural-geometry.sh before Stage 1 validation}\"",
+        "uv run ng-audit-lab-lineage --repo-root . --scan-root \"${NG_LAB_ROOT:?}\" --output /tmp/ng-stage1-lineage-audit/lineage_audit.json",
+        "uv run ng-validate-lab-lineage-disposition --audit /tmp/ng-stage1-lineage-audit/lineage_audit.json --disposition protocols/governance/pythia_cyclic_legacy_disposition_v1.json --family-matrix protocols/governance/pythia_cyclic_family_disposition_matrix_v1.json --historical-gate-report \"${NG_LAB_ROOT:?}/reports/pythia6_9b-counterfactual/gate_report.json\"",
+        "uv run ng-index-lab --repo-root . --family-disposition-matrix protocols/governance/pythia_cyclic_family_disposition_matrix_v1.json --no-artifact-scan --output /tmp/ng-stage1-reporting/lab_index.json",
+        "STAGE1_REPORT_DIR=\"$(mktemp -d /tmp/ng-stage1-report-package.XXXXXX)\"",
+        "uv run ng-lab-report-package --repo-root . --family-disposition-matrix protocols/governance/pythia_cyclic_family_disposition_matrix_v1.json --no-artifact-scan --model-key pythia70m --model-key pythia160m --model-key pythia410m --model-key pythia1b --model-key pythia1_4b --model-key pythia2_8b --model-key pythia6_9b --model-key pythia12b --output-dir \"$STAGE1_REPORT_DIR\"",
+        "uv run ng-validate-lab-report-package --report-dir \"$STAGE1_REPORT_DIR\"",
+        "uv run python scripts/validate_stage.py no-model"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json",
+        "src/neural_geometry/known_geometry_protocol.py",
+        "tests/test_known_geometry_protocol.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "This contract-only artifact does not itself execute the downstream generator, calibration lock, primary evaluation, replication run, or uncertainty interval.",
+        "Stages 2B through 2E executed the downstream generator, analysis-specification, calibration lock, and one-shot primary path; the primary all-controls gate failed and replication remains blocked."
+      ],
+      "claim_boundary": "The Stage 2A preregistration freezes split, leakage, control, abstention, calibration, uncertainty, and artifact rules; validation is software-contract evidence only.",
+      "entry_id": "known_geometry_preregistration_protocol_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2A known-geometry preregistration protocol",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_protocol.py tests/test_formal_metrics.py tests/test_cli_validation.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-protocol --protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-contract"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_generator.py",
+        "tests/test_known_geometry_generator.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "Stages 2C through 2E executed the analysis-specification, calibration lock, and one-shot primary path; the primary all-controls gate failed and replication remains blocked.",
+        "Generator validation alone does not authorize primary evaluation, replication, uncertainty intervals, model-facing metric results, or scientific validity claims."
+      ],
+      "claim_boundary": "Stage 2B proves deterministic generator semantics, matched-control lineage, split coverage, and observer-target isolation in software; digest-only package validation is not metric or measurement evidence.",
+      "entry_id": "known_geometry_generator_validation_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2B known-geometry generator validation",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_generator.py tests/test_known_geometry_protocol.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-generator-validation --repo-root . --protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-generator"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_analysis_spec_v1.json",
+        "src/neural_geometry/known_geometry_analysis_spec.py",
+        "tests/test_known_geometry_analysis_spec.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "Stage 2D freezes the calibration-only PS_v1 scale and threshold with the complete Stage 2A through Stage 2C digest chain; the one-shot Stage 2E primary evaluation subsequently failed its preserving-control gate without changing this contract.",
+        "This contract-only specification does not itself authorize primary evaluation, replication, uncertainty intervals, model-facing metric results, or scientific validity claims."
+      ],
+      "claim_boundary": "Stage 2C freezes the PS_v1 decision, calibration-only objective, deterministic tie-break, fail-closed rules, and latent-instance cluster-bootstrap method before calibration values are read; validation is contract evidence only.",
+      "entry_id": "known_geometry_precalibration_analysis_spec_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2C known-geometry pre-calibration analysis specification",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_generator.py tests/test_known_geometry_protocol.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-analysis-spec --repo-root . --analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json --protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-analysis-spec"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_calibration_lock.py",
+        "tests/test_known_geometry_calibration_lock.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "The unchanged calibration lock was used by the one-shot Stage 2E primary evaluation, which failed one preserving line control; no refit or retry is authorized.",
+        "Stage 2F replication, model-facing metric validation, and scientific validity claims remain blocked."
+      ],
+      "claim_boundary": "Stage 2D freezes calibration-only PS_v1 scale 0.993041401022 and threshold 0.956320231636 from disjoint CALIBRATION latent instances; exact package validation is not held-out, replication, model, or scientific evidence.",
+      "entry_id": "known_geometry_calibration_lock_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed"
+      ],
+      "title": "Stage 2D known-geometry calibration lock",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_calibration_lock.py tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_generator.py tests/test_known_geometry_protocol.py tests/test_formal_metrics.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-calibration-lock --repo-root . --analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json --protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-calibration-lock"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_primary_evaluation.py",
+        "tests/test_known_geometry_primary_evaluation.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "The preserved one-shot PRIMARY_EVALUATION failed because line_identity latent index 0 scored PS_v1 0.948257770161 below the frozen 0.956320231636 threshold; no refit, retry, or complete-case deletion is authorized.",
+        "Stage 2F replication, model-facing metric validation, topology or mechanism claims, behavior alignment, and safety claims remain blocked."
+      ],
+      "claim_boundary": "Stage 2E is valid held-out synthetic negative evidence: 11 of 12 decisions matched, but the all-controls gate failed. It is not replication, model, topology, mechanism, behavior, safety, or scientific evidence.",
+      "entry_id": "known_geometry_primary_evaluator_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated",
+        "failed"
+      ],
+      "title": "Stage 2E one-shot known-geometry primary evaluation",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_primary_evaluation.py tests/test_known_geometry_calibration_lock.py tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_generator.py tests/test_known_geometry_protocol.py tests/test_formal_metrics.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-primary-evaluation --repo-root . --analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json --protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-primary-evaluator"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_v2_redesign_spec_v1.json",
+        "src/neural_geometry/known_geometry_v2_redesign.py",
+        "tests/test_known_geometry_v2_redesign.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "The Stage 2F1 execution plan is implemented separately, but Stage 2F0 itself still grants no development payload generation authority.",
+        "V2 calibration, primary evaluation, replication, model-facing metric validation, and scientific claims remain blocked."
+      ],
+      "claim_boundary": "Stage 2F0 binds the failed v1 primary as quarantined postmortem evidence and freezes a fresh development-only sensitivity design; contract validation is not development, calibration, held-out, model, or scientific evidence.",
+      "entry_id": "known_geometry_v2_redesign_spec_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2F0 known-geometry v2 redesign contract",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_v2_redesign.py tests/test_known_geometry_primary_evaluation.py tests/test_known_geometry_calibration_lock.py tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_protocol.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-v2-redesign --repo-root . --redesign-spec protocols/measurement_contracts/known_geometry_v2_redesign_spec_v1.json --v1-protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --v1-analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-v2-redesign"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_v2_development_plan.py",
+        "tests/test_known_geometry_v2_development_plan.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "Stage 2F2 implements the runner separately, but development fixture generation and measurement still require explicit execution authorization.",
+        "V2 calibration, primary evaluation, replication, model-facing metric validation, and scientific claims remain blocked."
+      ],
+      "claim_boundary": "Stage 2F1 freezes the internal development fit, scale-fit, threshold-fit, and check roles plus the exact 12-cell workload and outside-Git artifact contract; a valid package is pre-execution planning evidence, not development measurement, calibration, held-out, model, or scientific evidence.",
+      "entry_id": "known_geometry_v2_development_sensitivity_execution_plan_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed"
+      ],
+      "title": "Stage 2F1 known-geometry v2 development-sensitivity execution plan",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_v2_development_plan.py tests/test_known_geometry_v2_redesign.py tests/test_known_geometry_primary_evaluation.py tests/test_known_geometry_calibration_lock.py tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_protocol.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-v2-development-plan --repo-root . --redesign-spec protocols/measurement_contracts/known_geometry_v2_redesign_spec_v1.json --v1-protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --v1-analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-v2-development-plan"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_v2_development_runner.py",
+        "tests/test_known_geometry_v2_development_runner.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "The frozen Stage 2F2 development workload passed once after explicit authorization and must not be rerun or refit under the same contract.",
+        "V2 calibration, primary evaluation, replication, model-facing metric validation, and scientific claims remain blocked."
+      ],
+      "claim_boundary": "Stage 2F2 now preserves one passing 1,152-case development package after the guarded runner and fixed-candidate check succeeded; this is development-only synthetic sensitivity evidence, not calibration, held-out, replication, model, or scientific evidence.",
+      "entry_id": "known_geometry_v2_development_sensitivity_runner_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed"
+      ],
+      "title": "Stage 2F2 known-geometry v2 development-sensitivity runner",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_v2_development_runner.py tests/test_known_geometry_v2_development_plan.py tests/test_known_geometry_v2_redesign.py tests/test_known_geometry_primary_evaluation.py tests/test_known_geometry_calibration_lock.py tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_protocol.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-v2-development-runner --repo-root . --redesign-spec protocols/measurement_contracts/known_geometry_v2_redesign_spec_v1.json --v1-protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --v1-analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-v2-development-runner"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_v2_preregistration_spec_v1.json",
+        "src/neural_geometry/known_geometry_v2_preregistration.py",
+        "tests/test_known_geometry_v2_preregistration.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "A guarded v2 calibration runner must be implemented and preflighted before any reserved calibration support is read.",
+        "Calibration execution requires separate explicit authorization; primary evaluation, replication, model-facing metric validation, and scientific claims remain blocked."
+      ],
+      "claim_boundary": "Stage 2F3 binds the exact passing development package, admits only the tested global-scale and max-margin-midpoint procedures, and freezes disjoint calibration, primary, and replication contracts without copying development numeric candidates or reading reserved support.",
+      "entry_id": "known_geometry_v2_calibration_heldout_preregistration_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2F3 known-geometry v2 calibration and held-out preregistration",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_v2_preregistration.py tests/test_known_geometry_v2_development_runner.py tests/test_known_geometry_v2_development_plan.py tests/test_known_geometry_v2_redesign.py tests/test_known_geometry_primary_evaluation.py tests/test_known_geometry_calibration_lock.py tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_protocol.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-v2-preregistration --repo-root . --spec protocols/measurement_contracts/known_geometry_v2_preregistration_spec_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_v2_redesign_spec_v1.json --v1-protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --v1-analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-v2-preregistration"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_v2_calibration_runner.py",
+        "tests/test_known_geometry_v2_calibration_runner.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "The frozen v2 calibration split has been consumed once and must not be rerun or refit under the same preregistration.",
+        "Primary evaluation, replication, model-facing metric validation, and scientific claims remain blocked behind later gates."
+      ],
+      "claim_boundary": "Stage 2F4 produced a passing aggregate-only synthetic calibration lock; this freezes parameters but is not held-out, replication, model, or scientific evidence.",
+      "entry_id": "known_geometry_v2_calibration_runner_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated"
+      ],
+      "title": "Stage 2F4 known-geometry v2 calibration runner",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_v2_calibration_runner.py tests/test_known_geometry_v2_preregistration.py tests/test_known_geometry_v2_development_runner.py tests/test_known_geometry_v2_development_plan.py tests/test_known_geometry_v2_redesign.py tests/test_known_geometry_primary_evaluation.py tests/test_known_geometry_calibration_lock.py tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_protocol.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-v2-calibration-runner --repo-root . --preregistration protocols/measurement_contracts/known_geometry_v2_preregistration_spec_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_v2_redesign_spec_v1.json --v1-protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --v1-analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-v2-calibration-runner"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_v2_primary_evaluator.py",
+        "tests/test_known_geometry_v2_primary_evaluator.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "The frozen v2 primary split was consumed exactly once and passed; it must not be rerun or refit under the same preregistration.",
+        "Stage 2F6 replication subsequently passed once; primary and replication must remain separate, and broader Stage 2 plus model-facing and scientific validation remain blocked."
+      ],
+      "claim_boundary": "Stage 2F5 preserves one passing 1,152-case held-out synthetic primary package after the guarded evaluator passed all 12 nuisance cells; this is not replication, model, or scientific evidence.",
+      "entry_id": "known_geometry_v2_primary_evaluator_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated"
+      ],
+      "title": "Stage 2F5 known-geometry v2 primary evaluator",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_v2_primary_evaluator.py tests/test_known_geometry_v2_calibration_runner.py tests/test_known_geometry_v2_preregistration.py tests/test_known_geometry_v2_development_runner.py tests/test_known_geometry_v2_development_plan.py tests/test_known_geometry_v2_redesign.py tests/test_known_geometry_primary_evaluation.py tests/test_known_geometry_calibration_lock.py tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_protocol.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-v2-primary-evaluator --repo-root . --preregistration protocols/measurement_contracts/known_geometry_v2_preregistration_spec_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_v2_redesign_spec_v1.json --v1-protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --v1-analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-v2-primary-evaluator"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_v2_replication_evaluator.py",
+        "tests/test_known_geometry_v2_replication_evaluator.py",
+        "docs/reviews/stage2f6-known-geometry-v2-replication-evidence-review-2026-08-02.md",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "The frozen replication split was consumed exactly once and passed; it must not be rerun, retried, refit, or pooled with primary under the same preregistration.",
+        "The passing result closes the line/cycle PS_v1 synthetic pilot only; broader Stage 2, model-facing metric validation, and scientific claims remain blocked."
+      ],
+      "claim_boundary": "Stage 2F6 preserves one passing 1,152-case independent synthetic replication package with exact decisions in all 12 nuisance cells and minimum margin 0.087597704689; this is not full Stage 2, model, or scientific evidence.",
+      "entry_id": "known_geometry_v2_replication_evaluator_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated"
+      ],
+      "title": "Stage 2F6 known-geometry v2 replication evaluator",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_v2_replication_evaluator.py tests/test_known_geometry_v2_primary_evaluator.py tests/test_known_geometry_v2_calibration_runner.py tests/test_known_geometry_v2_preregistration.py tests/test_known_geometry_v2_development_runner.py tests/test_known_geometry_v2_development_plan.py tests/test_known_geometry_v2_redesign.py tests/test_known_geometry_primary_evaluation.py tests/test_known_geometry_calibration_lock.py tests/test_known_geometry_analysis_spec.py tests/test_known_geometry_protocol.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-v2-replication-evaluator --repo-root . --preregistration protocols/measurement_contracts/known_geometry_v2_preregistration_spec_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_v2_redesign_spec_v1.json --v1-protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --v1-analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run ng-validate-known-geometry-v2-replication-evaluator --repo-root . --calibration-package-dir /outside-git/stage2f4-calibration --primary-package-dir /outside-git/stage2f5-primary --report-dir /outside-git/stage2f6-replication",
+        "uv run python scripts/validate_stage.py known-geometry-v2-replication-evaluator"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/system_resonance_g3r.py",
+        "tests/test_system_resonance_g3r.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The valid two-group package is permanently excluded from shortcut training, calibration, primary evaluation, and replication.",
+        "G3R supports producer and direct-replay conformance only and does not establish a neural shortcut, reducibility pocket, resonance episode, transfer, scaling, or allometry."
+      ],
+      "claim_boundary": "A valid G3R package establishes E1 producer, replay, provenance, cost-ledger, and package conformance only.",
+      "entry_id": "system_resonance_g3r_producer_conformance_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed"
+      ],
+      "title": "System Resonance G3R producer conformance",
+      "validation_commands": [
+        "uv run pytest tests/test_system_resonance_g3r.py -q",
+        "uv run ng-validate-system-resonance-g3r-dry-run --repo-root . --consumer-repo-root ../systems-resonance --protocol ../systems-resonance/protocols/neural-geometry-pythia410m-prospective-dry-run.v0.1.json --package-dir /outside-git/pythia410m-g3r"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/system_resonance_g4_conformance.py",
+        "tests/test_system_resonance_g4_conformance.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "Clean merged producer and consumer commits, optional byproduct lineage adjudication, a new execution-binding protocol, and one-shot authorization remain absent; the model byte attestation is resolved separately.",
+        "Synthetic affine recovery or non-recovery is software conformance only and cannot be promoted as a neural shortcut or reducibility result."
+      ],
+      "claim_boundary": "The 30-row deterministic package validates E1 affine-ridge, selection, controls, cost-formula, redaction, and package behavior without accessing a model or G4 neural record.",
+      "entry_id": "system_resonance_g4_runner_conformance_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed"
+      ],
+      "title": "System Resonance G4 synthetic runner conformance",
+      "validation_commands": [
+        "uv run pytest tests/test_system_resonance_g4_conformance.py -q",
+        "uv run ng-validate-system-resonance-g4-runner-conformance --repo-root . --consumer-repo-root ../systems-resonance --contract ../systems-resonance/protocols/neural-geometry-pythia410m-g4-runner-conformance.v0.1.json --package-dir /outside-git/pythia410m-g4-runner-conformance-v0.1"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/system_resonance_g5_localization.py",
+        "tests/test_system_resonance_g5_localization.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The producer and consumer changes must be merged and independently validated before a new execution protocol can bind their exact commits and files.",
+        "Model load, G5 observation generation, scientific evaluation, replication access, atlas admission, and product promotion require a new protocol and explicit one-shot authorization."
+      ],
+      "claim_boundary": "The exact nine-cell, 270-record synthetic package validates E1 generic replay, observer-token selection, frozen-map controls, per-cell classification, cost accounting, redaction, and atomic-package behavior without model access or scientific measurement.",
+      "entry_id": "system_resonance_g5_localization_runner_conformance_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "System Resonance G5 localization-runner conformance",
+      "validation_commands": [
+        "uv run pytest tests/test_system_resonance_g5_localization.py -q",
+        "uv run ng-validate-system-resonance-g5-runner-conformance --consumer-repo-root ../systems-resonance --protocol ../systems-resonance/protocols/neural-geometry-pythia410m-g5-fixed-map-localization-preregistration.v0.2.json --package-dir /outside-git/g5-runner-conformance"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/system_resonance_g5_execution.py",
+        "src/neural_geometry/system_resonance_g5_localization.py",
+        "tests/test_system_resonance_g5_execution.py",
+        "docs/plans/system-resonance-g5-scientific-entrypoint-v0.1.md",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The v0.4 one-shot was consumed and failed after authorization consumption on distance-unit pair-count validation; retry under v0.4 is forbidden.",
+        "The v0.5 one-shot was executed once on the M5 Pro and completed with no eligible final-token candidate cell; the result was diagnosed as a metric-basis mismatch and retry under v0.5 is forbidden.",
+        "The v0.6 one-shot was executed once on the M5 Pro in the formal-v1 basis and completed with 7 of 9 candidate fixed-map neighbor cells; retry under v0.6 is forbidden and any further G5 measurement requires a new versioned protocol, fresh preflight receipt, and separate explicit owner one-shot authorization."
+      ],
+      "claim_boundary": "The model-capable G5 producer is E1 software bound to the v0.6 design and consumer execution protocols, validated with a fake Pythia-shaped runtime over the exact 234-record path, and executed once on the M5 Pro under v0.5 (no candidate, metric-basis mismatch) and once under v0.6 (7 of 9 candidate fixed-map neighbor cells in the formal-v1 basis). Both results are preserved; retry is forbidden under v0.4, v0.5, and v0.6.",
+      "entry_id": "system_resonance_g5_scientific_producer_entrypoint_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "System Resonance G5 scientific producer entrypoint",
+      "validation_commands": [
+        "uv run pytest tests/test_system_resonance_g5_execution.py tests/test_system_resonance_g5_localization.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/system_resonance_model_snapshot_attestation.py",
+        "tests/test_system_resonance_model_snapshot_attestation.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "Clean merged producer and consumer commits and a new execution-binding protocol remain absent.",
+        "A valid byte attestation does not authorize model load, G4 record generation, shortcut training, held-out access, or scientific claims."
+      ],
+      "claim_boundary": "The exact eight-file Pythia 410M snapshot passed official Hub verification and producer plus independent-consumer streaming SHA-256 as E1 byte-identity and provenance evidence only.",
+      "entry_id": "system_resonance_model_snapshot_attestation_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed"
+      ],
+      "title": "System Resonance model-snapshot byte attestation",
+      "validation_commands": [
+        "uv run pytest tests/test_system_resonance_model_snapshot_attestation.py -q",
+        "uv run ng-validate-system-resonance-model-snapshot-attestation --repo-root . --consumer-repo-root ../systems-resonance --contract ../systems-resonance/protocols/neural-geometry-pythia410m-model-snapshot-attestation.v0.1.json --cache-root $NG_LAB_ROOT/cache/huggingface/hub --package-dir /outside-git/pythia410m-model-snapshot-attestation-v0.1"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/system_resonance_g4_execution.py",
+        "tests/test_system_resonance_g4_execution.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The implementation must be merged and then bound by exact commit and file hashes in the Systems Resonance v0.3 execution protocol before invocation.",
+        "Implementation validation does not authorize model load, primary access, retry, replication, transfer, scaling, allometry, global reducibility, or resonance claims."
+      ],
+      "claim_boundary": "The guarded producer implements the frozen 30-record affine-ridge primary path, one-shot consumption, dual-profile reporting, and replication exclusion; tests are software evidence only until a separately bound run executes.",
+      "entry_id": "system_resonance_g4_one_shot_primary_runner_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "System Resonance G4 one-shot primary runner",
+      "validation_commands": [
+        "uv run pytest tests/test_system_resonance_g4_execution.py tests/test_system_resonance_g4_conformance.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/stage2g-model-entry-and-visualization-readiness-contract-2026-08-02.md",
+        "docs/reviews/stage2f6-known-geometry-v2-replication-evidence-review-2026-08-02.md",
+        "docs/reviews/stage2g-known-geometry-metric-training-lock-review-2026-08-02.md",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "Stage 2G metric training passed once, but calibration, primary, and replication gates remain unexecuted.",
+        "The passing parameter lock does not authorize calibration, held-out support, model inference, or a scientific claim."
+      ],
+      "claim_boundary": "Stage 2G freezes the minimum bridge to a first 70M model-entry experiment: line/cycle/tree observer-frame stability, a topology-sensitive adapter, and a later payload-free Stage 3A contract; it is not measurement evidence or execution authority.",
+      "entry_id": "known_geometry_stage2g_model_entry_coverage_contract_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G model-entry coverage decision",
+      "validation_commands": [
+        "uv run ng-validate-project-governance --repo-root ."
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json",
+        "src/neural_geometry/known_geometry_stage2g_preregistration.py",
+        "tests/test_known_geometry_stage2g_preregistration.py",
+        "docs/plans/stage2g-model-entry-and-visualization-readiness-contract-2026-08-02.md",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "The metric-training split has been consumed once and must not be regenerated or refit.",
+        "Calibration, primary, replication, Stage 3, and model inference remain blocked behind the exact passing lock, separate implementation gates, and explicit authorization."
+      ],
+      "claim_boundary": "The Stage 2G preregistration freezes fresh disjoint role and transform namespaces, line/cycle/tree coverage, observer-frame and topology controls, the PS_v1/PSE_v1/LGD_v1 bundle, separate held-out uncertainty, and fail-closed execution boundaries without generating or reading support.",
+      "entry_id": "known_geometry_stage2g_model_entry_preregistration_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G model-entry preregistration",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_preregistration.py tests/test_known_geometry_v2_preregistration.py tests/test_formal_metrics.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-preregistration --repo-root . --spec protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json --v2-preregistration protocols/measurement_contracts/known_geometry_v2_preregistration_spec_v1.json --v2-redesign-spec protocols/measurement_contracts/known_geometry_v2_redesign_spec_v1.json --v1-protocol protocols/measurement_contracts/known_geometry_measurement_protocol_v1.json --v1-analysis-spec protocols/measurement_contracts/known_geometry_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-preregistration"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_stage2g_generator_spec_v1.json",
+        "protocols/measurement_contracts/known_geometry_stage2g_premeasurement_analysis_spec_v1.json",
+        "src/neural_geometry/known_geometry_stage2g_generator.py",
+        "src/neural_geometry/known_geometry_stage2g_analysis_spec.py",
+        "tests/test_known_geometry_stage2g_generator.py",
+        "tests/test_known_geometry_stage2g_analysis_spec.py",
+        "docs/reviews/stage2g-known-geometry-metric-training-lock-review-2026-08-02.md",
+        "docs/reviews/stage2g-known-geometry-calibration-lock-review-2026-08-02.md",
+        "docs/validation.md",
+        "scripts/validate_stage.py"
+      ],
+      "blockers": [
+        "The metric-training split passed once and the calibration split failed once; neither may be regenerated or refit under this contract.",
+        "Primary, replication, Stage 3, and model inference remain blocked behind a versioned redesign with fresh support and new passing frozen locks."
+      ],
+      "claim_boundary": "The Stage 2G deterministic generator is validated only on nonreserved sentinel seeds, and the premeasurement analysis contract freezes parameter-selection, ordering, uncertainty, aggregate-output, and UI read-model semantics without generating support or reading metric values.",
+      "entry_id": "known_geometry_stage2g_generator_and_analysis_spec_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G deterministic generator and premeasurement analysis specification",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_generator.py tests/test_known_geometry_stage2g_analysis_spec.py tests/test_known_geometry_stage2g_preregistration.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-generator --repo-root . --generator-spec protocols/measurement_contracts/known_geometry_stage2g_generator_spec_v1.json --preregistration protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json",
+        "uv run ng-validate-known-geometry-stage2g-analysis-spec --repo-root . --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_premeasurement_analysis_spec_v1.json --preregistration protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_generator_spec_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-generator",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-analysis-spec"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_stage2g_training_calibration_runner.py",
+        "tests/test_known_geometry_stage2g_training_calibration_runner.py",
+        "protocols/measurement_contracts/known_geometry_stage2g_premeasurement_analysis_spec_v1.json",
+        "docs/reviews/stage2g-known-geometry-metric-training-lock-review-2026-08-02.md",
+        "docs/reviews/stage2g-known-geometry-calibration-lock-review-2026-08-02.md",
+        "docs/plans/stage2g-model-entry-and-visualization-readiness-contract-2026-08-02.md",
+        "docs/validation.md",
+        "scripts/validate_stage.py",
+        "pyproject.toml"
+      ],
+      "blockers": [
+        "Metric training passed once and must not be rerun, regenerated, or refit under the same contract.",
+        "Calibration failed once and must not be rerun, regenerated, or refit; primary, replication, and model inference remain inaccessible."
+      ],
+      "claim_boundary": "The Stage 2G runner preflight validates authorization-first metric-training and calibration software, exact aggregate lock packages, failure preservation, and primary/replication exclusion without generating reserved support, reading metrics, or invoking a model.",
+      "entry_id": "known_geometry_stage2g_training_calibration_runner_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G metric-training and calibration guarded runner",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_training_calibration_runner.py tests/test_known_geometry_stage2g_analysis_spec.py tests/test_known_geometry_stage2g_generator.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-training-calibration-runner --repo-root . --preregistration protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_generator_spec_v1.json --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_premeasurement_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-training-calibration-runner"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/stage2g-known-geometry-metric-training-lock-review-2026-08-02.md",
+        "protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json",
+        "protocols/measurement_contracts/known_geometry_stage2g_generator_spec_v1.json",
+        "protocols/measurement_contracts/known_geometry_stage2g_premeasurement_analysis_spec_v1.json",
+        "src/neural_geometry/known_geometry_stage2g_training_calibration_runner.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The passing metric-training lock freezes parameters only; it is not calibration, held-out, model, topology, or scientific evidence.",
+        "Calibration failed against this exact lock, and neither consumed split can be rerun."
+      ],
+      "claim_boundary": "The exact Stage 2G metric-training workload passed once and froze the formal scale, local radius, and topology candidate set in a valid aggregate-only lock; it establishes no calibration or held-out result.",
+      "entry_id": "known_geometry_stage2g_metric_training_lock_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "executed",
+        "gated"
+      ],
+      "title": "Stage 2G metric-training parameter lock",
+      "validation_commands": [
+        "uv run ng-validate-known-geometry-stage2g-training-calibration-runner --repo-root . --metric-training-report-dir $NG_LAB_ROOT/reports/known-geometry-stage2g/metric-training-v1"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/stage2g-known-geometry-calibration-lock-review-2026-08-02.md",
+        "docs/reviews/stage2g-known-geometry-calibration-failure-review-2026-08-02.md",
+        "docs/reviews/stage2g-known-geometry-metric-training-lock-review-2026-08-02.md",
+        "protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json",
+        "protocols/measurement_contracts/known_geometry_stage2g_generator_spec_v1.json",
+        "protocols/measurement_contracts/known_geometry_stage2g_premeasurement_analysis_spec_v1.json",
+        "src/neural_geometry/known_geometry_stage2g_training_calibration_runner.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The frozen calibration gate failed the PS_v1 separation and topology-adapter criteria; this is not held-out, model, topology-recovery, or scientific evidence.",
+        "Calibration cannot be rerun or tuned under this contract, and primary, replication, Stage 3A, and model execution are blocked pending a versioned redesign with fresh support."
+      ],
+      "claim_boundary": "The exact Stage 2G calibration workload failed once in a valid aggregate-only lock; abstention passed, while PS_v1 separation and topology-adapter calibration failed, requiring stop and redesign.",
+      "entry_id": "known_geometry_stage2g_calibration_lock_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "executed",
+        "failed",
+        "gated"
+      ],
+      "title": "Stage 2G failed calibration lock",
+      "validation_commands": [
+        "uv run ng-validate-known-geometry-stage2g-training-calibration-runner --repo-root . --metric-training-report-dir $NG_LAB_ROOT/reports/known-geometry-stage2g/metric-training-v1 --calibration-report-dir $NG_LAB_ROOT/reports/known-geometry-stage2g/calibration-v1"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/stage2g-known-geometry-calibration-failure-review-2026-08-02.md",
+        "docs/reviews/stage2g-known-geometry-calibration-lock-review-2026-08-02.md",
+        "docs/reviews/stage2g-known-geometry-metric-training-lock-review-2026-08-02.md",
+        "protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json",
+        "protocols/measurement_contracts/known_geometry_stage2g_premeasurement_analysis_spec_v1.json",
+        "src/neural_geometry/known_geometry_stage2g_generator.py",
+        "src/neural_geometry/known_geometry_stage2g_training_calibration_runner.py"
+      ],
+      "blockers": [
+        "The review is static post-failure analysis and does not establish a replacement metric, topology adapter, abstention mechanism, or passing gate.",
+        "The Stage 2G v2 development role was consumed once and ended FAIL_OPERATIONAL without admitting a candidate or parameter; its successor requires a new payload-free versioned contract."
+      ],
+      "claim_boundary": "Static review confirms global PS_v1 overlap and contract-level topology-identifiability, missingness, and abstention-design defects without reading raw cases or producing new measurement evidence.",
+      "entry_id": "known_geometry_stage2g_calibration_failure_review_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G calibration failure review and v2 decision boundary",
+      "validation_commands": [
+        "uv run ng-validate-project-governance --repo-root ."
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json",
+        "src/neural_geometry/known_geometry_stage2g_v2_redesign.py",
+        "tests/test_known_geometry_stage2g_v2_redesign.py",
+        "docs/reviews/stage2g-known-geometry-calibration-failure-review-2026-08-02.md",
+        "docs/validation.md",
+        "scripts/validate_stage.py",
+        "pyproject.toml"
+      ],
+      "blockers": [
+        "The graph-geodesic generator, metric-decomposition adapter, matched-ordering analysis, edge-fidelity endpoint, observer-derived abstention candidate, and guarded development plan were implemented, but the consumed v2 development role failed operationally before admitting a measurement result.",
+        "The payload-free v3 successor contract plus generator and analysis implementations now freeze corrected OOD eligibility and fresh seed reservations; its development plan and runner, support generation, numeric fitting, calibration, held-out access, replication, Stage 3A, and model inference remain unauthorized."
+      ],
+      "claim_boundary": "Stage 2G v2 binds the exact failed v1 lineage and freezes fresh seed reservations plus separate distance, local-geometry, topology-class, edge-rewiring, missingness, and observer-derived abstention contracts; validation is payload-free design evidence, not measurement, model, topology-recovery, OOD, or scientific evidence.",
+      "entry_id": "known_geometry_stage2g_v2_redesign_spec_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G v2 post-failure redesign contract",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_v2_redesign.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-v2-redesign --repo-root . --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json --preregistration protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_generator_spec_v1.json --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_premeasurement_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json --failure-review docs/reviews/stage2g-known-geometry-calibration-failure-review-2026-08-02.md",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v2-redesign"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_stage2g_v2_generator_spec_v1.json",
+        "protocols/measurement_contracts/known_geometry_stage2g_v2_premeasurement_analysis_spec_v1.json",
+        "src/neural_geometry/known_geometry_stage2g_v2_generator.py",
+        "src/neural_geometry/known_geometry_stage2g_v2_analysis_spec.py",
+        "tests/test_known_geometry_stage2g_v2_generator.py",
+        "tests/test_known_geometry_stage2g_v2_analysis_spec.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py",
+        "pyproject.toml"
+      ],
+      "blockers": [
+        "The generator and analysis validate on nonreserved in-memory sentinel cases, but the consumed v2 development role ended FAIL_OPERATIONAL without admitting candidate, parameter, check, held-out, or replication evidence.",
+        "The original role cannot be retried; the payload-free v3 successor contract plus generator and analysis implementations now exist, but its development plan and runner and all fresh support access remain pending."
+      ],
+      "claim_boundary": "The Stage 2G v2 generator and analysis implement observer-separated distance and graph-geodesic channels, metric-decomposition topology, edge fidelity, matched margins, partial-topology abstention, and observer-derived OOD feature semantics; deterministic sentinel validation is software evidence only, not topology, OOD, model, or scientific evidence.",
+      "entry_id": "known_geometry_stage2g_v2_generator_and_analysis_spec_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G v2 deterministic generator and premeasurement analysis",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_v2_generator.py tests/test_known_geometry_stage2g_v2_analysis_spec.py tests/test_known_geometry_stage2g_v2_redesign.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-v2-generator --repo-root . --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v2_generator_spec_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json",
+        "uv run ng-validate-known-geometry-stage2g-v2-analysis-spec --repo-root . --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v2_premeasurement_analysis_spec_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v2_generator_spec_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v2-generator",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v2-analysis-spec"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_stage2g_v2_development_plan.py",
+        "src/neural_geometry/known_geometry_stage2g_v2_development_runner.py",
+        "tests/test_known_geometry_stage2g_v2_development_plan.py",
+        "tests/test_known_geometry_stage2g_v2_development_runner.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py",
+        "pyproject.toml"
+      ],
+      "blockers": [
+        "The V2_REDESIGN_DEVELOPMENT role was consumed once and preserved as FAIL_OPERATIONAL; no candidate, provisional parameter, support digest, or check result was admitted.",
+        "The current OOD-reference path has an unavoidable zero-MAD defect, the role cannot be retried, and successor execution, metric training, calibration, primary, replication, Stage 3A, and model inference remain unauthorized."
+      ],
+      "claim_boundary": "The Stage 2G v2 development plan freezes disjoint reference-fit, candidate-selection, and no-refit check subroles plus an authorization-first aggregate-only runner; validation is software preflight evidence, not development, topology, OOD, model, or scientific evidence.",
+      "entry_id": "known_geometry_stage2g_v2_development_plan_and_runner_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G v2 development plan and guarded runner",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_v2_development_plan.py tests/test_known_geometry_stage2g_v2_development_runner.py tests/test_known_geometry_stage2g_v2_analysis_spec.py tests/test_known_geometry_stage2g_v2_generator.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-v2-development-plan --repo-root . --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v2_generator_spec_v1.json --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v2_premeasurement_analysis_spec_v1.json",
+        "uv run ng-validate-known-geometry-stage2g-v2-development-runner --repo-root . --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v2_generator_spec_v1.json --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v2_premeasurement_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v2-development-plan",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v2-development-runner"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/stage2g-v2-development-operational-failure-review-2026-08-03.md",
+        "src/neural_geometry/known_geometry_stage2g_v2_operational_failure_review.py",
+        "src/neural_geometry/known_geometry_stage2g_v2_development_runner.py",
+        "tests/test_known_geometry_stage2g_v2_operational_failure_review.py",
+        "tests/test_known_geometry_stage2g_v2_development_runner.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py",
+        "pyproject.toml"
+      ],
+      "blockers": [
+        "The historical package records ValueError but not the exact failure stage or exception message, so the first historical raise site is not recoverable.",
+        "The nonreserved reproduction proves the old OOD-reference path cannot complete; the separate v3 successor, generator, and analysis contracts now freeze the corrected implementation but still authorize no fresh support or scientific claim."
+      ],
+      "claim_boundary": "The exact aggregate-only v2 failure is bound and the full nonreserved candidate grid confirms structurally zero-MAD OOD features; this is operational failure evidence, not development, topology, OOD, held-out, model, mechanism, or scientific evidence.",
+      "entry_id": "known_geometry_stage2g_v2_operational_failure_review_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "failed",
+        "gated"
+      ],
+      "title": "Stage 2G v2 operational failure review and successor gate",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_v2_operational_failure_review.py tests/test_known_geometry_stage2g_v2_development_runner.py tests/test_known_geometry_stage2g_v2_analysis_spec.py tests/test_known_geometry_stage2g_v2_generator.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-v2-operational-failure-review --repo-root . --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v2_generator_spec_v1.json --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v2_premeasurement_analysis_spec_v1.json --failure-review docs/reviews/stage2g-v2-development-operational-failure-review-2026-08-03.md",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v2-operational-failure-review"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_stage2g_v3_successor_contract_v1.json",
+        "src/neural_geometry/known_geometry_stage2g_v3_successor_contract.py",
+        "tests/test_known_geometry_stage2g_v3_successor_contract.py",
+        "docs/reviews/stage2g-v2-development-operational-failure-review-2026-08-03.md",
+        "docs/validation.md",
+        "scripts/validate_stage.py",
+        "pyproject.toml"
+      ],
+      "blockers": [
+        "The nine-feature common OOD space passes only deterministic nonreserved sentinel fit-and-score checks; it has not been fit, calibrated, or evaluated on fresh reserved support.",
+        "The exact two-file v3 plan package is staged and validated outside Git, but no reserved support has been generated; execution, held-out access, model inference, and scientific claims remain unauthorized."
+      ],
+      "claim_boundary": "The v3 contract quarantines the consumed v2 failure, freezes a common positive-MAD OOD feature space and fresh disjoint seed reservations, and validates the nonreserved software path; it is contract evidence only, not OOD calibration, topology recovery, model, mechanism, or scientific evidence.",
+      "entry_id": "known_geometry_stage2g_v3_successor_contract_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G v3 payload-free successor contract",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_v3_successor_contract.py tests/test_known_geometry_stage2g_v2_operational_failure_review.py tests/test_known_geometry_stage2g_v2_analysis_spec.py tests/test_known_geometry_stage2g_v2_generator.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-v3-successor-contract --repo-root . --contract protocols/measurement_contracts/known_geometry_stage2g_v3_successor_contract_v1.json --preregistration protocols/measurement_contracts/known_geometry_stage2g_model_entry_preregistration_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v2_generator_spec_v1.json --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v2_premeasurement_analysis_spec_v1.json --failure-review docs/reviews/stage2g-v2-development-operational-failure-review-2026-08-03.md",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v3-successor-contract"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/known_geometry_stage2g_v3_generator_spec_v1.json",
+        "protocols/measurement_contracts/known_geometry_stage2g_v3_premeasurement_analysis_spec_v1.json",
+        "src/neural_geometry/known_geometry_stage2g_v3_generator.py",
+        "src/neural_geometry/known_geometry_stage2g_v3_analysis_spec.py",
+        "tests/test_known_geometry_stage2g_v3_generator.py",
+        "tests/test_known_geometry_stage2g_v3_analysis_spec.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py",
+        "pyproject.toml"
+      ],
+      "blockers": [
+        "The generator and analysis validate only nonreserved in-memory sentinel cases; no fresh v3 reserved support has been generated, fit, calibrated, or evaluated.",
+        "The v3 development plan and guarded runner now exist and the exact two-file plan package is staged and validated outside Git, but no reserved support has been generated and development execution, held-out access, model inference, and scientific claims remain unauthorized."
+      ],
+      "claim_boundary": "The Stage 2G v3 generator and analysis implement exact v2 fixture inheritance, fresh v3 roles and schemas, the frozen nine-feature positive-MAD OOD space, and unchanged topology endpoints; deterministic sentinel validation is software evidence only, not topology, OOD, model, or scientific evidence.",
+      "entry_id": "known_geometry_stage2g_v3_generator_and_analysis_spec_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Stage 2G v3 deterministic generator and premeasurement analysis",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_v3_generator.py tests/test_known_geometry_stage2g_v3_analysis_spec.py tests/test_known_geometry_stage2g_v3_successor_contract.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-v3-generator --repo-root . --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v3_generator_spec_v1.json --successor-contract protocols/measurement_contracts/known_geometry_stage2g_v3_successor_contract_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json --v2-generator-spec protocols/measurement_contracts/known_geometry_stage2g_v2_generator_spec_v1.json",
+        "uv run ng-validate-known-geometry-stage2g-v3-analysis-spec --repo-root . --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v3_premeasurement_analysis_spec_v1.json --successor-contract protocols/measurement_contracts/known_geometry_stage2g_v3_successor_contract_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json --v2-analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v2_premeasurement_analysis_spec_v1.json --v3-generator-spec protocols/measurement_contracts/known_geometry_stage2g_v3_generator_spec_v1.json --v2-generator-spec protocols/measurement_contracts/known_geometry_stage2g_v2_generator_spec_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v3-generator",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v3-analysis-spec"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "src/neural_geometry/known_geometry_stage2g_v3_development_plan.py",
+        "src/neural_geometry/known_geometry_stage2g_v3_development_runner.py",
+        "tests/test_known_geometry_stage2g_v3_development_plan.py",
+        "tests/test_known_geometry_stage2g_v3_development_runner.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py",
+        "pyproject.toml"
+      ],
+      "blockers": [
+        "The V3_SUCCESSOR_DEVELOPMENT role was consumed once and preserved as FAIL_DEVELOPMENT_CHECK after the check LGD margin fell to -0.084105444818 and the OOD error rate reached 0.051587301587.",
+        "The role cannot be retried; successor-contract work, metric training, calibration, primary, replication, Stage 3A, model inference, and scientific claims remain unauthorized."
+      ],
+      "claim_boundary": "The Stage 2G v3 development plan freezes disjoint reference-fit, candidate-selection, and no-refit check subroles plus an authorization-first aggregate-only runner using the exact nine-feature OOD space; validation is software preflight evidence, not development, topology, OOD, model, or scientific evidence.",
+      "entry_id": "known_geometry_stage2g_v3_development_plan_and_runner_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "failed",
+        "gated"
+      ],
+      "title": "Stage 2G v3 development plan and guarded runner",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_v3_development_plan.py tests/test_known_geometry_stage2g_v3_development_runner.py tests/test_known_geometry_stage2g_v3_analysis_spec.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-v3-development-plan --repo-root . --successor-contract protocols/measurement_contracts/known_geometry_stage2g_v3_successor_contract_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v3_generator_spec_v1.json --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v3_premeasurement_analysis_spec_v1.json",
+        "uv run ng-validate-known-geometry-stage2g-v3-development-runner --repo-root . --successor-contract protocols/measurement_contracts/known_geometry_stage2g_v3_successor_contract_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v3_generator_spec_v1.json --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v3_premeasurement_analysis_spec_v1.json --formal-metric-protocol protocols/metric_contracts/sno_formal_metrics_v1.json",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v3-development-plan",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v3-development-runner"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/stage2g-v3-development-failure-review-2026-08-04.md",
+        "src/neural_geometry/known_geometry_stage2g_v3_failure_review.py",
+        "src/neural_geometry/known_geometry_stage2g_v3_development_runner.py",
+        "src/neural_geometry/known_geometry_stage2g_v2_generator.py",
+        "tests/test_known_geometry_stage2g_v3_failure_review.py",
+        "docs/validation.md",
+        "scripts/validate_stage.py",
+        "pyproject.toml"
+      ],
+      "blockers": [
+        "The aggregate evidence localizes the recorded LGD minimum to the line family at noise 0.03, but the exact cluster and missingness stratum are unrecoverable because raw and per-case rows were intentionally not persisted.",
+        "The four-case OOD overrun is consistent with finite-sample variation and does not authorize a retry; a separate payload-free decision is required before any versioned successor-contract design."
+      ],
+      "claim_boundary": "The exact aggregate-only v3 failure is bound and source inspection confirms a high-noise collapse-control inversion under the frozen LGD gate; this is development failure-review evidence, not calibration, held-out, model, mechanism, or scientific evidence.",
+      "entry_id": "known_geometry_stage2g_v3_failure_review_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "failed",
+        "gated"
+      ],
+      "title": "Stage 2G v3 aggregate-only development failure review",
+      "validation_commands": [
+        "uv run pytest tests/test_known_geometry_stage2g_v3_failure_review.py tests/test_known_geometry_stage2g_v3_development_runner.py tests/test_known_geometry_stage2g_v3_development_plan.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-known-geometry-stage2g-v3-failure-review --repo-root . --successor-contract protocols/measurement_contracts/known_geometry_stage2g_v3_successor_contract_v1.json --redesign-spec protocols/measurement_contracts/known_geometry_stage2g_v2_redesign_spec_v1.json --generator-spec protocols/measurement_contracts/known_geometry_stage2g_v3_generator_spec_v1.json --analysis-spec protocols/measurement_contracts/known_geometry_stage2g_v3_premeasurement_analysis_spec_v1.json --failure-review docs/reviews/stage2g-v3-development-failure-review-2026-08-04.md",
+        "uv run python scripts/validate_stage.py known-geometry-stage2g-v3-failure-review"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/project-assessment-and-next-stage-validation-trajectory-2026-07-13.md",
+        "docs/reviews/stage2f6-known-geometry-v2-replication-evidence-review-2026-08-02.md",
+        "docs/reviews/stage2g-known-geometry-calibration-lock-review-2026-08-02.md",
+        "docs/plans/stage2g-model-entry-and-visualization-readiness-contract-2026-08-02.md"
+      ],
+      "blockers": [
+        "The Stage 2F v2 line/cycle PS_v1 pilot and Stage 2G metric-training lock passed, but the Stage 2G calibration gate failed before the line/cycle/tree observer-frame and topology held-out bridge.",
+        "The broader family, metric, and control universe remains required for full Stage 2 scientific closure even if the smaller model-entry bridge later passes."
+      ],
+      "claim_boundary": "The Stage 2F v2 line/cycle PS_v1 pilot is gated through independent synthetic replication; this partial closure does not establish full Stage 2 or model-facing metric validity.",
+      "entry_id": "known_geometry_measurement_validation_v1",
+      "kind": "measurement",
+      "scientific_claim_ready": false,
+      "states": [
+        "planned"
+      ],
+      "title": "Stage 2 known-geometry measurement validation",
+      "validation_commands": []
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/project-assessment-and-next-stage-validation-trajectory-2026-07-13.md",
+        "docs/reviews/stage2f6-known-geometry-v2-replication-evidence-review-2026-08-02.md",
+        "docs/reviews/stage2g-known-geometry-calibration-lock-review-2026-08-02.md",
+        "docs/plans/stage2g-model-entry-and-visualization-readiness-contract-2026-08-02.md"
+      ],
+      "blockers": [
+        "The Stage 2G calibration gate failed once, so primary and replication are blocked and their evaluators do not yet exist.",
+        "A payload-free Stage 3A execution contract with split binding, baselines, cluster units, resource stop rules, sequential 70M/160M/410M adjudication, and separate explicit authorization remains absent."
+      ],
+      "claim_boundary": "No confirmatory cyclic claim or new scale-up run is currently authorized.",
+      "entry_id": "confirmatory_cyclic_model_benchmark",
+      "kind": "experiment",
+      "scientific_claim_ready": false,
+      "states": [
+        "planned"
+      ],
+      "title": "Stage 3 confirmatory cyclic model benchmark",
+      "validation_commands": []
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/project-assessment-and-next-stage-validation-trajectory-2026-07-13.md"
+      ],
+      "blockers": [
+        "Predictive targets, cheap baselines, calibration, and held-out generalization are not closed."
+      ],
+      "claim_boundary": "Observer plumbing is not evidence of predictive structural observability.",
+      "entry_id": "observer_generalization_validation",
+      "kind": "experiment",
+      "scientific_claim_ready": false,
+      "states": [
+        "planned"
+      ],
+      "title": "Stage 4 observer generalization validation",
+      "validation_commands": []
+    },
+    {
+      "artifact_refs": [
+        "pyproject.toml",
+        "docs/product-architecture.md",
+        "docs/plans/neural-atlas-ui-v1-product-definition-2026-08-04.md",
+        "protocols/product_contracts/neural_atlas_ui_read_model_v1.json",
+        "protocols/product_contracts/neural_atlas_workspace_manifest_v1.json",
+        "protocols/product_contracts/neural_atlas_view_state_v1.json",
+        "protocols/product_contracts/neural_atlas_frame_shadow_v1.json",
+        "protocols/product_contracts/neural_atlas_atlas_tomology_v1.json",
+        "protocols/product_contracts/neural_atlas_reconstruction_playback_v1.json",
+        "protocols/product_contracts/neural_atlas_bundle_v1.json",
+        "protocols/product_contracts/neural_atlas_release_review_v1.json",
+        "protocols/product_contracts/neural_atlas_hosted_release_preregistration_v1.json",
+        "protocols/product_contracts/neural_atlas_hosted_release_review_v1.json",
+        "protocols/product_contracts/neural_atlas_independent_accessibility_handoff_v1.json",
+        "protocols/product_contracts/neural_atlas_independent_review_access_v1.json",
+        "protocols/product_contracts/neural_atlas_product_proof_v1.json",
+        "src/neural_geometry/neural_atlas_ui.py",
+        "src/neural_geometry/neural_atlas_view_state.py",
+        "src/neural_geometry/neural_atlas_frame_shadow.py",
+        "src/neural_geometry/neural_atlas_atlas_tomology.py",
+        "src/neural_geometry/neural_atlas_reconstruction_playback.py",
+        "src/neural_geometry/neural_atlas_bundle.py",
+        "src/neural_geometry/neural_atlas_runtime.py",
+        "src/neural_geometry/neural_atlas_release_review.py",
+        "src/neural_geometry/neural_atlas_hosted_release_preregistration.py",
+        "src/neural_geometry/neural_atlas_hosted_release_review.py",
+        "src/neural_geometry/neural_atlas_independent_accessibility_handoff.py",
+        "src/neural_geometry/neural_atlas_independent_review_access.py",
+        "src/neural_geometry/neural_atlas_product_proof.py",
+        "tests/fixtures/neural_atlas/ui_state_gallery_v1.json",
+        "tests/fixtures/neural_atlas/frame_shadow_gallery_v1.json",
+        "tests/fixtures/neural_atlas/atlas_tomology_gallery_v1.json",
+        "tests/fixtures/neural_atlas/reconstruction_playback_gallery_v1.json",
+        "tests/test_neural_atlas_ui.py",
+        "tests/test_neural_atlas_frame_shadow.py",
+        "tests/test_neural_atlas_atlas_tomology.py",
+        "tests/test_neural_atlas_reconstruction_playback.py",
+        "tests/test_neural_atlas_bundle.py",
+        "tests/test_neural_atlas_release_review.py",
+        "tests/test_neural_atlas_hosted_release_preregistration.py",
+        "tests/test_neural_atlas_hosted_release_review.py",
+        "tests/test_neural_atlas_independent_accessibility_handoff.py",
+        "tests/test_neural_atlas_independent_review_access.py",
+        "tests/test_neural_atlas_product_proof.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The exact protected-preview handoff, reviewer-assignment and bounded-access preflight, and returned-receipt intake are ready, but a named independent reviewer and access authorizer must still complete the external assignment record, an authorized operator must provision and later revoke exact preview access, and the reviewer must complete the frozen VoiceOver, NVDA, and keyboard-only review.",
+        "The hosted gate review cannot grant production promotion or release authority; both remain separate explicit decisions after external evidence closes.",
+        "Predictive validation and calibrated abstention must precede product authority."
+      ],
+      "claim_boundary": "The validated metadata-only read model, Evidence Cockpit, allowlisted workspace loader, deterministic view-state export, A/B Frame Explorer, aggregate Shadow Map, Structural Atlas, Tomology Workbench, synthetic Reconstruction playback, consolidated seven-screen offline bundle, automated keyboard and responsive hardening, hardened loopback runtime, static product proof, protected-preview preregistration, deterministic hosted and independent receipt gate review, exact independent-review handoff workbook, bounded reviewer-assignment and access preflight, and operator-facing returned-receipt intake are implemented product software; a completed hosted receipt may establish only the exact protected-preview gate it binds, an access preflight never establishes that access was provisioned, and a completed rejected accessibility receipt remains valid negative evidence. None of these artifacts is independent customer acceptance, accessibility certification, measurement, reconstruction, discovered-structure, mechanism, causal-transition, model, topology, active-acquisition-benefit, steering, safety, scientific, release-authority, or production-authority evidence.",
+      "entry_id": "neural_atlas_product_surface",
+      "kind": "product",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Neural Atlas product surface",
+      "validation_commands": [
+        "uv run pytest tests/test_neural_atlas_ui.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_frame_shadow.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_atlas_tomology.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_reconstruction_playback.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_bundle.py tests/test_neural_atlas_product_proof.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_release_review.py tests/test_neural_atlas_bundle.py tests/test_neural_atlas_product_proof.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_hosted_release_review.py tests/test_neural_atlas_hosted_release_preregistration.py tests/test_neural_atlas_release_review.py tests/test_neural_atlas_bundle.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_independent_accessibility_handoff.py tests/test_neural_atlas_hosted_release_review.py tests/test_neural_atlas_hosted_release_preregistration.py tests/test_neural_atlas_bundle.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_hosted_release_review.py tests/test_neural_atlas_independent_accessibility_handoff.py tests/test_neural_atlas_hosted_release_preregistration.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_independent_review_access.py tests/test_neural_atlas_independent_accessibility_handoff.py tests/test_neural_atlas_hosted_release_review.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run pytest tests/test_neural_atlas_product_proof.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run python scripts/validate_stage.py docs"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/safety-validation-plan.md"
+      ],
+      "blockers": [
+        "No validated causal, safety, or intervention evidence exists."
+      ],
+      "claim_boundary": "Steering and control remain analysis-only future branches behind an explicit safety gate.",
+      "entry_id": "steering_and_control_branch",
+      "kind": "future_branch",
+      "scientific_claim_ready": false,
+      "states": [
+        "planned"
+      ],
+      "title": "Steering and control branch",
+      "validation_commands": []
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/horizon-neural-tomography-quantum-geometry-program.md"
+      ],
+      "blockers": [
+        "No quantum execution or utility evidence exists."
+      ],
+      "claim_boundary": "Quantum geometry remains a speculative planned branch and does not upgrade current evidence.",
+      "entry_id": "quantum_geometry_branch",
+      "kind": "future_branch",
+      "scientific_claim_ready": false,
+      "states": [
+        "planned"
+      ],
+      "title": "Quantum geometry branch",
+      "validation_commands": []
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-capacity-jump-resource-readiness-amendment-2026-08-04.md",
+        "protocols/measurement_contracts/neural_geometry_capacity_jump_resource_readiness_amendment_v1.json",
+        "src/neural_geometry/capacity_jump_resource_readiness.py",
+        "src/neural_geometry/capacity_jump_load_calibration.py",
+        "src/neural_geometry/capacity_jump_runner.py",
+        "tests/test_capacity_jump_resource_readiness.py",
+        "tests/test_capacity_jump_load_calibration.py"
+      ],
+      "blockers": [
+        "The payload-free asset-binding contract exists, but an authority-bearing real-snapshot byte attestation and its calibration binding have not been implemented or authorized.",
+        "Load calibration and live execution now refuse before cache, hardware, child, or output access until that binding exists; live execution would then still require a reviewed exact passing non-synthetic calibration and separate explicit one-shot authorization."
+      ],
+      "claim_boundary": "The validated resource amendment, load-calibrator software, and calibration-bound runner establish preexecution software behavior only; they are not model, inference, pocket, mechanistic, causal, formal PSE_v1 or PS_v1, or scientific evidence.",
+      "entry_id": "neural_geometry_capacity_jump_resource_readiness_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Capacity-jump resource readiness and load-only calibrator",
+      "validation_commands": [
+        "uv run pytest tests/test_capacity_jump_resource_readiness.py tests/test_capacity_jump_load_calibration.py tests/test_capacity_jump_runner.py tests/test_capacity_jump_asset_binding.py tests/test_capacity_jump_cell_universe_amendment.py tests/test_capacity_jump_analysis_runner_contract.py tests/test_capacity_jump_preregistration.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-capacity-jump-resource-readiness --repo-root .",
+        "uv run ng-validate-capacity-jump-load-calibrator --repo-root .",
+        "uv run ng-validate-capacity-jump-runner --repo-root .",
+        "uv run python scripts/validate_stage.py capacity-jump-resource-readiness"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-capacity-jump-runner-conformance-2026-08-04.md",
+        "src/neural_geometry/capacity_jump_runner.py",
+        "tests/test_capacity_jump_runner.py"
+      ],
+      "blockers": [
+        "An authority-bearing real-snapshot byte attestation must be implemented and bound before load calibration; the guarded runner is fail-closed until then.",
+        "A reviewed exact passing non-synthetic load-only calibration would then be required before separate one-shot execution authorization.",
+        "No capacity-jump model execution or payload has been produced under this contract."
+      ],
+      "claim_boundary": "The guarded runner and 20-cell synthetic conformance establish software and package behavior only; they are not model, pocket, mechanistic, causal, formal PSE_v1 or PS_v1, or scientific evidence.",
+      "entry_id": "neural_geometry_capacity_jump_guarded_runner_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Capacity-jump guarded runner and synthetic conformance",
+      "validation_commands": [
+        "uv run pytest tests/test_capacity_jump_runner.py tests/test_capacity_jump_asset_binding.py tests/test_capacity_jump_cell_universe_amendment.py tests/test_capacity_jump_analysis_runner_contract.py tests/test_capacity_jump_preregistration.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-capacity-jump-runner --repo-root .",
+        "uv run python scripts/validate_stage.py capacity-jump-runner-conformance"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-capacity-jump-analysis-runner-contract-2026-08-04.md",
+        "protocols/measurement_contracts/neural_geometry_capacity_jump_analysis_runner_contract_v1.json",
+        "src/neural_geometry/capacity_jump_analysis_runner_contract.py",
+        "tests/test_capacity_jump_analysis_runner_contract.py"
+      ],
+      "blockers": [
+        "No capacity-jump model execution or payload is authorized."
+      ],
+      "claim_boundary": "The validated analysis-and-runner contract freezes exploratory software semantics and resource boundaries; it is not runner completion, model execution, pocket evidence, or scientific evidence.",
+      "entry_id": "neural_geometry_capacity_jump_analysis_runner_v1",
+      "kind": "experiment",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Capacity-jump analysis-and-runner contract",
+      "validation_commands": [
+        "uv run pytest tests/test_capacity_jump_analysis_runner_contract.py tests/test_capacity_jump_preregistration.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-capacity-jump-analysis-runner-contract --repo-root . --contract protocols/measurement_contracts/neural_geometry_capacity_jump_analysis_runner_contract_v1.json --preregistration protocols/measurement_contracts/neural_geometry_capacity_jump_preregistration_v1.json --model-registry protocols/models/small_causal_lms_v0.json",
+        "uv run python scripts/validate_stage.py capacity-jump-analysis-runner-contract"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-capacity-jump-preregistration-2026-08-04.md",
+        "protocols/measurement_contracts/neural_geometry_capacity_jump_preregistration_v1.json",
+        "src/neural_geometry/capacity_jump_preregistration.py",
+        "tests/test_capacity_jump_preregistration.py"
+      ],
+      "blockers": [
+        "The analysis-and-runner contract and cell-universe correction are implemented, but real asset attestation, load calibration, and separately authorized live execution remain blocked.",
+        "No 410M-versus-12B capacity-jump payload or result exists under this preregistration."
+      ],
+      "claim_boundary": "The validated contract preregisters an exploratory capacity hypothesis; it is not a Stage 2G retry, model execution, pocket observation, or scientific evidence.",
+      "entry_id": "neural_geometry_capacity_jump_410m_12b_v1",
+      "kind": "experiment",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Pythia 410M-versus-12B capacity-jump preregistration",
+      "validation_commands": [
+        "uv run pytest tests/test_capacity_jump_preregistration.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-capacity-jump-preregistration --repo-root . --spec protocols/measurement_contracts/neural_geometry_capacity_jump_preregistration_v1.json --model-registry protocols/models/small_causal_lms_v0.json --failure-review docs/reviews/stage2g-v3-development-failure-review-2026-08-04.md",
+        "uv run python scripts/validate_stage.py capacity-jump-preregistration"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-reference-capture-remediation-2026-08-07.md",
+        "protocols/measurement_contracts/neural_geometry_reference_capture_remediation_v1.json",
+        "src/neural_geometry/reference_capture_remediation.py",
+        "tests/test_reference_capture_remediation.py"
+      ],
+      "blockers": [
+        "The preserved v1 reference capture is invalid and immutable; backend equivalence remains unadjudicable.",
+        "Reference capture v2 failed and the follow-up canary localized an MPS-float16 eager-attention numerical path; reference-v3 execution, equivalence, RPC, Pythia-12B, capacity-jump, and scientific execution remain blocked."
+      ],
+      "claim_boundary": "The exact current-runtime MPS indexed-view fused transfer-and-cast expression reproduced the capture collapse on deterministic non-model tensors, while staged CPU transfer then float32 cast preserved exact identity. This is operational remediation evidence, not model, backend-equivalence, pocket, topology, pooled-memory, or scientific evidence.",
+      "entry_id": "neural_geometry_reference_capture_remediation_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Pythia-70M reference-capture materialization remediation",
+      "validation_commands": [
+        "uv run pytest tests/test_reference_capture_remediation.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-reference-capture-remediation --repo-root .",
+        "uv run python scripts/validate_stage.py reference-capture-remediation"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-reference-capture-v2-runner-2026-08-07.md",
+        "protocols/measurement_contracts/neural_geometry_reference_capture_v2_runner_v1.json",
+        "src/neural_geometry/reference_capture_v2_runner.py",
+        "src/neural_geometry/reference_capture_remediation.py",
+        "tests/test_reference_capture_v2_runner.py",
+        "docs/reviews/pythia70m-reference-capture-v2-failure-review-2026-08-07.md",
+        "protocols/measurement_contracts/neural_geometry_reference_capture_v2_failure_review_v1.json"
+      ],
+      "blockers": [
+        "The separately authorized one-shot executed once and failed its prepublication sanity gate after eight forwards; its failure package is preserved and no same-contract retry is authorized.",
+        "The consumed follow-up canary localized the numerical failure to MPS-float16 eager attention; Stage B, candidate reference-v3 execution, RPC, Pythia-12B, capacity-jump, and scientific execution remain unauthorized."
+      ],
+      "claim_boundary": "The guarded runner executed once and correctly preserved a nonfinite-output failure without publishing a raw reference. This is operational runner and failure-gate evidence, not a valid reference capture, backend equivalence, pocket, topology, mechanism, pooled-memory, or scientific evidence.",
+      "entry_id": "neural_geometry_reference_capture_v2_runner_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated",
+        "failed"
+      ],
+      "title": "Guarded Pythia-70M reference-capture v2 runner",
+      "validation_commands": [
+        "uv run pytest tests/test_reference_capture_v2_runner.py tests/test_reference_capture_remediation.py tests/test_llama_cpp_tomography_adapter_runner.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-pythia70m-reference-capture-v2 --repo-root .",
+        "uv run python scripts/validate_stage.py reference-capture-v2-runner"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/pythia70m-reference-capture-v2-failure-review-2026-08-07.md",
+        "protocols/measurement_contracts/neural_geometry_reference_capture_v2_failure_review_v1.json",
+        "src/neural_geometry/reference_capture_v2_failure_review.py",
+        "tests/test_reference_capture_v2_failure_review.py"
+      ],
+      "blockers": [
+        "The follow-up canary isolates attention dispatch as a necessary contributor under matched MPS-float16 conditions, but the internal operation first producing NaN remains unresolved.",
+        "The canary authorization is consumed with no retry; reference-v3 execution, Stage B, Pythia-12B, capacity-jump, and scientific authority remain blocked."
+      ],
+      "claim_boundary": "The review binds the exact v2 failure, a static snapshot audit, and a historical same-stack default-SDPA MPS comparator to narrow the failure envelope. It does not read raw comparator activations, prove eager attention causal, validate a reference capture, adjudicate backend equivalence, or support scientific claims.",
+      "entry_id": "neural_geometry_reference_capture_v2_failure_review_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Pythia-70M reference-capture v2 failure review",
+      "validation_commands": [
+        "uv run pytest tests/test_reference_capture_v2_failure_review.py tests/test_reference_capture_v2_runner.py tests/test_reference_capture_remediation.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-pythia70m-reference-capture-v2-failure-review --repo-root .",
+        "uv run python scripts/validate_stage.py reference-capture-v2-failure-review"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-pythia70m-finiteness-canary-runner-2026-08-07.md",
+        "protocols/measurement_contracts/neural_geometry_pythia70m_finiteness_canary_runner_v1.json",
+        "src/neural_geometry/reference_capture_finiteness_canary.py",
+        "tests/test_reference_capture_finiteness_canary.py"
+      ],
+      "blockers": [
+        "The consumed one-shot localized a numerical failure to the MPS-float16 eager-attention path; the result is preserved with no retry.",
+        "Reference-capture v3 execution, Stage B, Pythia-12B, capacity-jump, and scientific execution remain unauthorized."
+      ],
+      "claim_boundary": "The three-arm CPU/MPS eager/SDPA runner was validated and executed once. CPU float32 eager and MPS float16 SDPA were finite; MPS float16 eager became all-NaN from hidden-state index 4 through logits. This localizes a numerical path differential but does not prove the internal mechanism, validate a reference, adjudicate backend equivalence, or support model-capacity, pocket, topology, or scientific claims.",
+      "entry_id": "neural_geometry_pythia70m_finiteness_canary_runner_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated",
+        "failed"
+      ],
+      "title": "Guarded Pythia-70M attention-path finiteness canary",
+      "validation_commands": [
+        "uv run pytest tests/test_reference_capture_finiteness_canary.py tests/test_reference_capture_v2_failure_review.py tests/test_reference_capture_v2_runner.py tests/test_reference_capture_remediation.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-pythia70m-finiteness-canary --repo-root .",
+        "uv run python scripts/validate_stage.py pythia70m-finiteness-canary"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/pythia70m-finiteness-canary-failure-review-2026-08-07.md",
+        "protocols/measurement_contracts/neural_geometry_pythia70m_finiteness_canary_failure_review_v1.json",
+        "src/neural_geometry/reference_capture_finiteness_canary_failure_review.py",
+        "tests/test_reference_capture_finiteness_canary_failure_review.py"
+      ],
+      "blockers": [
+        "The precise eager-attention operation that first produces NaN remains unresolved; the float16 query-key overflow and mask cascade is code-grounded but not directly instrumented.",
+        "The reference-capture v3 contract and guarded runner are implemented and payload-free validated, but execution remains separately gated."
+      ],
+      "claim_boundary": "The review binds the exact metadata-only canary package and confirms an otherwise-matched MPS-float16 SDPA-versus-eager finiteness differential. It records query-key overflow before scaling as the leading code-grounded hypothesis, not an operation-level root cause, valid reference, backend-equivalence result, or scientific finding.",
+      "entry_id": "neural_geometry_pythia70m_finiteness_canary_failure_review_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Pythia-70M attention-path finiteness canary failure review",
+      "validation_commands": [
+        "uv run pytest tests/test_reference_capture_finiteness_canary_failure_review.py tests/test_reference_capture_finiteness_canary.py tests/test_reference_capture_v2_failure_review.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-pythia70m-finiteness-canary-failure-review --repo-root .",
+        "uv run python scripts/validate_stage.py pythia70m-finiteness-canary-failure-review"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-reference-capture-v3-contract-2026-08-09.md",
+        "protocols/measurement_contracts/neural_geometry_reference_capture_v3_contract_v1.json",
+        "src/neural_geometry/reference_capture_v3_contract.py",
+        "tests/test_reference_capture_v3_contract.py"
+      ],
+      "blockers": [
+        "The guarded reference-capture v3 runner and package validator are implemented, but the one-shot reference capture has not been authorized or executed.",
+        "No reference-capture v3 execution, Stage B evaluation, Pythia-12B load, RPC command, capacity-jump execution, or scientific claim is authorized."
+      ],
+      "claim_boundary": "The payload-free contract freezes an MPS-float16 SDPA candidate, exact public sentinels and observer semantics, source-float16 witness, ordered numeric/materialization/structure/control gates, atomic packages, and no-retry result review. It is contract and validator software only, not a runner, model execution, valid reference, backend equivalence, root-cause proof, or scientific evidence.",
+      "entry_id": "neural_geometry_reference_capture_v3_contract_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Pythia-70M reference-capture v3 contract",
+      "validation_commands": [
+        "uv run pytest tests/test_reference_capture_v3_contract.py tests/test_reference_capture_finiteness_canary_failure_review.py tests/test_reference_capture_finiteness_canary.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-pythia70m-reference-capture-v3-contract --repo-root .",
+        "uv run python scripts/validate_stage.py reference-capture-v3-contract"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-reference-capture-v3-runner-2026-08-09.md",
+        "src/neural_geometry/reference_capture_v3_runner.py",
+        "tests/test_reference_capture_v3_runner.py"
+      ],
+      "blockers": [
+        "The real one-shot reference-capture v3 command has not been authorized or executed; exact config and tokenizer byte binding still requires a versioned snapshot-attestation contract.",
+        "Every future success or failure must stop for a separately versioned result review; no retry, Stage B evaluation, Pythia-12B load, RPC command, capacity-jump execution, or scientific claim is authorized."
+      ],
+      "claim_boundary": "The guarded runner is bound to the frozen v3 contract and implements an MPS-float16 SDPA worker, source-float16 witness, exact float32 identity path, ordered gates and controls, and atomic success-or-failure packages. Current evidence is payload-free synthetic software conformance only, not model execution, a valid reference capture, backend equivalence, root-cause proof, or scientific evidence.",
+      "entry_id": "neural_geometry_reference_capture_v3_runner_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Pythia-70M reference-capture v3 guarded runner",
+      "validation_commands": [
+        "uv run pytest tests/test_reference_capture_v3_runner.py tests/test_reference_capture_v3_contract.py tests/test_reference_capture_finiteness_canary_failure_review.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-pythia70m-reference-capture-v3-runner --repo-root .",
+        "uv run python scripts/validate_stage.py reference-capture-v3-runner"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-capacity-jump-asset-binding-contract-2026-08-21.md",
+        "protocols/measurement_contracts/neural_geometry_capacity_jump_asset_binding_contract_v1.json",
+        "src/neural_geometry/capacity_jump_asset_binding.py",
+        "src/neural_geometry/capacity_jump_load_calibration.py",
+        "src/neural_geometry/capacity_jump_runner.py",
+        "tests/test_capacity_jump_asset_binding.py",
+        "tests/test_capacity_jump_load_calibration.py",
+        "tests/test_capacity_jump_runner.py"
+      ],
+      "blockers": [
+        "The contract freezes identities, selected asset rosters, and attestation semantics but commits no real asset hashes and authorizes no real-cache read.",
+        "A separately authorized outside-Git real-snapshot attestation implementation and package binding are required before load calibration or live execution can be enabled."
+      ],
+      "claim_boundary": "The contract validator and marker-protected fake-snapshot conformance establish payload-free software behavior only. Synthetic fixture provenance is caller-declared, not cryptographic proof of real-cache exclusion, and no output is model, loadability, inference, pocket, capacity-effect, or scientific evidence.",
+      "entry_id": "neural_geometry_capacity_jump_asset_binding_contract_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Capacity-jump asset-binding contract and synthetic conformance",
+      "validation_commands": [
+        "uv run pytest tests/test_capacity_jump_asset_binding.py tests/test_capacity_jump_cell_universe_amendment.py tests/test_capacity_jump_analysis_runner_contract.py tests/test_capacity_jump_preregistration.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-capacity-jump-asset-binding --repo-root .",
+        "uv run python scripts/validate_stage.py capacity-jump-asset-binding"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-capacity-jump-cell-universe-amendment-2026-08-21.md",
+        "protocols/measurement_contracts/neural_geometry_capacity_jump_cell_universe_amendment_v1.json",
+        "src/neural_geometry/capacity_jump_cell_universe_amendment.py",
+        "tests/test_capacity_jump_cell_universe_amendment.py"
+      ],
+      "blockers": [
+        "The asset-binding contract is frozen, but a real-snapshot byte-attestation package and its calibration/runner binding remain absent.",
+        "No cache inspection, hardware read, model load, inference, payload generation, metric execution, or capacity one-shot is authorized."
+      ],
+      "claim_boundary": "The amendment corrects the preexecution bookkeeping from 20 condition assignments to 10 matched inferential cells per model, freezes the 20-cell max-statistic family and density denominator 10, and removes an unidentifiable opportunity-surface conclusion. It is contract correction and validator evidence only, not model, pocket, capacity-effect, or scientific evidence.",
+      "entry_id": "neural_geometry_capacity_jump_cell_universe_amendment_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Capacity-jump cell-universe amendment",
+      "validation_commands": [
+        "uv run pytest tests/test_capacity_jump_cell_universe_amendment.py tests/test_capacity_jump_analysis_runner_contract.py tests/test_capacity_jump_preregistration.py tests/test_project_governance.py tests/test_validate_stage.py -q",
+        "uv run ng-validate-capacity-jump-cell-universe-amendment --repo-root .",
+        "uv run python scripts/validate_stage.py capacity-jump-cell-universe-amendment"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/g5-v05-localization-result-review-2026-12-25.md",
+        "src/neural_geometry/system_resonance_g5_execution.py",
+        "src/neural_geometry/system_resonance_g5_localization.py",
+        "tests/test_g5_v05_result_review.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "No eligible final-token candidate cell was found; this is a completed null localization result and does not establish absence of pockets at other layers, prompt families, or models.",
+        "The four sealed letters-family replication groups remain sealed; no fresh-prompt, replication, scaling, allometry, mechanism, resonance, operational-savings, atlas-admission, or product-readiness claim is supported.",
+        "The one-shot is consumed and retry under v0.5 is forbidden; any further G5 measurement requires a new versioned protocol and separate explicit owner authorization.",
+        "Payload-free diagnosis traced the no-candidate result to a metric-basis mismatch: all 234 v0.5 records used the legacy G3R v0 proxy vector ([PS, SO, LGD, PSE], LGD == PSE, PS == 1/(1+PSE)) instead of the formal-v1 G4 vector; v0.6 corrects the producer."
+      ],
+      "claim_boundary": "The exact one-shot G5 v0.5 fixed-map localization package on Pythia-410M completed with valid=true, 16/16 checks passing, and zero eligible final-token candidate cells (4 control_equivalent_neighbor, 5 partial_or_heterogeneous_neighbor); every cell failed the frozen predictive gate with 2/6 groups within 0.50 (1/6 for observer ablation). It supports only an exact finite-roster negative localization result.",
+      "entry_id": "system_resonance_g5_v05_localization_result_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "executed",
+        "gated"
+      ],
+      "title": "System Resonance G5 v0.5 fixed-map localization result (no candidate cell)",
+      "validation_commands": [
+        "uv run ng-validate-system-resonance-g5-localization-package --consumer-repo-root ../systems-resonance --protocol /outside-git/g5-scientific-v0.5/execution-protocol.armed.v0.5.json --design-protocol ../systems-resonance/protocols/neural-geometry-pythia410m-g5-fixed-map-localization-preregistration.v0.5.json --package-dir /outside-git/g5-scientific-v0.5/package"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/g5-v06-localization-result-review-2026-12-25.md",
+        "src/neural_geometry/system_resonance_g5_execution.py",
+        "src/neural_geometry/system_resonance_g5_localization.py",
+        "tests/test_g5_v06_result_review.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "No fresh-prompt generalization, replication (the four sealed letters-family groups remain sealed), scaling, allometry, mechanism, resonance episode, measured operational savings, atlas admission, or product readiness claim is supported.",
+        "The one-shot is consumed and retry under v0.6 is forbidden; any further G5 measurement requires a new versioned protocol and separate explicit owner authorization.",
+        "The consumer structural package validator fails on a pre-existing artifact-hash schema mismatch; the producer package validator accepts the package."
+      ],
+      "claim_boundary": "The exact one-shot G5 v0.6 fixed-map localization package on Pythia-410M completed with exit status 0, valid=true, 16/16 checks passing, and 7 of 9 cells classified candidate_fixed_map_neighbor (1 predictive_only_neighbor with negative shortcut gain, 1 partial_or_heterogeneous_neighbor in the penultimate-token observer ablation). It supports only an exact finite-roster E2 localization result and no broader claim.",
+      "entry_id": "system_resonance_g5_v06_localization_result_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "executed",
+        "gated"
+      ],
+      "title": "System Resonance G5 v0.6 fixed-map localization result (7 of 9 candidate cells)",
+      "validation_commands": [
+        "uv run ng-validate-system-resonance-g5-localization-package --consumer-repo-root ../systems-resonance --protocol /outside-git/g5-scientific-v0.6/execution-protocol.armed.v0.6.json --design-protocol ../systems-resonance/protocols/neural-geometry-pythia410m-g5-fixed-map-localization-preregistration.v0.6.json --package-dir /outside-git/g5-scientific-v0.6/package"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/neural-geometry-inkling2-mini-experiment-set-2026-12-26.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_mini_experiment_set_v1.json",
+        "src/neural_geometry/inkling2_observer.py",
+        "src/neural_geometry/inkling2_experiment_contract.py",
+        "tests/test_inkling2_observer.py",
+        "tests/test_inkling2_experiment_contract.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The owner-authorized one-shot pythia410m-inkling2-mini-localization-20261226-v1 was executed once on the M1 Max; retry under this protocol is forbidden.",
+        "The single one-shot result is an exact finite-roster E2 result; the four sealed letters replication groups remain sealed and no broader claim is supported."
+      ],
+      "claim_boundary": "The Inkling-2-Mini experiment-set contract freezes model identity, runtime, visit schedule, observer-frame capture semantics, formal-v1 metric basis, nine-cell grid, G4 v0.4 prompt roster, and analysis gates; it establishes no cross-model transfer, generalization, replication, scaling, allometry, mechanism, resonance, savings, atlas, or product-readiness claim.",
+      "entry_id": "inkling2_mini_formal_v1_experiment_set_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Inkling-2-Mini formal-v1 observer experiment set (contract and observer adapter)",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_observer.py tests/test_inkling2_experiment_contract.py -q",
+        "uv run python -m neural_geometry.inkling2_experiment_contract --contract protocols/measurement_contracts/neural_geometry_inkling2_mini_experiment_set_v1.json"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "protocols/measurement_contracts/neural_geometry_inkling2_mini_execution_protocol_v1.json",
+        "src/neural_geometry/inkling2_experiment_runner.py",
+        "src/neural_geometry/inkling2_experiment_analysis.py",
+        "tests/test_inkling2_experiment_runner.py",
+        "docs/plans/neural-geometry-inkling2-mini-experiment-set-2026-12-26.md",
+        "docs/validation.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_mini_execution_protocol_v2.json"
+      ],
+      "blockers": [
+        "The v1 one-shot pythia410m-inkling2-mini-localization-20261226-v1 was executed once on the M1 Max; retry under v1 is forbidden.",
+        "The v2 one-shot pythia410m-inkling2-mini-localization-20261226-v2 was executed once on the M1 Max and published a package that the fixed replay verifier accepts exactly; retry under v2 is forbidden.",
+        "The four sealed letters-family replication groups remain sealed."
+      ],
+      "claim_boundary": "The guarded Inkling2 runner implements the formal-v1 G4-style nominal fit and G5-style nine-cell localization with deterministic replay and atomic packaging. Its v2 one-shot completed on the M1 Max with a self-consistent package: nominal G4 macro 0.392484 with 4/6 groups within 0.50 and 9/9 candidate fixed-map neighbor cells. Routine validation uses a fake runtime only; the one-shot result is an exact finite-roster E2 result only.",
+      "entry_id": "inkling2_mini_execution_protocol_runner_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Inkling-2-Mini formal-v1 experiment execution protocol and guarded runner",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_experiment_runner.py -q",
+        "uv run python -m neural_geometry.inkling2_experiment_runner --repo-root . --protocol protocols/measurement_contracts/neural_geometry_inkling2_mini_execution_protocol_v1.json --validate-package /outside-git/inkling2-experiment-v1/package"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/inkling2-mini-g4-g5-result-review-2026-12-26.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_mini_execution_protocol_v1.json",
+        "src/neural_geometry/inkling2_experiment_runner.py",
+        "src/neural_geometry/inkling2_experiment_analysis.py",
+        "tests/test_inkling2_result_review.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The result is an exact finite-roster E2 result over 26 opened G4 v0.4 groups and nine frozen observer cells; it does not establish fresh-prompt generalization, replication (four sealed letters groups), scaling, allometry, mechanism, resonance, operational savings, atlas admission, or product readiness.",
+        "The one-shot is consumed and retry under this protocol is forbidden.",
+        "The as-executed package records the pre-fix coupled family-block permutation null (0.137862); the corrected analysis replay gives 0.001998 and leaves the G4 candidate metrics and the complete G5 table unchanged."
+      ],
+      "claim_boundary": "The single owner-authorized Inkling-2-Mini formal-v1 G4/G5 one-shot on the M1 Max completed with exit status 0: nominal G4 macro error 0.392484 (4/6 groups within 0.50, target-permutation p=0.000999, corrected coupled family-block p=0.001998) and 9/9 G5 localization cells classified candidate_fixed_map_neighbor. It supports only an exact finite-roster E2 result.",
+      "entry_id": "inkling2_mini_g4_g5_result_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "executed",
+        "gated"
+      ],
+      "title": "Inkling-2-Mini formal-v1 G4/G5 one-shot result (9 of 9 candidate cells)",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_result_review.py tests/test_inkling2_experiment_analysis.py tests/test_inkling2_experiment_runner.py tests/test_inkling2_observer.py tests/test_inkling2_experiment_contract.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/reviews/inkling2-mini-g4-g5-v2-result-review-2026-12-26.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_mini_execution_protocol_v2.json",
+        "src/neural_geometry/inkling2_experiment_runner.py",
+        "src/neural_geometry/inkling2_experiment_analysis.py",
+        "tests/test_inkling2_v2_result_review.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The result is an exact finite-roster E2 result over 26 opened G4 v0.4 groups and nine frozen observer cells; it does not establish fresh-prompt generalization, replication (four sealed letters groups), scaling, allometry, mechanism, resonance, operational savings, atlas admission, or product readiness.",
+        "The v2 one-shot is consumed and retry under v2 is forbidden."
+      ],
+      "claim_boundary": "The owner-authorized Inkling-2-Mini v2 one-shot on the M1 Max completed with exit status 0 and a self-consistent package accepted by the fixed replay verifier: nominal G4 macro error 0.392484 (4/6 groups within 0.50, target-permutation p=0.000999, coupled family-block p=0.001998, confirmatory pass true) and 9/9 G5 localization cells classified candidate_fixed_map_neighbor. It supports only an exact finite-roster E2 result.",
+      "entry_id": "inkling2_mini_v2_g4_g5_result_v1",
+      "kind": "evidence",
+      "scientific_claim_ready": false,
+      "states": [
+        "executed",
+        "gated"
+      ],
+      "title": "Inkling-2-Mini formal-v1 G4/G5 v2 one-shot result (official replay-validated package)",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_v2_result_review.py tests/test_inkling2_result_review.py tests/test_inkling2_experiment_analysis.py tests/test_inkling2_experiment_runner.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-model-atlas-2026-12-27.md",
+        "src/neural_geometry/inkling2_model_catalog.py",
+        "tests/test_inkling2_model_catalog.py",
+        "docs/validation.md"
+      ],
+      "blockers": [],
+      "claim_boundary": "The catalog freezes the deterministic architecture and stored tensor inventory of Inkling-2-Mini-oQ4e-mtp (24 layers, 48 layer visits plus final readout, module families, MoE, loop core, vision tower, DSpark MTP, oQ4e quantization) from metadata only. It loads no weights, imports no MLX, and establishes no measurement, mechanism, or scientific claim.",
+      "entry_id": "inkling2_model_catalog_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Inkling-2-Mini-oQ4e-mtp full architecture and module catalog",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_model_catalog.py -q",
+        "uv run ng-validate-inkling2-model-catalog"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-model-atlas-2026-12-27.md",
+        "protocols/product_contracts/neural_atlas_inkling2_model_atlas_v1.json",
+        "src/neural_geometry/neural_atlas_inkling2_model_atlas.py",
+        "tests/test_neural_atlas_inkling2_model_atlas.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The surface binds only the preserved 11-visit v2 aggregate package; 38 of 49 visit states remain NOT_MEASURED until a separately authorized full-model capture exists.",
+        "Both Inkling-2-Mini v1 and v2 one-shots are consumed; retry is forbidden and the four letters replication groups remain sealed.",
+        "Atlas admission and fresh-prompt generalization are not established; the underlying result is an exact finite-roster E2 finding."
+      ],
+      "claim_boundary": "The read model maps all 24 layers and 49 visit states of Inkling-2-Mini-oQ4e-mtp and binds the preserved v2 aggregate-only Inkling evidence package without recomputation. Exactly 11 visit states are MEASURED_AGGREGATE_PRESENT and 38 are NOT_MEASURED. It is VIEW_ONLY metadata-only product software and establishes no cross-model transfer, fresh-prompt generalization, replication, scaling, allometry, mechanism, resonance, measured operational savings, atlas admission, or product readiness.",
+      "entry_id": "neural_atlas_inkling2_model_atlas_v1",
+      "kind": "product",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Neural Atlas Inkling-2-Mini Model Atlas (read model, HTML instrument, outside-Git package)",
+      "validation_commands": [
+        "uv run pytest tests/test_neural_atlas_inkling2_model_atlas.py -q",
+        "uv run ng-validate-neural-atlas-inkling2-model-atlas --repo-root . --package-dir /outside-git/inkling2-model-atlas --inkling2-package-dir /outside-git/inkling2-v2/package"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-model-atlas-2026-12-27.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_model_atlas_capture_protocol_v1.json",
+        "src/neural_geometry/inkling2_model_atlas_capture.py",
+        "tests/test_inkling2_model_atlas_capture.py",
+        "docs/validation.md",
+        "docs/reviews/inkling2-model-atlas-capture-failure-review-2026-12-27.md"
+      ],
+      "blockers": [
+        "The v1 full-model capture one-shot (pythia410m-inkling2-mini-model-atlas-capture-20261227-v1) was executed once on the M1 Max on 2026-12-27 and FAILED with ValueError: metric fidelity is undefined for constant distance ranks at group 7 (compass_octants_shuffled_labels_v0) because visit 0 has identical unit states; no package was published and the authorization is consumed.",
+        "Retry under the v1 capture protocol is forbidden. A successor protocol v2 with explicit ABSTAIN_DEGENERATE_DISTANCE_RANKS visit states and a fresh separate one-shot authorization is required.",
+        "Any future capture would be E1 aggregate-only capture evidence over the 26 opened groups; it would not open the four sealed letters replication groups or establish a new scientific claim."
+      ],
+      "claim_boundary": "The capture protocol and runner predeclare an aggregate-only 49-visit-state capture for the 26 opened Inkling groups and remain fail-closed without --authorize-inkling2-model-atlas-capture-one-shot. The v1 one-shot was executed once on the M1 Max on 2026-12-27 and failed preserving its failure receipt with no package; the authorization is consumed and no retry is permitted. No scientific claim is established.",
+      "entry_id": "inkling2_model_atlas_capture_guard_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated",
+        "failed"
+      ],
+      "title": "Inkling-2-Mini full-model visit-state capture protocol and fail-closed runner",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_model_atlas_capture.py -q",
+        "uv run ng-run-inkling2-model-atlas-capture --validate-protocol"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-model-atlas-2026-12-27.md",
+        "docs/plans/inkling2-module-tap-contract-2026-12-27.md",
+        "protocols/product_contracts/neural_atlas_inkling2_model_atlas_v2.json",
+        "src/neural_geometry/neural_atlas_inkling2_model_atlas_v2.py",
+        "tests/test_neural_atlas_inkling2_model_atlas_v2.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The v2 Inkling Model Atlas is built from the consumed v2 experiment package and the consumed v2 full-model capture package; neither one-shot may be retried.",
+        "The capture-backed map is E1 aggregate evidence over the 26 opened groups; the underlying G4/G5 result remains an exact finite-roster E2 finding and establishes no fresh-prompt generalization, replication, atlas admission, or product readiness."
+      ],
+      "claim_boundary": "The v2 read model ingests an aggregate-only 49-visit-state full-model capture package, marks all 49 visit states and 24 layers as measured with zero unmeasured, compares the 11 overlapping visits against the preserved v2 experiment package, and computes declared loop-pass diagnostics from stored aggregate vectors without model access. It is VIEW_ONLY metadata-only product software and establishes no cross-model transfer, fresh-prompt generalization, replication, scaling, allometry, mechanism, resonance, measured operational savings, atlas admission, or product readiness.",
+      "entry_id": "neural_atlas_inkling2_model_atlas_v2",
+      "kind": "product",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Neural Atlas Inkling-2-Mini Model Atlas v2 (49-visit capture ingestion and loop dynamics)",
+      "validation_commands": [
+        "uv run pytest tests/test_neural_atlas_inkling2_model_atlas_v2.py tests/test_neural_atlas_inkling2_model_atlas.py tests/test_inkling2_model_atlas_capture.py tests/test_inkling2_model_catalog.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-model-atlas-2026-12-27.md",
+        "docs/reviews/inkling2-model-atlas-capture-failure-review-2026-12-27.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_model_atlas_capture_protocol_v2.json",
+        "src/neural_geometry/inkling2_model_atlas_capture_v2.py",
+        "src/neural_geometry/neural_atlas_inkling2_model_atlas_v2.py",
+        "tests/test_inkling2_model_atlas_capture_v2.py",
+        "docs/validation.md",
+        "docs/reviews/inkling2-model-atlas-capture-v2-result-review-2026-12-27.md"
+      ],
+      "blockers": [
+        "The v2 full-model capture one-shot (pythia410m-inkling2-mini-model-atlas-capture-20261227-v2) was executed once on the M1 Max on 2026-12-27 and SUCCEEDED, publishing valid aggregate-only capture package inkling2-model-atlas-capture-e8696a3d-bd6a-4b30-bed4-8b079ad5c998 (1,250 measured vectors, 24 visit-0 ABSTAIN_IDENTICAL_UNIT_STATES). Retry under the v2 capture protocol is forbidden.",
+        "The capture is E1 aggregate evidence over the 26 opened groups; it opens no sealed letters replication group and establishes no new scientific claim."
+      ],
+      "claim_boundary": "The successor capture protocol v2 and guarded runner record explicit ABSTAIN_IDENTICAL_UNIT_STATES or ABSTAIN_CONSTANT_DISTANCE_RANKS visit states (no vector, no imputation). Its one-shot was executed once on the M1 Max on 2026-12-27 and succeeded with a valid aggregate-only package; the v2 read model maps all 49 visit states with explicit abstentions and is VIEW_ONLY metadata-only product software. No cross-model transfer, fresh-prompt generalization, replication, scaling, allometry, mechanism, resonance, measured operational savings, atlas admission, or product readiness is established.",
+      "entry_id": "inkling2_model_atlas_capture_v2_guard_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated"
+      ],
+      "title": "Inkling-2-Mini full-model capture v2 (explicit degeneracy abstention) and abstention-aware v2 Atlas ingestion",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_model_atlas_capture_v2.py tests/test_neural_atlas_inkling2_model_atlas_v2.py -q",
+        "uv run ng-run-inkling2-model-atlas-capture-v2 --validate-protocol"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-module-tap-contract-2026-12-27.md",
+        "docs/plans/inkling2-module-taps-and-neuron-basis-research-2026-12-27.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_module_tap_capture_protocol_v1.json",
+        "src/neural_geometry/inkling2_module_tap_runtime.py",
+        "src/neural_geometry/inkling2_module_tap_capture.py",
+        "tests/test_inkling2_module_tap_runtime.py",
+        "tests/test_inkling2_module_tap_capture.py",
+        "docs/validation.md",
+        "docs/reviews/inkling2-module-tap-capture-result-review-2026-12-27.md"
+      ],
+      "blockers": [
+        "The module-tap v1 one-shot (pythia410m-inkling2-mini-module-tap-capture-20261227-v1) was executed once on the M1 Max on 2026-12-28 UTC and SUCCEEDED, publishing valid aggregate-only package inkling2-module-tap-capture-2a7d4f41-a562-4dfd-9c05-f28b7a0745a4 (26 groups x 145 tap-visits, 3,746 measured vectors, 24 visit-0 ABSTAIN_IDENTICAL_UNIT_STATES, 52 NOT_APPLICABLE_FINAL_READOUT, determinism 0.0). Retry under the module-tap v1 protocol is forbidden.",
+        "Module-tap results are E1 aggregate capture evidence over the 26 opened groups; they open no sealed letters replication group and establish no mechanism, neuron-basis, generalization, or atlas-admission claim."
+      ],
+      "claim_boundary": "The module-tap runtime overlay and guarded capture predeclare a reversible, payload-free capture of visit_entry, post_attention, and post_mlp states for all 49 visit states with explicit abstention for degenerate visits. Its one-shot was executed once on the M1 Max on 2026-12-28 UTC and succeeded with a valid aggregate-only package; no scientific claim is established.",
+      "entry_id": "inkling2_module_tap_capture_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated"
+      ],
+      "title": "Inkling-2-Mini module-tap overlay, capture protocol, and guarded runner",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_module_tap_runtime.py tests/test_inkling2_module_tap_capture.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-module-taps-and-neuron-basis-research-2026-12-27.md",
+        "src/neural_geometry/inkling2_module_tap_diagnostics.py",
+        "tests/test_inkling2_module_tap_diagnostics.py",
+        "docs/validation.md",
+        "docs/reviews/inkling2-module-tap-capture-result-review-2026-12-27.md"
+      ],
+      "blockers": [
+        "Diagnostics consume the single authorized module-tap capture package inkling2-module-tap-capture-2a7d4f41-a562-4dfd-9c05-f28b7a0745a4; the one-shot is consumed and no retry is authorized.",
+        "Diagnostic outputs are descriptive RMS differences in unnormalized formal-v1 units; they are not a convergence theorem, mechanism claim, or neuron-level attribution."
+      ],
+      "claim_boundary": "The module-tap diagnostics compare visit_entry, post_attention, and post_mlp formal-v1 vectors per visit, loop pass, and attention kind, and check the post_mlp(v) == visit_entry(v+1) wiring invariant and visits 6/18/30 prelude identity. They are diagnostic only with no claim upgrade.",
+      "entry_id": "inkling2_module_tap_diagnostics_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Inkling-2-Mini module-tap diagnostics (attention vs MLP, loop passes, sparse-attention regimes)",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_module_tap_diagnostics.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-model-atlas-2026-12-27.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_long_context_prompt_family_v1.json",
+        "protocols/prompt_sets/long_context_compass_cycle_v0.json",
+        "protocols/prompt_sets/long_context_compass_cycle_shuffled_labels_v0.json",
+        "src/neural_geometry/inkling2_long_context_prompt_family.py",
+        "tests/test_inkling2_long_context_prompt_family.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "Exact token counts are verified only when a local Inkling tokenizer.json is supplied; routine offline tests verify recorded counts and the 1024-word lower bound."
+      ],
+      "claim_boundary": "The long-context family contract freezes two 8-prompt compass-cycle fixtures whose prompts are 1,381-1,383 Inkling tokens (exceeding the 1024-token sliding window). It is exploratory prompt material, not benchmark or scientific evidence.",
+      "entry_id": "inkling2_long_context_prompt_family_v1",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Inkling-2-Mini long-context prompt family (sliding-window activation)",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_long_context_prompt_family.py -q",
+        "uv run ng-validate-inkling2-long-context-prompt-family --repo-root ."
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-model-atlas-2026-12-27.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_module_tap_capture_protocol_v2.json",
+        "src/neural_geometry/inkling2_module_tap_runtime_v2.py",
+        "src/neural_geometry/inkling2_module_tap_capture_v2.py",
+        "tests/test_inkling2_module_tap_runtime_v2.py",
+        "tests/test_inkling2_module_tap_capture_v2.py",
+        "docs/validation.md",
+        "docs/reviews/inkling2-module-tap-routing-capture-v2-result-review-2026-12-27.md"
+      ],
+      "blockers": [
+        "The v2 module-tap/routing capture one-shot (pythia410m-inkling2-mini-module-tap-capture-20261227-v2) was executed once on the M1 Max on 2026-12-28 UTC and SUCCEEDED, publishing valid aggregate-only package inkling2-module-tap-capture-fee7a937-72f8-4c4e-991d-c7af4b81a530 (2 groups x 193 tap-visits, 285 measured vectors, 5 visit-0 ABSTAIN_IDENTICAL_UNIT_STATES, 4 NOT_APPLICABLE_FINAL_READOUT, 768 routing observations, determinism 0.0). Retry under the v2 module-tap protocol is forbidden.",
+        "The v2 capture is E1 aggregate evidence over the frozen long-context family; it opens no sealed letters replication group and establishes no mechanism, neuron-basis, generalization, or atlas-admission claim."
+      ],
+      "claim_boundary": "The v2 module-tap runtime adds final-token MoE top-8-of-128 routing aggregates over the long-context prompt family (prompts exceed the 1024-token sliding window). Its one-shot was executed once on the M1 Max on 2026-12-28 UTC and succeeded with a valid aggregate-only package; no scientific claim is established.",
+      "entry_id": "inkling2_module_tap_capture_v2",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated"
+      ],
+      "title": "Inkling-2-Mini module-tap and MoE-routing capture v2 (long-context family)",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_module_tap_runtime_v2.py tests/test_inkling2_module_tap_capture_v2.py -q",
+        "uv run ng-run-inkling2-module-tap-capture-v2 --validate-protocol"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-module-tap-contract-2026-12-27.md",
+        "src/neural_geometry/inkling2_module_tap_diagnostics_v2.py",
+        "tests/test_inkling2_module_tap_diagnostics_v2.py",
+        "docs/validation.md",
+        "docs/reviews/inkling2-module-tap-routing-capture-v2-result-review-2026-12-27.md"
+      ],
+      "blockers": [
+        "Diagnostics consume the single authorized module-tap/routing capture v2 package inkling2-module-tap-capture-fee7a937-72f8-4c4e-991d-c7af4b81a530; the one-shot is consumed and no retry is authorized.",
+        "Diagnostic outputs are descriptive RMS differences and routing aggregates; they are not a convergence theorem, mechanism claim, or neuron-level attribution."
+      ],
+      "claim_boundary": "The v2 diagnostics generalize the module-tap diagnostics to the two-group long-context family, add final-token MoE routing summaries and sliding-window activation checks, and remain diagnostic-only with no claim upgrade.",
+      "entry_id": "inkling2_module_tap_diagnostics_v2",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Module-tap diagnostics v2 (long-context family and MoE routing aggregates)",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_module_tap_diagnostics_v2.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-model-atlas-2026-12-27.md",
+        "protocols/product_contracts/neural_atlas_inkling2_model_atlas_v3.json",
+        "src/neural_geometry/neural_atlas_inkling2_model_atlas_v3.py",
+        "src/neural_geometry/neural_atlas_folio_export.py",
+        "tests/test_neural_atlas_inkling2_model_atlas_v3.py",
+        "tests/test_neural_atlas_folio_export.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The v3 read model is a metadata-only Neural Atlas surface built from consumed capture packages; it cannot be regenerated from fresh model runs without new one-shot authorizations.",
+        "The module-tap diagnostics are descriptive only and the sliding window is inactive on the frozen 26-group roster; no mechanism, neuron-level, generalization, replication, atlas-admission, or product-readiness claim is established."
+      ],
+      "claim_boundary": "The v3 Inkling Model Atlas adds the real module-tap capture package and its diagnostics to the metadata-only v2 Atlas (visit_entry, post_attention, post_mlp transitions, loop-pass transitions, attention-kind summary, identical-prelude check). It is VIEW_ONLY product software with no scientific claim upgrade.",
+      "entry_id": "neural_atlas_inkling2_model_atlas_v3",
+      "kind": "product",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Neural Atlas Inkling-2-Mini Model Atlas v3 (module-tap capture and diagnostics)",
+      "validation_commands": [
+        "uv run pytest tests/test_neural_atlas_inkling2_model_atlas_v3.py tests/test_neural_atlas_folio_export.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-model-atlas-2026-12-27.md",
+        "protocols/product_contracts/neural_atlas_inkling2_model_atlas_v4.json",
+        "src/neural_geometry/neural_atlas_inkling2_model_atlas_v4.py",
+        "src/neural_geometry/neural_atlas_folio_export.py",
+        "tests/test_neural_atlas_inkling2_model_atlas_v4.py",
+        "tests/test_neural_atlas_folio_export.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The v4 read model is a metadata-only Neural Atlas surface built from consumed capture packages; it cannot be regenerated from fresh model runs without new one-shot authorizations.",
+        "Long-context module-tap and MoE routing diagnostics are descriptive only (2 prompt groups, 16 prompts) and do not establish a mechanism, neuron-basis, sparse-attention, generalization, replication, atlas-admission, or product-readiness claim."
+      ],
+      "claim_boundary": "The v4 Inkling Model Atlas adds the executed long-context module-tap/routing capture v2 package and diagnostics v2 (285 measured vectors, 5 visit-0 abstentions, 768 routing observations over 16 prompts of 1,381-1,383 Inkling tokens exceeding the 1024-token sliding window) to the metadata-only v3 Atlas. It is VIEW_ONLY product software with no scientific claim upgrade.",
+      "entry_id": "neural_atlas_inkling2_model_atlas_v4",
+      "kind": "product",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Neural Atlas Inkling-2-Mini Model Atlas v4 (long-context module taps and MoE routing)",
+      "validation_commands": [
+        "uv run pytest tests/test_neural_atlas_inkling2_model_atlas_v4.py tests/test_neural_atlas_inkling2_model_atlas_v3.py tests/test_neural_atlas_folio_export.py tests/test_project_governance.py tests/test_validate_stage.py -q"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-neuron-and-head-tap-engineering-plan-2026-12-27.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_module_tap_capture_protocol_v3.json",
+        "src/neural_geometry/inkling2_module_tap_runtime_v3.py",
+        "src/neural_geometry/inkling2_module_tap_capture_v3.py",
+        "tests/test_inkling2_module_tap_runtime_v3.py",
+        "tests/test_inkling2_module_tap_capture_v3.py",
+        "docs/validation.md",
+        "docs/reviews/inkling2-neuron-head-tap-capture-v3-result-review-2026-12-28.md"
+      ],
+      "blockers": [
+        "The v3 neuron/head capture one-shot (pythia410m-inkling2-mini-module-tap-capture-20261227-v3) was executed once on the M1 Max on 2026-12-28 after explicit owner authorization and SUCCEEDED, publishing valid aggregate-only package inkling2-module-tap-capture-21f3d493-1bb7-4f99-9640-10892fe66053: 285 measured state vectors, 5 visit-0 abstentions, 4 not-applicable cells, 480 aggregate observations, 2,280/2,304 attention-row head observations measured with 24 sliding-window abstentions, 12,288 expert-contribution and MLP-neuron expert observations, 768 routing observations, determinism 0.0. Retry under the v3 protocol is forbidden.",
+        "The capture is E1 aggregate evidence over two long-context prompt groups; 24 attention-row head-visits abstained under the frozen 0.01 equivalence tolerance; no mechanism, neuron-basis, generalization, replication, or atlas-admission claim is established.",
+        "Diagnostics v3 and Neural Atlas v5 ingestion of the v3 package are not yet implemented."
+      ],
+      "claim_boundary": "The v3 runtime overlay and guarded capture observe per-head attention summaries, per-expert MoE contributions, final-token attention rows with weighted-value equivalence checks, and per-expert MLP neuron activations as aggregate-only records under a frozen payload-free protocol. Its owner-authorized one-shot was executed once on the M1 Max on 2026-12-28 and succeeded with a valid aggregate-only package; no scientific claim is established (E1).",
+      "entry_id": "inkling2_module_tap_capture_v3_neuron_head",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated",
+        "executed",
+        "gated"
+      ],
+      "title": "Inkling-2-Mini neuron- and head-level tap capture v3 (attention heads, expert contributions, attention rows, MLP neurons)",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_module_tap_runtime_v3.py tests/test_inkling2_module_tap_capture_v3.py -q",
+        "uv run ng-run-inkling2-module-tap-capture-v3 --validate-protocol"
+      ]
+    },
+    {
+      "artifact_refs": [
+        "docs/plans/inkling2-per-token-v4-and-ofs-streaming-plan-2026-12-28.md",
+        "docs/reviews/inkling2-scientific-gate-and-method-alignment-reassessment-2026-12-28.md",
+        "protocols/measurement_contracts/neural_geometry_inkling2_module_tap_capture_protocol_v4.json",
+        "src/neural_geometry/inkling2_module_tap_runtime_v4.py",
+        "src/neural_geometry/inkling2_module_tap_capture_v4.py",
+        "src/neural_geometry/inkling2_ofs_event_stream.py",
+        "tests/test_inkling2_module_tap_runtime_v4.py",
+        "tests/test_inkling2_module_tap_capture_v4.py",
+        "tests/test_inkling2_ofs_event_stream.py",
+        "docs/validation.md"
+      ],
+      "blockers": [
+        "The v4 position-stratified capture one-shot (pythia410m-inkling2-mini-module-tap-capture-20261228-v4) has NOT been authorized or executed; without --authorize-inkling2-module-tap-capture-one-shot-v4 the CLI refuses before any path or model access.",
+        "Testing uses a fake numpy runtime and a fake JetStream transport only; no live NATS publish has been exercised under an authorized protocol.",
+        "Position-stratified aggregates remain descriptive E1 capture evidence; no mechanism, neuron-basis, generalization, replication, or atlas-admission claim is established."
+      ],
+      "claim_boundary": "The v4 runtime overlay and guarded capture add 11 bounded position strata per visit (8 equal-width bins plus early label prefix, sliding-window boundary, and final token) with in-hook reductions, plus a bounded-queue OFS JetStream event stream with fail-closed backpressure and sequencing receipts. Software and fake-runtime tests only; no v4 model capture has been authorized or executed, and no scientific claim is established.",
+      "entry_id": "inkling2_module_tap_capture_v4_position_stratified",
+      "kind": "software",
+      "scientific_claim_ready": false,
+      "states": [
+        "implemented",
+        "validated"
+      ],
+      "title": "Inkling-2-Mini position-stratified neuron/head capture v4, OFS JetStream event stream, and OFS M3/M4 attestation",
+      "validation_commands": [
+        "uv run pytest tests/test_inkling2_module_tap_runtime_v4.py tests/test_inkling2_module_tap_capture_v4.py tests/test_inkling2_ofs_event_stream.py -q",
+        "uv run ng-run-inkling2-module-tap-capture-v4 --validate-protocol"
+      ]
+    }
+  ],
+  "evidence_class": "PROJECT_GOVERNANCE_CONTRACT",
+  "ledger_id": "neural_geometry_project_maturity_2026_07_13_v1",
+  "limitations": [
+    "The ledger records repository and metadata-backed program maturity; it is not scientific evidence.",
+    "Supported software status does not imply model, metric, product, steering, safety, or quantum validity.",
+    "Local-lab evidence remains bounded by the Stage 1 exact disposition registry and family matrix; all legacy payloads remain excluded while provenance is ambiguous."
+  ],
+  "raw_payloads_inspected": false,
+  "schema_version": "sno.project_maturity_ledger.v1",
+  "updated_on": "2026-12-28"
+}

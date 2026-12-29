@@ -1,0 +1,610 @@
+{
+  "analysis_gates": {
+    "active_parameter_count": 3400000000,
+    "claim_bearing_group_count": 6,
+    "control_primary_group_count": 3,
+    "cost_profile_id": "inkling2_oq4e_active_parameter_recurring_60_v1",
+    "flat_feature_names": [
+      "mean_norm",
+      "std_norm",
+      "eff_rank",
+      "centroid_cos"
+    ],
+    "macro_error_tolerance": 0.5,
+    "max_abs_correlation": 0.999999,
+    "max_condition_number": 10000.0,
+    "min_feature_std": 1e-09,
+    "min_primary_structured_fraction": 0.5,
+    "minimum_groups_within_tolerance": 4,
+    "penalty_grid": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "permutation_alpha": 0.05,
+    "permutation_draws": 1000,
+    "permutation_seed": 73021,
+    "query_count": 60,
+    "required_controls": [
+      "same_cell_source_persistence",
+      "inkling2_training_mean",
+      "coupled_family_block_permutation_B1000_seed_73021",
+      "flat_feature_ablation"
+    ],
+    "scale_floor": 1e-06,
+    "structured_primary_group_count": 3
+  },
+  "authorization": {
+    "execution_authorized": false,
+    "model_cache_access_authorized": false,
+    "model_load_authorized": false,
+    "one_shot_authorization_present": false,
+    "record_generation_authorized": false,
+    "scientific_claim_authorized": false
+  },
+  "authorization_flag": "--authorize-inkling2-experiment-one-shot-v2",
+  "cells": [
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "visit_position_fixed_gap_24",
+      "cell_id": "fixed-gap-24__visit08-to32",
+      "horizon": 24,
+      "source_token_position": "final_token",
+      "source_visit": 8,
+      "target_token_position": "final_token",
+      "target_visit": 32
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "visit_position_fixed_gap_24",
+      "cell_id": "fixed-gap-24__visit12-to36",
+      "horizon": 24,
+      "source_token_position": "final_token",
+      "source_visit": 12,
+      "target_token_position": "final_token",
+      "target_visit": 36
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "visit_position_fixed_gap_24",
+      "cell_id": "fixed-gap-24__visit16-to40",
+      "horizon": 24,
+      "source_token_position": "final_token",
+      "source_visit": 16,
+      "target_token_position": "final_token",
+      "target_visit": 40
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "visit_position_fixed_gap_24",
+      "cell_id": "fixed-gap-24__visit20-to44",
+      "horizon": 24,
+      "source_token_position": "final_token",
+      "source_visit": 20,
+      "target_token_position": "final_token",
+      "target_visit": 44
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "horizon_fixed_target_visit_48",
+      "cell_id": "fixed-target-48__visit16-to48",
+      "horizon": 32,
+      "source_token_position": "final_token",
+      "source_visit": 16,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "horizon_fixed_target_visit_48",
+      "cell_id": "fixed-target-48__visit20-to48",
+      "horizon": 28,
+      "source_token_position": "final_token",
+      "source_visit": 20,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "horizon_fixed_target_visit_48",
+      "cell_id": "fixed-target-48__visit28-to48",
+      "horizon": 20,
+      "source_token_position": "final_token",
+      "source_visit": 28,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    },
+    {
+      "atlas_scope_expansion_eligible": true,
+      "axis_id": "horizon_fixed_target_visit_48",
+      "cell_id": "fixed-target-48__visit32-to48",
+      "horizon": 16,
+      "source_token_position": "final_token",
+      "source_visit": 32,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    },
+    {
+      "atlas_scope_expansion_eligible": false,
+      "axis_id": "observer_frame_ablation",
+      "cell_id": "observer-ablation__visit24-penultimate-to48-final",
+      "horizon": 24,
+      "source_token_position": "penultimate_token",
+      "source_visit": 24,
+      "target_token_position": "final_token",
+      "target_visit": 48
+    }
+  ],
+  "claim_classification": "governed_execution_protocol_not_scientific_evidence",
+  "claims_not_supported": [
+    "No Inkling-2-Mini G4/G5 measurement has been executed under this protocol until a separately authorized one-shot writes a package.",
+    "The four sealed letters-family replication groups remain sealed; no replication claim is supported.",
+    "No cross-model transfer, fresh-prompt generalization, scaling, allometry, mechanism, resonance, measured operational savings, atlas admission, or product readiness claim is supported."
+  ],
+  "determinism_check": {
+    "enabled": true,
+    "max_absolute_difference_required": 0.0,
+    "reference_prompt_index": 0
+  },
+  "evidence_class": "PREEXECUTION_ONE_SHOT_EXECUTION_PROTOCOL",
+  "experiment_set_contract": {
+    "canonical_sha256": "9ecfbbdb6a01890293147512cc2090812b8e3d6c4ba97499a141889bb0c16e0f",
+    "contract_id": "neural_geometry_inkling2_mini_experiment_set_v1",
+    "file_sha256": "72b62013744561f3f7afd1191eb8d59add6f0b9721b94178766ee61f7832bd17",
+    "path": "protocols/measurement_contracts/neural_geometry_inkling2_mini_experiment_set_v1.json"
+  },
+  "metric_basis": {
+    "builder": "neural_geometry.cyclic_sno_metric_bridge.build_full_rank_formal_v1_target_vector",
+    "local_radius": 1.0,
+    "metric_names": [
+      "PSE_v1",
+      "Spearman_fidelity",
+      "LGD_v1",
+      "neighbor_edge_recall"
+    ],
+    "scale_fit_rule": "least_squares dot(expected, observed) / dot(observed, observed) per prompt set and state"
+  },
+  "model_binding": {
+    "architecture": "Inkling2LoopForConditionalGeneration",
+    "base_model_id": "thinkingmachines/Inkling-2-Mini",
+    "duplicate_loop_start_visits": [
+      18,
+      30
+    ],
+    "file_digests": {
+      ".gitattributes": {
+        "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+        "size_bytes": 1570
+      },
+      "README.md": {
+        "sha256": "0169fca4308aea7d0a972b65d654e0859276a6ed84c30cb60127395728169163",
+        "size_bytes": 2258
+      },
+      "chat_template.jinja": {
+        "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+        "size_bytes": 6868
+      },
+      "config.json": {
+        "sha256": "748bb4b83536f53a6088efa7c227a0ff33a0177214b306d46e6659d0ffa058a4",
+        "size_bytes": 24033
+      },
+      "generation_config.json": {
+        "sha256": "a08737c07a65a8fdf69f7cf086576210e5aad4b241437090b26d7b0c4f7905f7",
+        "size_bytes": 98
+      },
+      "model-00001-of-00004.safetensors": {
+        "sha256": "373cb3fc7ac7062b26c5e0b7076ababf0a1e30e645559a5459bb02bc04a9c52d",
+        "size_bytes": 5077690550
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "707f7027e43c4c8fd44acc14a8809acbacea8096c13599461ab2df95367ed9fb",
+        "size_bytes": 5063799732
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "913fd1e825cc296957c77ae05e0fac846ce8359dd343a36cd4bd069f87c748dc",
+        "size_bytes": 5256611079
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "fefe61b2e58b41aabc44e1113c8d903aac0fb2472322eaba0bba78fc75de1ada",
+        "size_bytes": 813590578
+      },
+      "model.safetensors.index.json": {
+        "sha256": "b4004624596ed521094a7b2c054e12687d91a85082d5cb73e8b4935b96488e7d",
+        "size_bytes": 90429
+      },
+      "mtp.safetensors": {
+        "sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2",
+        "size_bytes": 635801416
+      },
+      "processor_config.json": {
+        "sha256": "d7350adce18c8be4b607f261c8f0f7eabbf720bb7aaf648a43d4f8372bbacc2d",
+        "size_bytes": 461
+      },
+      "special_tokens_map.json": {
+        "sha256": "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0",
+        "size_bytes": 529
+      },
+      "tokenizer.json": {
+        "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+        "size_bytes": 26178678
+      },
+      "tokenizer_config.json": {
+        "sha256": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636",
+        "size_bytes": 13235
+      }
+    },
+    "final_readout_index": 48,
+    "hidden_size": 2304,
+    "loop_core": {
+      "core_end": 18,
+      "core_start": 6,
+      "is_varloop": false,
+      "num_passes": 3
+    },
+    "model_id": "Inkling-2-Mini-oQ4e-mtp",
+    "model_type": "inkling2_loop",
+    "num_hidden_layers": 24,
+    "text_model_type": "inkling2_loop_text",
+    "unpadded_vocab_size": 200058,
+    "visit_count": 48,
+    "vocab_size": 201024
+  },
+  "package_contract": {
+    "atomic_publish_required": true,
+    "attempt_and_failure_receipts_outside_package_required": true,
+    "complete_file_count": 6,
+    "exact_files": [
+      "inkling2_plan.json",
+      "inkling2_group_metric_vectors.jsonl",
+      "inkling2_g4_result.json",
+      "inkling2_g5_result.json",
+      "inkling2_summary.json",
+      "inkling2_manifest.json"
+    ],
+    "manifest_written_last": true,
+    "raw_payloads_persisted": false,
+    "symlinks_forbidden": true
+  },
+  "prompt_roster": [
+    {
+      "family_component_id": "chromatic_notes_shuffled_labels_v0",
+      "group_id": "g4_v04__chromatic_notes_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 36,
+      "prompt_sequence_sha256": "4a7ccacddab83a0509e23caa42d90cf52cc20a5ff495a4412a2854e553f333ab",
+      "prompt_set_id": "chromatic_notes_shuffled_labels_v0",
+      "prompt_set_sha256": "a2b65b0de20cfa89efdca60b884901f6db7fdde8f1011cc72fb9ec124900440b",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "chromatic_notes_shuffled_labels_v0",
+      "group_id": "g4_v04__chromatic_notes_symbolic_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 36,
+      "prompt_sequence_sha256": "0959df122b1e84056dd1dea4e6cd08ec0fbb1601248dbde5ea2dfee1e7409002",
+      "prompt_set_id": "chromatic_notes_symbolic_shuffled_labels_v0",
+      "prompt_set_sha256": "0e73989123f65ad36252fcfa2493724c18565f170a03ff5991433302102f327a",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "chromatic_notes_shuffled_labels_v0",
+      "group_id": "g4_v04__chromatic_notes_symbolic_v0",
+      "is_negative_control": false,
+      "prompt_count": 36,
+      "prompt_sequence_sha256": "b001718fff9466a4c4a271e75044a4d5257fe84ca7aa40f4c936df148ef7cd28",
+      "prompt_set_id": "chromatic_notes_symbolic_v0",
+      "prompt_set_sha256": "c967ac1bfb6a587f41fa3252a3a6d4841dc6584a21e082f0f37a19a66bafc37f",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "chromatic_notes_shuffled_labels_v0",
+      "group_id": "g4_v04__chromatic_notes_v0",
+      "is_negative_control": false,
+      "prompt_count": 36,
+      "prompt_sequence_sha256": "81de445baf0670e1776491f159dac7fb682f57c5537a473c721cea6fca4bd04d",
+      "prompt_set_id": "chromatic_notes_v0",
+      "prompt_set_sha256": "a03ccc288d73e2457e2d9db9fc973c57dc09f095868fc35e321483314cd57878",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "clock_hours_shuffled_labels_v0",
+      "group_id": "g4_v04__clock_hours_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 36,
+      "prompt_sequence_sha256": "cc1c5d301d062e54e6a72d215718aa330b5b3be6dc4ebd8bd516bc437ce58d08",
+      "prompt_set_id": "clock_hours_shuffled_labels_v0",
+      "prompt_set_sha256": "c36c230ff0d5e4519a1ead514d84722d99e5b20906149bf87eea5b59353e09e9",
+      "role": "primary_evaluation",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "clock_hours_shuffled_labels_v0",
+      "group_id": "g4_v04__clock_hours_v0",
+      "is_negative_control": false,
+      "prompt_count": 36,
+      "prompt_sequence_sha256": "1a2c874b8de634f5fff45d5b18dd267ee0c672cf14bca27850fe9f64e371b8bc",
+      "prompt_set_id": "clock_hours_v0",
+      "prompt_set_sha256": "5036c755996c03d1e872617d00bc51b2247ea0919cf08e849b26a9c77945b4f3",
+      "role": "primary_evaluation",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "compass_octants_shuffled_labels_v0",
+      "group_id": "g4_v04__compass_octants_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 24,
+      "prompt_sequence_sha256": "80bc487adf5408bfdd00d5ae1711def9a2d4f68a20144c9a6520668e13dba8de",
+      "prompt_set_id": "compass_octants_shuffled_labels_v0",
+      "prompt_set_sha256": "d9cd005fbd180a9a4a070072af4f6c2c268db59b5054c1db60a8237d5e36ced5",
+      "role": "shortcut_calibration",
+      "unit_count": 8
+    },
+    {
+      "family_component_id": "compass_octants_shuffled_labels_v0",
+      "group_id": "g4_v04__compass_octants_v0",
+      "is_negative_control": false,
+      "prompt_count": 24,
+      "prompt_sequence_sha256": "72637e4f4c18fa1673c37db7187f3adfd458476d0c4f9246d38242675dbbf46a",
+      "prompt_set_id": "compass_octants_v0",
+      "prompt_set_sha256": "c148021ad25d799ef8b1b46cace8692e2b9b1143341db094ced927e8ce0ae9ad",
+      "role": "shortcut_calibration",
+      "unit_count": 8
+    },
+    {
+      "family_component_id": "diatonic_notes_shuffled_labels_v0",
+      "group_id": "g4_v04__diatonic_notes_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 21,
+      "prompt_sequence_sha256": "18c0da5d7785826aa834b6d261cf8868bca760c276a787789aa3890bdc70e7b7",
+      "prompt_set_id": "diatonic_notes_shuffled_labels_v0",
+      "prompt_set_sha256": "967b531a3fb35b1409748fc3fd00fe30bba71c9c331f1702e33ae01424da62bd",
+      "role": "shortcut_training",
+      "unit_count": 7
+    },
+    {
+      "family_component_id": "diatonic_notes_shuffled_labels_v0",
+      "group_id": "g4_v04__diatonic_notes_v0",
+      "is_negative_control": false,
+      "prompt_count": 21,
+      "prompt_sequence_sha256": "399b7e327c7964848e15786ad0ab068aad7a13f70763a1a9862e5c7b793d9520",
+      "prompt_set_id": "diatonic_notes_v0",
+      "prompt_set_sha256": "cf69190760ee052011ef585b1c46ae294e17cb514e6860c7ee9e50a098da566f",
+      "role": "shortcut_training",
+      "unit_count": 7
+    },
+    {
+      "family_component_id": "mod10_addition_shuffled_labels_v0",
+      "group_id": "g4_v04__mod10_addition_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 10,
+      "prompt_sequence_sha256": "7cff625aabb724a76dec8bd550974af0c0f10386b25701d90296ff873f73c9e8",
+      "prompt_set_id": "mod10_addition_shuffled_labels_v0",
+      "prompt_set_sha256": "f48addc731fda823961290e0f01ff24d0e413a46b17023f3642400afa2209e2c",
+      "role": "shortcut_calibration",
+      "unit_count": 10
+    },
+    {
+      "family_component_id": "mod10_addition_shuffled_labels_v0",
+      "group_id": "g4_v04__mod10_addition_v0",
+      "is_negative_control": false,
+      "prompt_count": 10,
+      "prompt_sequence_sha256": "5663740f401ab1c64950d841c9149ac5f44c7d6ef6eb543e319728ee96ae0745",
+      "prompt_set_id": "mod10_addition_v0",
+      "prompt_set_sha256": "dc1ad014d1b2ac550b05a01444282eb047794c219d96d37e0e96daf464434667",
+      "role": "shortcut_calibration",
+      "unit_count": 10
+    },
+    {
+      "family_component_id": "mod10_residues_shuffled_labels_v0",
+      "group_id": "g4_v04__mod10_residues_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 30,
+      "prompt_sequence_sha256": "94786fa671296df7d6ddc41946818f41a00ae12dcb058792ab6a80af3e910fb7",
+      "prompt_set_id": "mod10_residues_shuffled_labels_v0",
+      "prompt_set_sha256": "86546833e32f785afd54e3b289387feea25eaa9caab3cd1fcf375445d45f6fdf",
+      "role": "primary_evaluation",
+      "unit_count": 10
+    },
+    {
+      "family_component_id": "mod10_residues_shuffled_labels_v0",
+      "group_id": "g4_v04__mod10_residues_v0",
+      "is_negative_control": false,
+      "prompt_count": 30,
+      "prompt_sequence_sha256": "9d92cc83740dc287ae9951659b15ac03463bdd7145f9fecfe94bd86f84301d51",
+      "prompt_set_id": "mod10_residues_v0",
+      "prompt_set_sha256": "203628116b22e279fb9019798d3bfeb6aff45b8c11765687f9f59194f4c73c77",
+      "role": "primary_evaluation",
+      "unit_count": 10
+    },
+    {
+      "family_component_id": "months_identity_control_v0",
+      "group_id": "g4_v04__months_identity_control_v0",
+      "is_negative_control": true,
+      "prompt_count": 12,
+      "prompt_sequence_sha256": "4eaffe1a3bceafa04ca7cab4c8309af0c05288077520d4a4c152565b0da39038",
+      "prompt_set_id": "months_identity_control_v0",
+      "prompt_set_sha256": "11296adabcd62df5253eec235ced52cff31640ff04725e298df64e00b3699df6",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 48,
+      "prompt_sequence_sha256": "afffb7afc6fec63499653745d3cc1efe1680cc35418ea827237840024dd94f32",
+      "prompt_set_id": "months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "prompt_set_sha256": "2fc59eed32310421d3141f53ff257549f79edd663a3fe1538e973ea8ec072db3",
+      "role": "primary_evaluation",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_answered_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_multitemplate_answered_v0",
+      "is_negative_control": false,
+      "prompt_count": 48,
+      "prompt_sequence_sha256": "d3a7993a885262be161d05a31ae09c97d0edf970fb6d3d0cc66b5d5c7fb6622b",
+      "prompt_set_id": "months_offset_addition_multitemplate_answered_v0",
+      "prompt_set_sha256": "122ba23ea62ab830951875b9aef7275ef9a7d29742a40cbc69cd44e90aa2ec71",
+      "role": "primary_evaluation",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_choices_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_multitemplate_choices_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 48,
+      "prompt_sequence_sha256": "bac69a99a97c00c7a9dfc885901b3ce80786cc541b474c28101ce4d8c42c8c68",
+      "prompt_set_id": "months_offset_addition_multitemplate_choices_shuffled_labels_v0",
+      "prompt_set_sha256": "62d7364cdfedefb0b167c18dc599eedf1775234fbf408dc9cec8bf45b56275b1",
+      "role": "shortcut_calibration",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_choices_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_multitemplate_choices_v0",
+      "is_negative_control": false,
+      "prompt_count": 48,
+      "prompt_sequence_sha256": "f07dca5bfecd5f2751134b9f333b5125f030ef233033c63733446c1ebd0a8120",
+      "prompt_set_id": "months_offset_addition_multitemplate_choices_v0",
+      "prompt_set_sha256": "edee4d2b8c67167ea908c890f00d9ed180254ea3cf74eaf5130c48bab7053a27",
+      "role": "shortcut_calibration",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_multitemplate_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 48,
+      "prompt_sequence_sha256": "f6c303a25d04d21d371a0207e6635076895a71ac8bb8716be6ebca33a3255b7c",
+      "prompt_set_id": "months_offset_addition_multitemplate_shuffled_labels_v0",
+      "prompt_set_sha256": "435a62ec12ea7f45da535b60c244a573031e514eba22bff5f08db117e0526405",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_multitemplate_v0",
+      "is_negative_control": false,
+      "prompt_count": 48,
+      "prompt_sequence_sha256": "75f241b5af4a3429b349050e4c0a4e9ef9ac320078d55f33ed386fcf8c3eb917",
+      "prompt_set_id": "months_offset_addition_multitemplate_v0",
+      "prompt_set_sha256": "86c464eb285a684f04a9f11192a58bc74c1c96d7af7114851a941b5d3bdb3742",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 12,
+      "prompt_sequence_sha256": "13ef5786dfc8612769a15c069f2e30afb6f3f5416f6b926ce29eafd8e4ce8370",
+      "prompt_set_id": "months_offset_addition_shuffled_labels_v0",
+      "prompt_set_sha256": "492e2d25eb28385e8f09aa92564ab3ec187912c6f20986c8af2cc95df7bab922",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_offset_addition_multitemplate_shuffled_labels_v0",
+      "group_id": "g4_v04__months_offset_addition_v0",
+      "is_negative_control": false,
+      "prompt_count": 12,
+      "prompt_sequence_sha256": "69a24438030ecb0ee948519b2de6042004d935093b7132ac56a16ae12dde9f40",
+      "prompt_set_id": "months_offset_addition_v0",
+      "prompt_set_sha256": "dd039760b49a341e3eaebf659b0abbc1f7ea8bac39fea88172e8efc588a26329",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_shuffled_labels_v0",
+      "group_id": "g4_v04__months_shuffled_labels_v0",
+      "is_negative_control": true,
+      "prompt_count": 12,
+      "prompt_sequence_sha256": "03cb6041637a68a8330690ca751ff759c762f5b2aa371b47d27fad476aa7e5f9",
+      "prompt_set_id": "months_shuffled_labels_v0",
+      "prompt_set_sha256": "bd076e75d70ab81d9410e51cefa3cb4ced1f182a88606b069b1ecd9ff9fbc841",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "months_shuffled_labels_v0",
+      "group_id": "g4_v04__months_v0",
+      "is_negative_control": false,
+      "prompt_count": 12,
+      "prompt_sequence_sha256": "7bfe935284d3f3a1bee9c5c2d93d04fda270094c715b4be5baf8887a7be71b3b",
+      "prompt_set_id": "months_v0",
+      "prompt_set_sha256": "fad68abe886f889062c4feb675b9ba98350b4cb46ced5ada05d7122c03f85a0a",
+      "role": "shortcut_training",
+      "unit_count": 12
+    },
+    {
+      "family_component_id": "weekdays_identity_control_v0",
+      "group_id": "g4_v04__weekdays_identity_control_v0",
+      "is_negative_control": true,
+      "prompt_count": 7,
+      "prompt_sequence_sha256": "2d6459421f68e976211f7e404f744599db7c76d1abb33236758f26f109dfd7d6",
+      "prompt_set_id": "weekdays_identity_control_v0",
+      "prompt_set_sha256": "ccbbdfd6fa15d31eb25aa270101dc074cdb1d0315194e60908e298c8ea02b74d",
+      "role": "shortcut_training",
+      "unit_count": 7
+    }
+  ],
+  "prompt_roster_summary": {
+    "opened_assignments_sha256": "f58063cb478db552b3ae9fa706c2c9d08343b0df49badc743d936b6ec4a39397",
+    "opened_group_count": 26,
+    "replication_opened": false,
+    "role_counts": {
+      "primary_evaluation": 6,
+      "shortcut_calibration": 6,
+      "shortcut_training": 14
+    },
+    "sealed_replication_family": "letters",
+    "sealed_replication_group_count": 4
+  },
+  "protocol_id": "neural_geometry_inkling2_mini_execution_protocol_v2",
+  "reserved_run_id": "pythia410m-inkling2-mini-localization-20261226-v2",
+  "schema_version": "sno.neural_geometry_inkling2_mini_execution_protocol.v2",
+  "scientific_claim_ready": false,
+  "status": "INKLING2_EXPERIMENT_EXECUTION_NOT_AUTHORIZED",
+  "supersedes_protocol": {
+    "analysis_correction": "The v1 package was analyzed with a coupled-family-block permutation implementation that permuted input and target rows together (a no-op up to floating point noise). The corrected implementation permutes whole family_component_id blocks of target rows relative to fixed input rows. The v1 package is preserved, its one-shot is consumed, and retry under v1 is forbidden.",
+    "canonical_sha256": "8b5b13bad11384c00a89743797e0a58bfd18a865ccebcf62bb21330d598f8691",
+    "consumed_attempt_receipt_sha256": "1594ba838900891f2fbbb9d71519e9a094209e5afd97c229ed6eaf8c8809abb3",
+    "consumed_package_id": "inkling2-experiment-a490c9cb-62cb-4030-b93c-234652f97053",
+    "consumed_package_manifest_sha256": "05d2ffeb7b26208117409d9afd71ef68fed01900d5d0c4cf5559cf62f646a3ed",
+    "consumed_run_id": "pythia410m-inkling2-mini-localization-20261226-v1",
+    "file_sha256": "c864b35baf7f7297e4d1df1f58585ab54d41c2e3ab7ca9a9da36594de42b268a",
+    "path": "protocols/measurement_contracts/neural_geometry_inkling2_mini_execution_protocol_v1.json",
+    "protocol_id": "neural_geometry_inkling2_mini_execution_protocol_v1",
+    "v1_coupled_null_empirical_p_value_as_executed": 0.13786213786213786,
+    "v1_coupled_null_empirical_p_value_corrected": 0.001998001998001998,
+    "v1_g5_corrected_equals_as_executed": true
+  },
+  "visits": {
+    "capture_layer_ids": [
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44
+    ],
+    "capture_semantics": "partial_block_sum_entering_layer_visit",
+    "final_readout_index": 48,
+    "final_readout_semantics": "final_norm_output_at_visit_48",
+    "observer_ablation_source_token_position": "penultimate_token",
+    "observer_ablation_source_visit": 24
+  }
+}

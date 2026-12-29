@@ -1,0 +1,160 @@
+{
+  "amendment_id": "neural_geometry_capacity_jump_resource_readiness_amendment_v1",
+  "amendment_scope": {
+    "changes_models_or_revisions": false,
+    "changes_multiplicity_or_inference": false,
+    "changes_only_resource_accounting_and_preexecution_readiness": true,
+    "changes_prompts_controls_layers_endpoints_or_gates": false,
+    "changes_scientific_hypothesis": false,
+    "experiment_payload_or_capacity_result_used": false,
+    "prior_smoke_outputs_used_to_select_numeric_thresholds": false,
+    "reason": "preexecution hardware audit found alternate-format double counting for Pythia 410M and an impossible available-memory threshold for the exact Pythia 12B snapshot on both intended hosts"
+  },
+  "claim_classification": "resource_gate_correction_not_model_load_inference_pocket_or_scientific_evidence",
+  "evidence_class": "PREEXECUTION_RESOURCE_CONTRACT_CORRECTION",
+  "execution_boundary": {
+    "capacity_one_shot_authorized": false,
+    "contract_only": true,
+    "hardware_memory_read": false,
+    "model_cache_read": false,
+    "model_inference_authorized": false,
+    "model_load_authorized": false,
+    "next_authorized_artifact": "guarded_instrumented_load_only_calibration_implementation_and_synthetic_conformance",
+    "stage2g_role_reopened": false
+  },
+  "instrumented_load_only_calibration_contract": {
+    "activation_or_logit_generation": "forbidden",
+    "automatic_retry": "forbidden",
+    "baseline_swap_used_bytes_required": 0,
+    "child_exit_required": true,
+    "failure_receipt_preserved": true,
+    "forward_passes": 0,
+    "fresh_child_process_per_model": true,
+    "local_files_only": true,
+    "model_inference": "forbidden",
+    "model_order": [
+      "pythia410m",
+      "pythia12b"
+    ],
+    "network_access": "forbidden",
+    "one_model_resident_at_a_time": true,
+    "peak_child_rss_recorded": true,
+    "post_child_available_memory_minimum_fraction_of_preload": 0.9,
+    "preload_after_load_and_post_exit_memory_recorded": true,
+    "preload_available_memory_floor_gib": 8,
+    "prompt_access": "forbidden",
+    "required_flag": "--authorize-capacity-jump-load-calibration",
+    "runtime_available_memory_floor_gib": 8,
+    "scientific_one_shot_consumed": false,
+    "separate_explicit_authorization_required": true,
+    "swap_delta_bytes_maximum": 0,
+    "tokenizer_load_required": false
+  },
+  "limitations": [
+    "metadata feasibility is not evidence that a model can load or run safely",
+    "a load-only calibration is not inference or scientific evidence",
+    "historical 12B smoke manifests lack peak RSS and swap telemetry and cannot substitute for calibration",
+    "this amendment does not authorize a capacity-jump execution"
+  ],
+  "live_execution_resource_binding": {
+    "current_available_memory_minimum_fraction_of_calibration_preload": 0.9,
+    "current_swap_used_bytes_must_not_exceed_calibration_preload": true,
+    "passing_exact_load_calibration_package_required": true,
+    "post_child_available_memory_minimum_fraction_of_preload": 0.9,
+    "resource_stop_action": "abort_preserve_receipt_and_require_new_explicit_decision",
+    "runtime_available_memory_floor_gib": 8,
+    "runtime_swap_delta_bytes_maximum": 0,
+    "same_host_model_and_physical_memory_required": true,
+    "same_model_revision_weight_files_and_sizes_required": true,
+    "same_torch_transformers_and_device_required": true
+  },
+  "loader_selected_weight_contract": {
+    "alternate_serialization_files_excluded": true,
+    "index_weight_map_paths_deduplicated": true,
+    "models": [
+      {
+        "excluded_alternate_weight_files": [
+          {
+            "path": "pytorch_model.bin",
+            "size_bytes": 911449213
+          }
+        ],
+        "model_id": "EleutherAI/pythia-410m-deduped",
+        "model_key": "pythia410m",
+        "physical_memory_screen_minimum_bytes": 9501308224,
+        "revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e",
+        "selected_format": "safetensors_single_file",
+        "selected_weight_bytes": 911373632,
+        "selected_weight_files": [
+          {
+            "path": "model.safetensors",
+            "size_bytes": 911373632
+          }
+        ]
+      },
+      {
+        "excluded_alternate_weight_files": [],
+        "model_id": "EleutherAI/pythia-12b-deduped",
+        "model_key": "pythia12b",
+        "physical_memory_screen_minimum_bytes": 32433263187,
+        "revision": "39c1bd94f9dbe4ebd1d191f364cb33a2e5c47707",
+        "selected_format": "pytorch_bin_sharded_indexed",
+        "selected_weight_bytes": 23843328595,
+        "selected_weight_files": [
+          {
+            "path": "pytorch_model-00001-of-00003.bin",
+            "size_bytes": 9811493183
+          },
+          {
+            "path": "pytorch_model-00002-of-00003.bin",
+            "size_bytes": 9925895489
+          },
+          {
+            "path": "pytorch_model-00003-of-00003.bin",
+            "size_bytes": 4105939923
+          }
+        ]
+      }
+    ],
+    "one_serialization_format_counted": true,
+    "selection_order": [
+      "indexed_safetensors_weight_map",
+      "single_model_safetensors",
+      "indexed_pytorch_bin_weight_map",
+      "single_pytorch_model_bin"
+    ],
+    "weight_contents_read": false
+  },
+  "metadata_physical_feasibility_screen": {
+    "formula": "selected_loader_weight_bytes_plus_8_GiB",
+    "passing_screen_authorizes_capacity_execution": false,
+    "passing_screen_authorizes_model_load": false,
+    "physical_memory_source": "sysctl_hw_memsize",
+    "purpose": "eligibility_for_instrumented_load_only_calibration"
+  },
+  "schema_version": "sno.neural_geometry_capacity_jump_resource_readiness_amendment.v1",
+  "scientific_claim_ready": false,
+  "supersession": {
+    "all_other_upstream_fields_remain_frozen": true,
+    "supersedes_analysis_resource_fields": [
+      "resource_preflight_contract.declared_model_weight_bytes_source",
+      "resource_preflight_contract.preload_available_memory_minimum"
+    ],
+    "supersedes_preregistration_resource_field": "resource_stop_contract.preload_available_memory_minimum"
+  },
+  "upstream_bindings": {
+    "analysis_runner_contract": {
+      "canonical_sha256": "cc2778a61d88bd582c44501d23c45c32d49a347f4ca8cf5913f5e4f531d12d28",
+      "contract_id": "neural_geometry_capacity_jump_analysis_runner_contract_v1",
+      "path": "protocols/measurement_contracts/neural_geometry_capacity_jump_analysis_runner_contract_v1.json"
+    },
+    "model_registry": {
+      "canonical_sha256": "d9bd80ebc2b38b23bdcab6f6e69eeb4b1f9b58a9ecfd7094b37729cb12d00595",
+      "path": "protocols/models/small_causal_lms_v0.json"
+    },
+    "preregistration": {
+      "canonical_sha256": "f43ba033668c16c504469ba91993b83333b28349321b50819a7d296bad672931",
+      "path": "protocols/measurement_contracts/neural_geometry_capacity_jump_preregistration_v1.json"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://invariantdynamics.local/sno/cluster_manifest_schema.v0.json",
+  "title": "SNO Cluster Manifest v0",
+  "description": "Cluster-level manifest for Structural Neural Observability local validation. The cluster, not the individual prompt, is the confirmatory statistical unit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cluster_id",
+    "concept_family",
+    "exemplar",
+    "template_id",
+    "seed",
+    "split_role",
+    "prompt_ids",
+    "model_id",
+    "frame_id",
+    "clustering_unit",
+    "evidence_class"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "sno.cluster_manifest.v0"
+    },
+    "cluster_id": {
+      "type": "string",
+      "minLength": 8,
+      "description": "Stable identifier derived from concept, exemplar, template, seed, model, and frame semantics."
+    },
+    "concept_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exemplar": {
+      "type": "string",
+      "minLength": 1
+    },
+    "template_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "split_role": {
+      "enum": [
+        "METRIC_TRAINING",
+        "CALIBRATION",
+        "PRIMARY_EVALUATION",
+        "REPLICATION"
+      ]
+    },
+    "prompt_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+      }
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "clustering_unit": {
+      "type": "string",
+      "not": {
+        "enum": ["prompt", "prompt_id", "individual_prompt"]
+      }
+    },
+    "evidence_class": {
+      "enum": [
+        "IMPLEMENTED",
+        "PLANNED",
+        "RESEARCH_HYPOTHESIS",
+        "EXTERNAL_ANCHOR",
+        "SPECULATIVE",
+        "EXPLORATORY"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_id", "artifact_kind", "path", "sha256"],
+        "properties": {
+          "artifact_id": {"type": "string", "minLength": 8},
+          "artifact_kind": {
+            "enum": [
+              "manifest",
+              "hidden_state_summary",
+              "distance_summary",
+              "structure_recovery_report",
+              "smoke_suite_summary",
+              "cluster_manifest",
+              "validation_report"
+            ]
+          },
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "shape": {
+            "type": "array",
+            "items": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "statistical_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "test_type",
+        "permutation_count",
+        "correction_method",
+        "alpha",
+        "effect_size_type",
+        "clustering_unit",
+        "confirmatory"
+      ],
+      "properties": {
+        "schema_version": {"const": "sno.statistical_metadata.v0"},
+        "test_type": {
+          "enum": [
+            "DISTANCE_CORRELATION_PERMUTATION",
+            "BLOCK_PERMUTATION",
+            "CLUSTER_PERMUTATION"
+          ]
+        },
+        "permutation_count": {"type": "integer", "minimum": 0},
+        "correction_method": {
+          "enum": ["BONFERRONI", "BENJAMINI_HOCHBERG", "NONE"]
+        },
+        "alpha": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.1},
+        "effect_size_type": {"type": "string", "minLength": 1},
+        "clustering_unit": {"type": "string", "minLength": 1},
+        "confirmatory": {"type": "boolean"}
+      }
+    }
+  }
+}

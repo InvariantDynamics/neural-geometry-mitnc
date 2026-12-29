@@ -1,0 +1,41 @@
+{
+  "schema_version": "sno.behavior_manifest.v0",
+  "manifest_id": "behavior_manifest_cyclic_weekday_month_contract_v0",
+  "benchmark_id": "cyclic_weekday_month_local_benchmark_v0",
+  "run_manifest_id": "run_manifest_cyclic_weekday_month_contract_v0",
+  "evidence_class": "BENCHMARK_BEHAVIOR_MANIFEST_CONTRACT",
+  "claim_classification": "artifact_manifest_contract_only_not_benchmark_evidence",
+  "model_ref": {
+    "registry_id": "small_causal_lms_v0",
+    "model_key": "pythia410m",
+    "model_id": "EleutherAI/pythia-410m-deduped",
+    "model_revision": "c4fc8d586d62df497f1f9b69d66d3ca419992d3e"
+  },
+  "frame_policy": {
+    "layer_indices": [12, 24],
+    "token_position": "final_token",
+    "distance_metrics": ["cosine_distance", "euclidean_distance"],
+    "aggregation": "mean_final_token_state"
+  },
+  "split_manifest_id": "split_cyclic_weekday_month_v0",
+  "cluster_manifest_hash": "b7fc567e4f68ef53218483130ce4e4925467518da32cfcdb76c21db8a3d72886",
+  "split_role": "PRIMARY_EVALUATION",
+  "hook_point": "final_token_logits",
+  "normalization": "none",
+  "artifact_uri": "lab://neural-geometry-lab/artifacts/cyclic_weekday_month_v0/pythia410m/behavior/final_token_layers_12_24.jsonl",
+  "sha256": "2dc59cf8382eae969256255a18e37daceab165f5f4bbd968f223ae86717b229e",
+  "storage_class": "external_lab_reference",
+  "statistical_metadata": {
+    "permutation_count": 10000,
+    "bootstrap_count": 10000,
+    "correction": "bonferroni",
+    "alpha": 0.025,
+    "effect_size": "dcor",
+    "cluster_unit": "concept_exemplar_template_seed_checkpoint"
+  },
+  "limitations": [
+    "metadata-only behavior manifest contract; not benchmark evidence",
+    "declares external lab artifact identity without storing prompts, logits, outputs, or probability traces in Git",
+    "does not validate behavior alignment, Projection Shadow, topology recovery, steering, H1, or H2 claims"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "sno.cluster_manifest.v0",
+  "cluster_id": "cluster_2beab08a370415c9",
+  "concept_family": "weekday",
+  "exemplar": "Monday",
+  "template_id": "weekday_successor_template_v0",
+  "seed": 42,
+  "split_role": "METRIC_TRAINING",
+  "prompt_ids": [
+    "prompt_weekday_monday_successor_001"
+  ],
+  "model_id": "openai-community/gpt2",
+  "clustering_unit": "concept_exemplar_template_seed",
+  "evidence_class": "EXPLORATORY"
+}

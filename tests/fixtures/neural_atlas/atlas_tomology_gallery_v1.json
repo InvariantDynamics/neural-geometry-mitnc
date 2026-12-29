@@ -1,0 +1,74 @@
+{
+  "schema_version": "sno.neural_atlas_atlas_tomology_gallery_fixture.v1",
+  "fixture_id": "neural_atlas_atlas_tomology_gallery_fixture_v1",
+  "created_at": "2026-08-07T20:55:00Z",
+  "evidence_class": "NEURAL_ATLAS_ATLAS_TOMOLOGY_UI_FIXTURE",
+  "claim_classification": "ui_fixture_not_research_or_scientific_evidence",
+  "subject_id": "synthetic_atlas_tomology_ui_subject_v1",
+  "observer_frame": {
+    "observer_frame_id": "synthetic_tomology_gallery_frame_v1",
+    "label": "Synthetic aggregate tomology frame",
+    "system": "synthetic_atlas_tomology_ui_gallery",
+    "layer_or_state": "L00-L18",
+    "projection": "declared_aggregate_structural_summary",
+    "metric_set": "contribution_share_support_profile_and_open_set_review",
+    "role": "DIAGNOSTIC",
+    "unit_contract": "normalized_unitless",
+    "split_role": "CONTRACT_ONLY"
+  },
+  "layers": [0, 6, 12, 18],
+  "concept_families": [
+    {"family_id": "cyclic_weekday", "label": "Weekday cycle"},
+    {"family_id": "cyclic_month", "label": "Month cycle"},
+    {"family_id": "ordinal_sequence", "label": "Ordinal sequence control"}
+  ],
+  "atlas_cells": [
+    {"cell_id": "atlas_cyclic_weekday_L00", "layer_index": 0, "family_id": "cyclic_weekday", "cell_state": "SUPPORTED", "dominant_frame": "identity", "structural_glyph": "IDENTITY_BAND", "support_score": 0.55, "interval_lower": 0.48, "interval_upper": 0.62, "contribution_shares": {"identity": 0.55, "line": 0.15, "cycle": 0.10, "residual": 0.20}, "ambiguity_reasons": []},
+    {"cell_id": "atlas_cyclic_weekday_L06", "layer_index": 6, "family_id": "cyclic_weekday", "cell_state": "AMBIGUOUS", "dominant_frame": "mixed", "structural_glyph": "MIXED_SIGNATURE", "support_score": 0.30, "interval_lower": 0.22, "interval_upper": 0.38, "contribution_shares": {"identity": 0.25, "line": 0.25, "cycle": 0.30, "residual": 0.20}, "ambiguity_reasons": ["low_margin_between_tested_frames"]},
+    {"cell_id": "atlas_cyclic_weekday_L12", "layer_index": 12, "family_id": "cyclic_weekday", "cell_state": "SUPPORTED", "dominant_frame": "cycle", "structural_glyph": "CYCLE_LOOP", "support_score": 0.65, "interval_lower": 0.58, "interval_upper": 0.72, "contribution_shares": {"identity": 0.10, "line": 0.15, "cycle": 0.65, "residual": 0.10}, "ambiguity_reasons": []},
+    {"cell_id": "atlas_cyclic_weekday_L18", "layer_index": 18, "family_id": "cyclic_weekday", "cell_state": "SUPPORTED", "dominant_frame": "cycle", "structural_glyph": "CYCLE_LOOP", "support_score": 0.70, "interval_lower": 0.63, "interval_upper": 0.77, "contribution_shares": {"identity": 0.08, "line": 0.12, "cycle": 0.70, "residual": 0.10}, "ambiguity_reasons": []},
+
+    {"cell_id": "atlas_cyclic_month_L00", "layer_index": 0, "family_id": "cyclic_month", "cell_state": "SUPPORTED", "dominant_frame": "line", "structural_glyph": "LINE_RIDGE", "support_score": 0.46, "interval_lower": 0.38, "interval_upper": 0.54, "contribution_shares": {"identity": 0.18, "line": 0.46, "cycle": 0.14, "residual": 0.22}, "ambiguity_reasons": []},
+    {"cell_id": "atlas_cyclic_month_L06", "layer_index": 6, "family_id": "cyclic_month", "cell_state": "AMBIGUOUS", "dominant_frame": "mixed", "structural_glyph": "MIXED_SIGNATURE", "support_score": 0.33, "interval_lower": 0.24, "interval_upper": 0.42, "contribution_shares": {"identity": 0.18, "line": 0.31, "cycle": 0.33, "residual": 0.18}, "ambiguity_reasons": ["line_cycle_compatibility_overlap"]},
+    {"cell_id": "atlas_cyclic_month_L12", "layer_index": 12, "family_id": "cyclic_month", "cell_state": "UNKNOWN", "dominant_frame": null, "structural_glyph": "UNKNOWN_SIGNATURE", "support_score": null, "interval_lower": null, "interval_upper": null, "contribution_shares": null, "ambiguity_reasons": ["insufficient_valid_aggregate_support"]},
+    {"cell_id": "atlas_cyclic_month_L18", "layer_index": 18, "family_id": "cyclic_month", "cell_state": "AMBIGUOUS", "dominant_frame": "cycle", "structural_glyph": "MIXED_SIGNATURE", "support_score": 0.51, "interval_lower": 0.41, "interval_upper": 0.61, "contribution_shares": {"identity": 0.09, "line": 0.20, "cycle": 0.51, "residual": 0.20}, "ambiguity_reasons": ["residual_above_fixture_review_threshold"]},
+
+    {"cell_id": "atlas_ordinal_sequence_L00", "layer_index": 0, "family_id": "ordinal_sequence", "cell_state": "SUPPORTED", "dominant_frame": "identity", "structural_glyph": "IDENTITY_BAND", "support_score": 0.61, "interval_lower": 0.53, "interval_upper": 0.69, "contribution_shares": {"identity": 0.61, "line": 0.15, "cycle": 0.04, "residual": 0.20}, "ambiguity_reasons": []},
+    {"cell_id": "atlas_ordinal_sequence_L06", "layer_index": 6, "family_id": "ordinal_sequence", "cell_state": "SUPPORTED", "dominant_frame": "line", "structural_glyph": "LINE_RIDGE", "support_score": 0.56, "interval_lower": 0.48, "interval_upper": 0.64, "contribution_shares": {"identity": 0.17, "line": 0.56, "cycle": 0.05, "residual": 0.22}, "ambiguity_reasons": []},
+    {"cell_id": "atlas_ordinal_sequence_L12", "layer_index": 12, "family_id": "ordinal_sequence", "cell_state": "SUPPORTED", "dominant_frame": "line", "structural_glyph": "LINE_RIDGE", "support_score": 0.63, "interval_lower": 0.55, "interval_upper": 0.71, "contribution_shares": {"identity": 0.12, "line": 0.63, "cycle": 0.04, "residual": 0.21}, "ambiguity_reasons": []},
+    {"cell_id": "atlas_ordinal_sequence_L18", "layer_index": 18, "family_id": "ordinal_sequence", "cell_state": "FAILED_CONTROL", "dominant_frame": null, "structural_glyph": "FAILED_CONTROL_MARK", "support_score": null, "interval_lower": null, "interval_upper": null, "contribution_shares": null, "ambiguity_reasons": ["negative_control_rejected_fixture_expectation"]}
+  ],
+  "emergence_annotations": [
+    {"annotation_id": "emergence_weekday_cycle", "family_id": "cyclic_weekday", "layer_index": 12, "annotation_state": "DECLARED_DIAGNOSTIC", "source_cell_id": "atlas_cyclic_weekday_L12", "rationale": "First fixture layer with declared cycle contribution above 0.60; not an optimized winner."},
+    {"annotation_id": "emergence_month_cycle", "family_id": "cyclic_month", "layer_index": null, "annotation_state": "UNKNOWN", "source_cell_id": "atlas_cyclic_month_L12", "rationale": "Unknown support interrupts any emergence annotation."},
+    {"annotation_id": "emergence_ordinal_line", "family_id": "ordinal_sequence", "layer_index": 6, "annotation_state": "DECLARED_DIAGNOSTIC", "source_cell_id": "atlas_ordinal_sequence_L06", "rationale": "Fixture-declared line-compatible layer; failed control remains visible at L18."}
+  ],
+  "patterns": [
+    {"pattern_id": "pattern_cycle_emergence", "label": "Cycle-compatible emergence", "pattern_state": "KNOWN_COMPATIBLE", "compatibility_label": "compatible_with_tested_cycle_frame", "frequency": 2, "ambiguity_count": 0, "linked_cell_ids": ["atlas_cyclic_weekday_L12", "atlas_cyclic_weekday_L18"]},
+    {"pattern_id": "pattern_line_cycle_seam", "label": "Line/cycle seam", "pattern_state": "MIXED_COMPATIBLE", "compatibility_label": "compatible_with_multiple_tested_frames", "frequency": 2, "ambiguity_count": 2, "linked_cell_ids": ["atlas_cyclic_weekday_L06", "atlas_cyclic_month_L06"]},
+    {"pattern_id": "pattern_unknown_support", "label": "Unknown aggregate support", "pattern_state": "UNKNOWN", "compatibility_label": "insufficient_evidence", "frequency": 1, "ambiguity_count": 1, "linked_cell_ids": ["atlas_cyclic_month_L12"]},
+    {"pattern_id": "pattern_residual_ambiguity", "label": "Residual-heavy ambiguity", "pattern_state": "AMBIGUOUS", "compatibility_label": "ambiguous_under_tested_frames", "frequency": 1, "ambiguity_count": 1, "linked_cell_ids": ["atlas_cyclic_month_L18"]},
+    {"pattern_id": "pattern_failed_control", "label": "Failed negative control", "pattern_state": "NEGATIVE_CONTROL_FAILED", "compatibility_label": "control_expectation_failed", "frequency": 1, "ambiguity_count": 0, "linked_cell_ids": ["atlas_ordinal_sequence_L18"]}
+  ],
+  "transitions": [
+    {"transition_id": "transition_weekday_L00_L06", "family_id": "cyclic_weekday", "from_layer": 0, "to_layer": 6, "from_pattern_id": "identity_compatible", "to_pattern_id": "line_cycle_seam", "count": 1, "transition_state": "OBSERVED_AMBIGUOUS"},
+    {"transition_id": "transition_weekday_L06_L12", "family_id": "cyclic_weekday", "from_layer": 6, "to_layer": 12, "from_pattern_id": "line_cycle_seam", "to_pattern_id": "cycle_compatible", "count": 1, "transition_state": "OBSERVED_COMPATIBLE"},
+    {"transition_id": "transition_month_L06_L12", "family_id": "cyclic_month", "from_layer": 6, "to_layer": 12, "from_pattern_id": "line_cycle_seam", "to_pattern_id": "unknown", "count": 1, "transition_state": "INSUFFICIENT_EVIDENCE"},
+    {"transition_id": "transition_month_L12_L18", "family_id": "cyclic_month", "from_layer": 12, "to_layer": 18, "from_pattern_id": "unknown", "to_pattern_id": "residual_ambiguity", "count": 1, "transition_state": "OBSERVED_AMBIGUOUS"},
+    {"transition_id": "transition_ordinal_L06_L12", "family_id": "ordinal_sequence", "from_layer": 6, "to_layer": 12, "from_pattern_id": "line_compatible", "to_pattern_id": "line_compatible", "count": 1, "transition_state": "OBSERVED_COMPATIBLE"},
+    {"transition_id": "transition_ordinal_L12_L18", "family_id": "ordinal_sequence", "from_layer": 12, "to_layer": 18, "from_pattern_id": "line_compatible", "to_pattern_id": "failed_control", "count": 1, "transition_state": "OBSERVED_FAILED_CONTROL"}
+  ],
+  "open_registry": [
+    {"registry_id": "ostr_cycle_seam_001", "review_state": "STILL_AMBIGUOUS", "label": "Weekday line/cycle seam", "nearest_tested_signatures": ["line_ridge", "cycle_loop"], "residual_magnitude": 0.20, "novelty_reasons": ["low_margin_between_tested_frames"], "recommended_next_observation": "Compare a declared preserving control at the same aggregate layer."},
+    {"registry_id": "ostr_month_unknown_001", "review_state": "OPEN", "label": "Month L12 unknown support", "nearest_tested_signatures": [], "residual_magnitude": null, "novelty_reasons": ["insufficient_valid_aggregate_support"], "recommended_next_observation": "Acquire another validated aggregate summary; do not infer a closed class."},
+    {"registry_id": "ostr_control_artifact_001", "review_state": "EXPLAINED_BY_KNOWN_ARTIFACT", "label": "Ordinal L18 control failure", "nearest_tested_signatures": ["failed_control_mark"], "residual_magnitude": null, "novelty_reasons": ["negative_control_rejected_fixture_expectation"], "recommended_next_observation": "Retain the failed control in reviewer-visible evidence."},
+    {"registry_id": "ostr_retired_fixture_001", "review_state": "RETIRED", "label": "Retired fixture-only residual", "nearest_tested_signatures": ["identity_band"], "residual_magnitude": 0.04, "novelty_reasons": ["fixture_annotation_superseded"], "recommended_next_observation": "None; retained for audit history only."}
+  ],
+  "limitations": [
+    "Deterministic interface fixture only; values are not research measurements.",
+    "Atlas glyphs are declared aggregate summaries and not inferred coordinates.",
+    "Transition rows report adjacency observations and never causal transitions.",
+    "Open registry entries remain open-set review annotations and are not mechanisms or true topology.",
+    "No primary or replication evidence is present or pooled."
+  ]
+}

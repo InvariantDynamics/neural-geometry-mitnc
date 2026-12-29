@@ -1,0 +1,93 @@
+{
+  "allowed_lenses": [
+    "STRUCTURE",
+    "FRACTURE",
+    "PROVENANCE"
+  ],
+  "allowed_strata": [
+    "SUPPORTED",
+    "FRACTURE",
+    "AUTHORITY_BOUNDARY",
+    "UNRESOLVED"
+  ],
+  "animation_policy": {
+    "cosmetic_only": true,
+    "encodes_measurement": false,
+    "prefers_reduced_motion_required": true
+  },
+  "claim_classification": "atlas_field_visual_contract_not_measurement_model_or_scientific_evidence",
+  "coordinate_policy": {
+    "latent_coordinates_claimed": false,
+    "persisted_as_research_evidence": false,
+    "semantic_distance_claimed": false,
+    "source": "deterministic_renderer_layout",
+    "x_range": [
+      120,
+      1080
+    ],
+    "y_by_stratum": {
+      "AUTHORITY_BOUNDARY": 470,
+      "FRACTURE": 310,
+      "SUPPORTED": 150,
+      "UNRESOLVED": 390
+    }
+  },
+  "evidence_class": "NEURAL_ATLAS_ATLAS_FIELD_PRESENTATION_CONTRACT",
+  "limitations": [
+    "Visual coordinates are deterministic presentation layout, not recovered latent geometry.",
+    "Proximity, paths, contours, glow, depth, and animation do not encode scientific distance or causal structure.",
+    "The field renders validated metadata only and performs no research recomputation."
+  ],
+  "raw_payloads_rendered": false,
+  "required_mark_fields": [
+    "mark_id",
+    "gate_id",
+    "label",
+    "family_id",
+    "endpoint_id",
+    "source_binding_id",
+    "observer_frame_id",
+    "artifact_validity",
+    "gate_outcome",
+    "authority_state",
+    "stratum",
+    "x",
+    "y",
+    "depth"
+  ],
+  "required_scene_fields": [
+    "schema_version",
+    "scene_id",
+    "workspace_id",
+    "source_read_model_canonical_sha256",
+    "contract_canonical_sha256",
+    "observer_frame_id",
+    "observer_frame_canonical_sha256",
+    "visual_role",
+    "default_lens",
+    "marks",
+    "strata",
+    "evidence_class",
+    "claim_classification",
+    "raw_payloads_rendered",
+    "research_recomputation_performed",
+    "scientific_claim_ready",
+    "ui_authority",
+    "limitations"
+  ],
+  "research_recomputation_performed": false,
+  "scene_claim_classification": "atlas_field_scene_presentation_not_latent_geometry_or_scientific_evidence",
+  "scene_evidence_class": "NEURAL_ATLAS_METADATA_ONLY_ATLAS_FIELD_SCENE",
+  "scene_schema_version": "sno.neural_atlas_atlas_field_scene.v1",
+  "schema_version": "sno.neural_atlas_atlas_field_contract.v1",
+  "scientific_claim_ready": false,
+  "ui_authority": {
+    "metric_recomputation_authorized": false,
+    "model_execution_authorized": false,
+    "research_execution_authorized": false,
+    "retry_authorized": false,
+    "steering_authorized": false,
+    "threshold_editing_authorized": false
+  },
+  "visual_role": "PRESENTATION_COORDINATES_ONLY"
+}
