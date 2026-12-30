@@ -8,7 +8,7 @@ The repo's central thesis is narrow and testable:
 
 > Learned systems contain latent geometry. Every probe, sparse dictionary, dimensionality reduction, dashboard, output metric, behavior surface, or steering vector is an observer frame over that geometry. Structural Neural Observability measures when that frame preserves the system's intrinsic metric, topology, density, neighborhood structure, and admissible navigation paths well enough to support explanation, monitoring, guardrails, and later control design.
 
-SNO is not a causal-chain interpretability program. Goodfire-style mechanistic studies are useful external anchors, but this repo's primary target is **safe navigational awareness**: structural maps, frame-fidelity checks, negative controls, invariant tests, off-manifold risk regions, and guardrail-relevant failure surfaces. Enhanced steering mechanistics come after the activation-space map is trustworthy enough to navigate.
+SNO is not a causal-chain interpretability program. Goodfire-style mechanistic studies are useful external anchors, but this repo's primary target is **safe navigational awareness**: structural maps, frame-fidelity checks, negative controls, invariant tests, off-manifold risk regions, and guardrail-relevant failure surfaces. Enhanced steering mechanistics come after the activation-space map is validated against controls enough to navigate.
 
 ## What this repo is now
 
